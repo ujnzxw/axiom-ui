@@ -1,0 +1,15 @@
+{
+  "version": "0.1.0",
+  "generatedFrom": "pnpm-workspace",
+  "files": {
+    "ujnzxw-axiom-audit-0.1.0.tgz": "d9874e4cf412b0897a1e1ba8c67ff9c4e057e4bb06f6899bea546f20be2b4c1b",
+    "ujnzxw-axiom-cli-0.1.0.tgz": "734f0cc9632cd036c8af2ecc05cf2566844eb0b482bdced5b54ec829ece868a5",
+    "ujnzxw-axiom-css-0.1.0.tgz": "e9bb09f4218ee2fdf6b03e3a8b0dd195796d5a0ba1140c2c69b296ae8002e873",
+    "ujnzxw-axiom-icons-0.1.0.tgz": "2570897a0c34c4db59ee1593b2fbd9d9b278856cfabaf32a807e9d99dde1b391",
+    "ujnzxw-axiom-json-render-0.1.0.tgz": "9f3185f13bc5e40a3ec5b14ecdec738617bacdf79089e65a5ab0f0a6702b66b2",
+    "ujnzxw-axiom-react-0.1.0.tgz": "54c9f1034d807ab87ea6d2814568a10eaf3cb5bd9c88fff8c8f20f070b696057",
+    "ujnzxw-axiom-registry-0.1.0.tgz": "e9ff0ca5a9ad9a18275ebec2439cb87b2cc58e96219d3bd8bfa729dba7da3f90",
+    "ujnzxw-axiom-tokens-0.1.0.tgz": "8c84223db7f950e10fc9a5a01876853ba3b2b4145f20114d52c81c2a41c3df71",
+    "ujnzxw-axiom-vue-0.1.0.tgz": "28d6e4dad3207aacdcf2d1d62fd22dbb4071f7085336eb85498b28b86f35ebfa"
+  }
+}
