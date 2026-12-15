@@ -1,0 +1,29 @@
+/**
+ * @file utilities.css
+ * @author zhaoxiaowei
+ * @date 2026/12/15
+ * @responsibility Offer a compact, semantic layout vocabulary instead of one-off page spacing.
+ */
+.ax-container { width: min(100% - 2 * var(--ax-space-5), 72rem); margin-inline: auto; }
+.ax-container--wide { width: min(100% - 2 * var(--ax-space-5), 92rem); }
+.ax-stack { display: flex; flex-direction: column; gap: var(--ax-space-4); }
+.ax-stack--xs { gap: var(--ax-space-1); }
+.ax-stack--sm { gap: var(--ax-space-2); }
+.ax-stack--lg { gap: var(--ax-space-6); }
+.ax-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ax-space-3); }
+.ax-cluster--between { justify-content: space-between; }
+.ax-cluster--tight { gap: var(--ax-space-2); }
+.ax-grow { flex: 1 1 auto; min-width: 0; }
+.ax-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.ax-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ax-text-muted { color: var(--ax-text-muted); }
+.ax-text-secondary { color: var(--ax-text-secondary); }
+.ax-numeric { font-variant-numeric: tabular-nums; }
+.ax-mono { font-family: var(--ax-font-mono); font-variant-ligatures: none; }
+.ax-hide-mobile { display: initial; }
+@media (max-width: 767px) { .ax-hide-mobile { display: none !important; } }
+.ax-show-mobile { display: none !important; }
+@media (max-width: 767px) { .ax-show-mobile { display: initial !important; } }

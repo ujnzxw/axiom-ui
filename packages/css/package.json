@@ -1,0 +1,20 @@
+{
+  "name": "@ujnzxw/axiom-css",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./styles.css": "./dist/index.css",
+    "./reset.css": "./dist/reset.css",
+    "./components.css": "./dist/components.css",
+    "./ai.css": "./dist/ai.css",
+    "./utilities.css": "./dist/utilities.css"
+  },
+  "files": ["dist"],
+  "devDependencies": {"@ujnzxw/axiom-tokens": "workspace:*"},
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "node scripts/build.mjs --check",
+    "test": "node scripts/build.mjs --check"
+  }
+}

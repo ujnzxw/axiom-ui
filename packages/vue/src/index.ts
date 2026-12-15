@@ -1,0 +1,10 @@
+/**
+ * @file index.ts
+ * @author zhaoxiaowei
+ * @date 2026/12/15
+ * @responsibility Publish the public Vue entry point for Axiom UI.
+ */
+export * from "./primitives.js";
+export * from "./advanced.js";
+export * from "./data.js";
+export * from "./ai.js";

@@ -1,0 +1,1387 @@
+{
+  "version": "0.1.0",
+  "stats": {
+    "total": 64,
+    "categories": {
+      "foundation": 15,
+      "input": 9,
+      "layout": 6,
+      "navigation": 5,
+      "feedback": 7,
+      "data": 7,
+      "ai": 15
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "slug": "button",
+      "category": "foundation",
+      "summary": "触发单一明确操作",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-button",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus",
+        "disabled",
+        "loading"
+      ],
+      "accessibility": [
+        "保留原生 button 语义",
+        "图标补充文本或可访问名称"
+      ],
+      "avoid": "同屏放置多个主按钮"
+    },
+    {
+      "name": "IconButton",
+      "slug": "icon-button",
+      "category": "foundation",
+      "summary": "仅用图标表达紧凑操作",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-icon-button",
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "disabled",
+        "loading"
+      ],
+      "accessibility": [
+        "必须提供 accessible label",
+        "Tooltip 只作补充"
+      ],
+      "avoid": "用字符箭头代替图标"
+    },
+    {
+      "name": "ButtonGroup",
+      "slug": "button-group",
+      "category": "foundation",
+      "summary": "把紧密相关的动作组成一组",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-button-group",
+      "states": [
+        "default",
+        "disabled"
+      ],
+      "accessibility": [
+        "提供 group 语义和组标题"
+      ],
+      "avoid": "把无关操作拼成工具栏"
+    },
+    {
+      "name": "Link",
+      "slug": "link",
+      "category": "foundation",
+      "summary": "跳转到其他资源或页面",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-link",
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "visited"
+      ],
+      "accessibility": [
+        "保持可辨识的下划线或焦点，外链说明目标"
+      ],
+      "avoid": "用链接执行数据写入"
+    },
+    {
+      "name": "Icon",
+      "slug": "icon",
+      "category": "foundation",
+      "summary": "展示 Axiom 内置矢量图标",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-icon",
+      "states": [
+        "default"
+      ],
+      "accessibility": [
+        "装饰性图标 aria-hidden",
+        "有含义时提供 label"
+      ],
+      "avoid": "拼接不可信 SVG 字符串"
+    },
+    {
+      "name": "Avatar",
+      "slug": "avatar",
+      "category": "foundation",
+      "summary": "表示人的身份或实体",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-avatar",
+      "states": [
+        "image",
+        "fallback"
+      ],
+      "accessibility": [
+        "图片提供 alt，失败时保留可读缩写"
+      ],
+      "avoid": "用头像替代姓名"
+    },
+    {
+      "name": "Badge",
+      "slug": "badge",
+      "category": "foundation",
+      "summary": "呈现简短状态或计数",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-badge",
+      "states": [
+        "neutral",
+        "brand",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "accent"
+      ],
+      "accessibility": [
+        "颜色之外同时给文字或图标含义"
+      ],
+      "avoid": "只靠颜色传达状态"
+    },
+    {
+      "name": "Tag",
+      "slug": "tag",
+      "category": "foundation",
+      "summary": "标注分类、标签或筛选条件",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-tag",
+      "states": [
+        "neutral",
+        "brand",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "accent"
+      ],
+      "accessibility": [
+        "删除类标签提供独立可访问按钮"
+      ],
+      "avoid": "把长段落塞入标签"
+    },
+    {
+      "name": "Divider",
+      "slug": "divider",
+      "category": "foundation",
+      "summary": "分隔相关内容或工具组",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-divider",
+      "states": [
+        "horizontal",
+        "vertical"
+      ],
+      "accessibility": [
+        "保留 hr 语义，装饰性分隔标记 hidden"
+      ],
+      "avoid": "用大量分割线代替信息层级"
+    },
+    {
+      "name": "Typography",
+      "slug": "typography",
+      "category": "foundation",
+      "summary": "用统一字阶组织标题和正文",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-typography",
+      "states": [
+        "display",
+        "page-title",
+        "section-title",
+        "body",
+        "label",
+        "caption",
+        "metadata",
+        "code"
+      ],
+      "accessibility": [
+        "维持标题层级和可读行长",
+        "不要跳级"
+      ],
+      "avoid": "为每个页面自定义字号"
+    },
+    {
+      "name": "Spinner",
+      "slug": "spinner",
+      "category": "foundation",
+      "summary": "表示短时且无具体进度的加载",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-spinner",
+      "states": [
+        "spinning"
+      ],
+      "accessibility": [
+        "提供 role=status 或与 aria-busy 关联"
+      ],
+      "avoid": "无状态地在后台永久旋转"
+    },
+    {
+      "name": "Skeleton",
+      "slug": "skeleton",
+      "category": "foundation",
+      "summary": "在布局稳定的加载期占位",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-skeleton",
+      "states": [
+        "shimmer",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "aria-hidden 占用率",
+        "容器报告加载态"
+      ],
+      "avoid": "模拟与最终布局不同的骨架"
+    },
+    {
+      "name": "Progress",
+      "slug": "progress",
+      "category": "foundation",
+      "summary": "表达已知或未知完成比例",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-progress",
+      "states": [
+        "determinate",
+        "indeterminate"
+      ],
+      "accessibility": [
+        "设置 progressbar 名称和值域"
+      ],
+      "avoid": "把未知进度伪装成百分比"
+    },
+    {
+      "name": "Kbd",
+      "slug": "kbd",
+      "category": "foundation",
+      "summary": "展示实际可执行的键盘快捷键",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-kbd",
+      "states": [
+        "default"
+      ],
+      "accessibility": [
+        "文案必须与同一命令定义一致"
+      ],
+      "avoid": "展示并不存在的快捷键"
+    },
+    {
+      "name": "ScrollArea",
+      "slug": "scroll-area",
+      "category": "foundation",
+      "summary": "限定局部滚动并隔离滚动链",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-scroll-area",
+      "states": [
+        "overflow",
+        "contain"
+      ],
+      "accessibility": [
+        "可聚焦滚动区域提供名称"
+      ],
+      "avoid": "制造嵌套的全页滚动"
+    },
+    {
+      "name": "Input",
+      "slug": "input",
+      "category": "input",
+      "summary": "采集单行文本或数字",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-input",
+      "states": [
+        "default",
+        "hover",
+        "focus",
+        "invalid",
+        "disabled",
+        "readonly"
+      ],
+      "accessibility": [
+        "通过 Field 关联 label、hint 和错误"
+      ],
+      "avoid": "仅用 placeholder 代替标签"
+    },
+    {
+      "name": "Textarea",
+      "slug": "textarea",
+      "category": "input",
+      "summary": "采集多行文本",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-textarea",
+      "states": [
+        "default",
+        "focus",
+        "invalid",
+        "disabled"
+      ],
+      "accessibility": [
+        "错误与控件建立 aria-describedby 关联"
+      ],
+      "avoid": "无限撑高破坏页面滚动"
+    },
+    {
+      "name": "Select",
+      "slug": "select",
+      "category": "input",
+      "summary": "从受控选项中选择一个值",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-select",
+      "states": [
+        "default",
+        "focus",
+        "invalid",
+        "disabled"
+      ],
+      "accessibility": [
+        "保留原生键盘行为与可读 option 文本"
+      ],
+      "avoid": "为少量选项伪造复杂下拉"
+    },
+    {
+      "name": "Checkbox",
+      "slug": "checkbox",
+      "category": "input",
+      "summary": "多选或确认条件",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-check",
+      "states": [
+        "unchecked",
+        "checked",
+        "indeterminate",
+        "disabled"
+      ],
+      "accessibility": [
+        "关联可见标签与说明"
+      ],
+      "avoid": "点击整个段落执行危险操作"
+    },
+    {
+      "name": "Radio",
+      "slug": "radio",
+      "category": "input",
+      "summary": "从互斥选项中选择一个",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-check",
+      "states": [
+        "unchecked",
+        "checked",
+        "disabled"
+      ],
+      "accessibility": [
+        "同组共享 name 与组标签"
+      ],
+      "avoid": "允许取消唯一必选项"
+    },
+    {
+      "name": "Switch",
+      "slug": "switch",
+      "category": "input",
+      "summary": "立即生效的二元设置",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-switch",
+      "states": [
+        "off",
+        "on",
+        "focus",
+        "disabled"
+      ],
+      "accessibility": [
+        "使用 switch 语义并保留可见标签"
+      ],
+      "avoid": "要求保存后才生效的字段用开关"
+    },
+    {
+      "name": "Slider",
+      "slug": "slider",
+      "category": "input",
+      "summary": "在连续区间内选择数值",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-slider",
+      "states": [
+        "default",
+        "focus",
+        "disabled"
+      ],
+      "accessibility": [
+        "展示当前值或范围"
+      ],
+      "avoid": "缺少精确输入替代"
+    },
+    {
+      "name": "Field",
+      "slug": "field",
+      "category": "input",
+      "summary": "组合标签、控件、提示和错误",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-field",
+      "states": [
+        "default",
+        "error",
+        "disabled"
+      ],
+      "accessibility": [
+        "label 关联控件",
+        "错误使用 role=alert 或描述关联"
+      ],
+      "avoid": "错误只出现在顶部 Toast"
+    },
+    {
+      "name": "FileUpload",
+      "slug": "file-upload",
+      "category": "input",
+      "summary": "选择或拖放本地文件",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-file-upload",
+      "states": [
+        "default",
+        "dragover",
+        "error",
+        "disabled"
+      ],
+      "accessibility": [
+        "键盘可触发并说明大小、类型和去向"
+      ],
+      "avoid": "上传前隐藏外发范围"
+    },
+    {
+      "name": "AppShell",
+      "slug": "app-shell",
+      "category": "layout",
+      "summary": "组织全局导航和主工作区",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-app-shell",
+      "states": [
+        "expanded",
+        "collapsed",
+        "mobile"
+      ],
+      "accessibility": [
+        "提供跳到主内容的路径与地标"
+      ],
+      "avoid": "用 div 堆出多层容器"
+    },
+    {
+      "name": "Sidebar",
+      "slug": "sidebar",
+      "category": "layout",
+      "summary": "承载产品导航与上下文切换",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-sidebar",
+      "states": [
+        "expanded",
+        "collapsed",
+        "mobile"
+      ],
+      "accessibility": [
+        "导航具备 aria-label，当前项使用 aria-current"
+      ],
+      "avoid": "在侧栏复制主区全部信息"
+    },
+    {
+      "name": "Header",
+      "slug": "header",
+      "category": "layout",
+      "summary": "提供当前页面标题与关键动作",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-header",
+      "states": [
+        "sticky",
+        "mobile"
+      ],
+      "accessibility": [
+        "维持页面唯一 h1 和可定位控件"
+      ],
+      "avoid": "把所有按钮都塞进标题栏"
+    },
+    {
+      "name": "Toolbar",
+      "slug": "toolbar",
+      "category": "layout",
+      "summary": "组织对当前集合的操作",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-toolbar",
+      "states": [
+        "wrap",
+        "overflow"
+      ],
+      "accessibility": [
+        "提供 toolbar 语义与分组"
+      ],
+      "avoid": "把筛选表单和批量动作混在一起"
+    },
+    {
+      "name": "Nav",
+      "slug": "nav",
+      "category": "navigation",
+      "summary": "在主要信息区域间切换",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-nav",
+      "states": [
+        "item",
+        "hover",
+        "active"
+      ],
+      "accessibility": [
+        "nav 地标、当前页 aria-current、键盘顺序自然"
+      ],
+      "avoid": "把切换误实现成按钮却保留链接样式"
+    },
+    {
+      "name": "Breadcrumb",
+      "slug": "breadcrumb",
+      "category": "navigation",
+      "summary": "显示层级位置并支持回退",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-breadcrumb",
+      "states": [
+        "default",
+        "truncated"
+      ],
+      "accessibility": [
+        "有序列表与当前页 aria-current"
+      ],
+      "avoid": "替代主导航"
+    },
+    {
+      "name": "Tabs",
+      "slug": "tabs",
+      "category": "navigation",
+      "summary": "在同层内容间切换并保留上下文",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-tabs",
+      "states": [
+        "selected",
+        "focus",
+        "disabled",
+        "overflow"
+      ],
+      "accessibility": [
+        "tablist/tab/tabpanel 关系与键盘切换"
+      ],
+      "avoid": "把独立路由强塞进标签页"
+    },
+    {
+      "name": "SegmentedControl",
+      "slug": "segmented-control",
+      "category": "navigation",
+      "summary": "切换少量互斥视图或筛选",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-segmented",
+      "states": [
+        "selected",
+        "hover",
+        "focus"
+      ],
+      "accessibility": [
+        "使用 pressed 或 radio 语义并给组名称"
+      ],
+      "avoid": "用于超过五个长标签"
+    },
+    {
+      "name": "Pagination",
+      "slug": "pagination",
+      "category": "navigation",
+      "summary": "浏览分页数据并保留筛选",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-pagination",
+      "states": [
+        "current",
+        "disabled"
+      ],
+      "accessibility": [
+        "当前页 aria-current，边界按钮禁用"
+      ],
+      "avoid": "分页后丢失查询条件"
+    },
+    {
+      "name": "SplitPane",
+      "slug": "split-pane",
+      "category": "layout",
+      "summary": "并列列表和详情或主从工作区",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-split-pane",
+      "states": [
+        "wide",
+        "stacked"
+      ],
+      "accessibility": [
+        "窄屏退化单列且保持唯一滚动责任"
+      ],
+      "avoid": "两个区域同时争抢滚动"
+    },
+    {
+      "name": "Accordion",
+      "slug": "accordion",
+      "category": "layout",
+      "summary": "渐进展开补充信息",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-accordion",
+      "states": [
+        "closed",
+        "open"
+      ],
+      "accessibility": [
+        "使用原生 details/summary 或等价 ARIA"
+      ],
+      "avoid": "隐藏完成任务必需的主操作"
+    },
+    {
+      "name": "Alert",
+      "slug": "alert",
+      "category": "feedback",
+      "summary": "就地说明需要持续看到的提示或错误",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-alert",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "accessibility": [
+        "严重错误 role=alert，标题说明结果与下一步"
+      ],
+      "avoid": "可恢复错误仅用自动消失 Toast"
+    },
+    {
+      "name": "Banner",
+      "slug": "banner",
+      "category": "feedback",
+      "summary": "展示页面级持续事件或状态",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-banner",
+      "states": [
+        "neutral",
+        "brand",
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ],
+      "accessibility": [
+        "允许关闭时保留可再次访问的信息"
+      ],
+      "avoid": "无关通知占据全局顶部"
+    },
+    {
+      "name": "Dialog",
+      "slug": "dialog",
+      "category": "feedback",
+      "summary": "要求用户专注完成确认或短任务",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-dialog",
+      "states": [
+        "open",
+        "closed",
+        "busy"
+      ],
+      "accessibility": [
+        "模态语义、初始焦点、Escape、焦点恢复"
+      ],
+      "avoid": "用弹窗承载长流程"
+    },
+    {
+      "name": "Drawer",
+      "slug": "drawer",
+      "category": "feedback",
+      "summary": "从边缘打开补充编辑或检查面板",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-drawer",
+      "states": [
+        "right",
+        "left",
+        "open",
+        "closed"
+      ],
+      "accessibility": [
+        "模态标记、关闭控制、窄屏安全宽度"
+      ],
+      "avoid": "层级抽屉叠三层"
+    },
+    {
+      "name": "Toast",
+      "slug": "toast",
+      "category": "feedback",
+      "summary": "短暂确认非关键操作并支持撤销",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-toast",
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "accessibility": [
+        "polite 区域、关闭控制、足够停留时间"
+      ],
+      "avoid": "用 Toast 承载必须处理授权"
+    },
+    {
+      "name": "Menu",
+      "slug": "menu",
+      "category": "feedback",
+      "summary": "展示针对对象的命令集合",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-menu",
+      "states": [
+        "open",
+        "hover",
+        "focus",
+        "disabled",
+        "danger"
+      ],
+      "accessibility": [
+        "menu/menuitem、Escape 与方向键、焦点返回"
+      ],
+      "avoid": "把导航链接伪装成菜单命令"
+    },
+    {
+      "name": "EmptyState",
+      "slug": "empty-state",
+      "category": "feedback",
+      "summary": "解释为什么为空以及下一步",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-empty",
+      "states": [
+        "default",
+        "action"
+      ],
+      "accessibility": [
+        "标题和操作具备语义，装饰图标隐藏"
+      ],
+      "avoid": "只展示空白插画"
+    },
+    {
+      "name": "Statistic",
+      "slug": "statistic",
+      "category": "data",
+      "summary": "突出单个关键指标及其变化",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-statistic",
+      "states": [
+        "neutral",
+        "up",
+        "down"
+      ],
+      "accessibility": [
+        "数字对齐，变化同时给符号和文字"
+      ],
+      "avoid": "缺少口径和时间的孤立数字"
+    },
+    {
+      "name": "DataTable",
+      "slug": "data-table",
+      "category": "data",
+      "summary": "高密度展示可比较记录",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-table",
+      "states": [
+        "default",
+        "compact",
+        "loading",
+        "empty"
+      ],
+      "accessibility": [
+        "caption、列标题、空态与窄屏滚动责任"
+      ],
+      "avoid": "移动端挤压成不可读列"
+    },
+    {
+      "name": "List",
+      "slug": "list",
+      "category": "data",
+      "summary": "展示无需列对齐的相关条目",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-list",
+      "states": [
+        "default",
+        "hover"
+      ],
+      "accessibility": [
+        "使用列表语义与可读焦点"
+      ],
+      "avoid": "所有列表都做成卡片"
+    },
+    {
+      "name": "DescriptionList",
+      "slug": "description-list",
+      "category": "data",
+      "summary": "展示对象的键值事实",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-description-list",
+      "states": [
+        "default"
+      ],
+      "accessibility": [
+        "使用 dl/dt/dd 语义"
+      ],
+      "avoid": "用占位值掩盖缺失数据"
+    },
+    {
+      "name": "Timeline",
+      "slug": "timeline",
+      "category": "data",
+      "summary": "按时间表达已发生事件",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-timeline",
+      "states": [
+        "default",
+        "active",
+        "success",
+        "danger"
+      ],
+      "accessibility": [
+        "有序列表与真实时间戳"
+      ],
+      "avoid": "伪造未发生的步骤"
+    },
+    {
+      "name": "CodeBlock",
+      "slug": "code-block",
+      "category": "data",
+      "summary": "展示可复制的代码或命令",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-code-block",
+      "states": [
+        "default",
+        "overflow"
+      ],
+      "accessibility": [
+        "等宽字体、局部滚动、语言标注"
+      ],
+      "avoid": "把可执行用户输入作为 HTML 注入"
+    },
+    {
+      "name": "Tree",
+      "slug": "tree",
+      "category": "data",
+      "summary": "展示可展开的层级结构",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-tree",
+      "states": [
+        "expanded",
+        "collapsed"
+      ],
+      "accessibility": [
+        "树语义与层级指示"
+      ],
+      "avoid": "无必要地给树加拖拽"
+    },
+    {
+      "name": "Conversation",
+      "slug": "conversation",
+      "category": "ai",
+      "summary": "承载对话线程和输入区",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-conversation",
+      "states": [
+        "empty",
+        "streaming",
+        "ready"
+      ],
+      "accessibility": [
+        "对话地标、内容顺序与滚动锚点"
+      ],
+      "avoid": "自动滚动打断用户阅读"
+    },
+    {
+      "name": "Message",
+      "slug": "message",
+      "category": "ai",
+      "summary": "区分用户、助手和系统消息",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-message",
+      "states": [
+        "user",
+        "assistant",
+        "system",
+        "streaming"
+      ],
+      "accessibility": [
+        "作者可见，流式区域报告忙碌"
+      ],
+      "avoid": "用气泡包裹所有助手内容"
+    },
+    {
+      "name": "StreamingText",
+      "slug": "streaming-text",
+      "category": "ai",
+      "summary": "显示真实流入的文本增量",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-streaming-text",
+      "states": [
+        "streaming",
+        "complete"
+      ],
+      "accessibility": [
+        "aria-busy 仅在真实流打开时为真"
+      ],
+      "avoid": "用定时器伪造输出"
+    },
+    {
+      "name": "ThinkingIndicator",
+      "slug": "thinking-indicator",
+      "category": "ai",
+      "summary": "显示运行时正在思考的有依据状态",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-thinking",
+      "states": [
+        "processing",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "状态文案与 aria-live",
+        "不展示隐藏推理"
+      ],
+      "avoid": "把思考时长做成装饰动画"
+    },
+    {
+      "name": "Composer",
+      "slug": "composer",
+      "category": "ai",
+      "summary": "输入并提交任务或消息",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-composer",
+      "states": [
+        "empty",
+        "draft",
+        "busy",
+        "disabled"
+      ],
+      "accessibility": [
+        "输入法组合期不发送",
+        "Enter 与 Shift+Enter 明确"
+      ],
+      "avoid": "在忙碌时仍允许重复提交"
+    },
+    {
+      "name": "Suggestion",
+      "slug": "suggestion",
+      "category": "ai",
+      "summary": "提供简短可选的下一步",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-suggestion",
+      "states": [
+        "default",
+        "hover",
+        "focus"
+      ],
+      "accessibility": [
+        "使用按钮语义，文本即动作"
+      ],
+      "avoid": "制造用户没问过的长段落"
+    },
+    {
+      "name": "ToolCall",
+      "slug": "tool-call",
+      "category": "ai",
+      "summary": "展示真实工具调用及状态",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-tool-call",
+      "states": [
+        "running",
+        "waiting",
+        "success",
+        "error"
+      ],
+      "accessibility": [
+        "名称、摘要和状态可读，详情可展开"
+      ],
+      "avoid": "暴露令牌或隐藏参数"
+    },
+    {
+      "name": "ExecutionTimeline",
+      "slug": "execution-timeline",
+      "category": "ai",
+      "summary": "按实际事件顺序展示执行过程",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-execution-timeline",
+      "states": [
+        "pending",
+        "running",
+        "waiting",
+        "success",
+        "error",
+        "cancelled"
+      ],
+      "accessibility": [
+        "有序列表、真实事件时间与状态"
+      ],
+      "avoid": "前端补造工具步骤"
+    },
+    {
+      "name": "TaskPlan",
+      "slug": "task-plan",
+      "category": "ai",
+      "summary": "展示运行时提供的任务步骤",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-task-plan",
+      "states": [
+        "pending",
+        "running",
+        "complete",
+        "failed"
+      ],
+      "accessibility": [
+        "步骤状态图标和文字同时表达"
+      ],
+      "avoid": "把计划伪装成已完成结果"
+    },
+    {
+      "name": "TaskProgress",
+      "slug": "task-progress",
+      "category": "ai",
+      "summary": "展示可验证的任务完成度",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-task-progress",
+      "states": [
+        "determinate",
+        "indeterminate"
+      ],
+      "accessibility": [
+        "进度值来自真实任务状态"
+      ],
+      "avoid": "用随机百分比制造进展"
+    },
+    {
+      "name": "ApprovalRequest",
+      "slug": "approval-request",
+      "category": "ai",
+      "summary": "请求用户明确授权敏感动作",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-approval",
+      "states": [
+        "waiting",
+        "approved",
+        "rejected",
+        "busy"
+      ],
+      "accessibility": [
+        "说明动作、对象和后果",
+        "焦点可到达"
+      ],
+      "avoid": "授权只能通过 Toast 撤销"
+    },
+    {
+      "name": "Citation",
+      "slug": "citation",
+      "category": "ai",
+      "summary": "把回答片段关联到可核查来源",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-citation",
+      "states": [
+        "linked",
+        "static"
+      ],
+      "accessibility": [
+        "链接提供完整来源名称"
+      ],
+      "avoid": "编造不存在的引用"
+    },
+    {
+      "name": "SourceList",
+      "slug": "source-list",
+      "category": "ai",
+      "summary": "列出回答使用的依据",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-source-list",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "来源标题和定位可访问"
+      ],
+      "avoid": "只给域名不给来源"
+    },
+    {
+      "name": "Artifact",
+      "slug": "artifact",
+      "category": "ai",
+      "summary": "承载可预览、下载或继续处理的成果",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-artifact",
+      "states": [
+        "ready",
+        "generating",
+        "error"
+      ],
+      "accessibility": [
+        "标题、状态和操作可读，预览安全隔离"
+      ],
+      "avoid": "执行未提供的文件操作"
+    },
+    {
+      "name": "ContextUsage",
+      "slug": "context-usage",
+      "category": "ai",
+      "summary": "显示已知上下文或 Token 用量",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-usage",
+      "states": [
+        "normal",
+        "warning",
+        "danger"
+      ],
+      "accessibility": [
+        "文本百分比与进度含义并存"
+      ],
+      "avoid": "在数据缺失时伪造占用"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@ujnzxw/axiom-cli",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": {".": {"types": "./dist/index.d.ts", "import": "./dist/index.js"}},
+  "bin": {"axiom-ui": "./dist/cli.js"},
+  "files": ["dist"],
+  "dependencies": {"@ujnzxw/axiom-audit": "workspace:*", "@ujnzxw/axiom-registry": "workspace:*", "@ujnzxw/axiom-tokens": "workspace:*"},
+  "scripts": {"build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit", "test": "node --test test/cli.test.mjs"}
+}

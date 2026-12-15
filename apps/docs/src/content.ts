@@ -1,0 +1,142 @@
+/**
+ * @file content.ts
+ * @author zhaoxiaowei
+ * @date 2026/12/15
+ * @responsibility Hold documentation navigation, token descriptions and reference examples.
+ */
+export interface NavItem { id: string; label: string; group?: string; }
+export interface TokenEntry { name: string; label: string; description: string; }
+export interface TokenGroup { title: string; entries: TokenEntry[]; }
+
+export const navItems: NavItem[] = [
+  { id: "overview", label: "Overview" },
+  { id: "foundations/colors", label: "Colors", group: "Foundations" },
+  { id: "foundations/typography", label: "Typography", group: "Foundations" },
+  { id: "foundations/geometry", label: "Space & geometry", group: "Foundations" },
+  { id: "foundations/motion", label: "Motion & feedback", group: "Foundations" },
+  { id: "foundations/accessibility", label: "Accessibility", group: "Foundations" },
+  { id: "components", label: "Component catalog", group: "Components" },
+  { id: "ai", label: "AI Native", group: "Intelligence" },
+  { id: "generative", label: "Generative UI", group: "Intelligence" },
+  { id: "agents", label: "Agent Skills & Audit", group: "Intelligence" },
+  { id: "themes", label: "Themes & density", group: "System" },
+];
+
+export const semanticGroups: TokenGroup[] = [
+  {
+    title: "Surface",
+    entries: [
+      { name: "canvas", label: "Canvas", description: "主工作区背景，保持安静并承托内容。" },
+      { name: "shell", label: "Shell", description: "导航外壳背景，与工作区形成轻微区分。" },
+      { name: "surface", label: "Surface", description: "控件和内容面的默认底色。" },
+      { name: "surface-raised", label: "Raised", description: "浮层、菜单和需要在视觉上离地的元素。" },
+      { name: "surface-muted", label: "Muted", description: "次级区域、表头和加载占位。" },
+      { name: "surface-hover", label: "Hover", description: "悬停状态，避免另起高饱和底色。" },
+      { name: "surface-selected", label: "Selected", description: "被选中的列表项或分段，与控制状态区分。" },
+    ],
+  },
+  {
+    title: "Text",
+    entries: [
+      { name: "text", label: "Primary", description: "标题、正文和关键数值的主文本色。" },
+      { name: "text-secondary", label: "Secondary", description: "说明和长段落的次级文本色。" },
+      { name: "text-muted", label: "Muted", description: "元信息、单位和辅助提示。" },
+      { name: "text-disabled", label: "Disabled", description: "不可用状态，仍需保留辨识度。" },
+      { name: "text-inverse", label: "Inverse", description: "深底上的反向文字。" },
+    ],
+  },
+  {
+    title: "Action",
+    entries: [
+      { name: "brand-solid", label: "Brand solid", description: "关键操作与主要强调，同屏保持克制。" },
+      { name: "brand-hover", label: "Brand hover", description: "主要操作悬停状态。" },
+      { name: "brand-subtle", label: "Brand subtle", description: "选中行、弱强调和标签底色。" },
+      { name: "brand-text", label: "Brand text", description: "浅底上的品牌文字和链接。" },
+      { name: "on-brand", label: "On brand", description: "品牌实底上的文字与图标。" },
+      { name: "focus", label: "Focus", description: "键盘焦点外轮廓，不依赖阴影表达。" },
+    ],
+  },
+  {
+    title: "Status",
+    entries: [
+      { name: "success", label: "Success", description: "完成、通过、在线。" },
+      { name: "warning", label: "Warning", description: "需要留意、等待审批或接近阈值。" },
+      { name: "danger", label: "Danger", description: "错误、阻断和破坏性操作。" },
+      { name: "info", label: "Info", description: "中性知识与过程提示。" },
+      { name: "accent-solid", label: "Accent", description: "辅助强调，不替代状态含义。" },
+    ],
+  },
+  {
+    title: "Structure",
+    entries: [
+      { name: "border-subtle", label: "Border subtle", description: "分区边界，优先用线而非卡片阴影。" },
+      { name: "border", label: "Border", description: "输入框、次按钮和可交互边界。" },
+      { name: "border-strong", label: "Border strong", description: "悬停边界和高对比结构。" },
+      { name: "overlay", label: "Overlay", description: "模态遮罩，仅在需要隔离背景时使用。" },
+      { name: "selection", label: "Selection", description: "文本选区背景。" },
+    ],
+  },
+];
+
+export const typographyRows = [
+  { variant: "display", label: "Display", size: "clamp(2.25rem, 5vw, 4.25rem)", usage: "仅用于品牌首页或关键开场，不进入业务表格。" },
+  { variant: "page-title", label: "Page title", size: "1.75rem", usage: "每个页面唯一一级标题。" },
+  { variant: "section-title", label: "Section title", size: "1.25rem", usage: "页面内的主要任务分区。" },
+  { variant: "body", label: "Body", size: "0.9375rem", usage: "说明、表单内容和中文长文。" },
+  { variant: "label", label: "Label", size: "0.875rem", usage: "按钮、字段名和紧凑操作。" },
+  { variant: "caption", label: "Caption", size: "0.8125rem", usage: "辅助说明和反馈。" },
+  { variant: "metadata", label: "Metadata", size: "0.75rem", usage: "时间、来源和标识，保持克制。" },
+] as const;
+
+export const spacingRows = [1, 2, 3, 4, 6, 8, 12].map((step) => ({ step, token: `--ax-space-${step}` }));
+
+export const radiusRows = [
+  { name: "xs", usage: "内联代码与小圆点" },
+  { name: "sm", usage: "标签、紧凑按钮" },
+  { name: "md", usage: "按钮、输入框、列表项" },
+  { name: "lg", usage: "卡片、代码块和浮层" },
+  { name: "xl", usage: "对话框与大幅内容面" },
+];
+
+export const auditRules = [
+  { id: "token/no-literal-color", level: "warning", summary: "组件层不得直接写字面颜色，主题差异留在语义 Token。" },
+  { id: "token/no-raw-font-size", level: "warning", summary: "字号必须来自排版标尺。" },
+  { id: "token/no-raw-spacing", level: "suggestion", summary: "优先使用间距 Token；特殊布局需说明原因。" },
+  { id: "token/no-raw-radius", level: "suggestion", summary: "圆角遵循组件几何等级。" },
+  { id: "token/no-raw-shadow", level: "warning", summary: "阴影来自层级 Token，不局部发明。" },
+  { id: "token/no-raw-z-index", level: "warning", summary: "层级遵守全局语义顺序。" },
+  { id: "a11y/icon-button-name", level: "error", summary: "图标按钮必须提供可访问名称。" },
+  { id: "security/no-raw-html", level: "error", summary: "禁止把不受信内容交给 HTML 注入入口。" },
+  { id: "architecture/no-business-import", level: "error", summary: "Axiom 核心不得反向依赖 DeepWork 或 Netfree。" },
+];
+
+export const runtimeStates = [
+  ["processing", "正在处理"], ["thinking", "正在思考"], ["retrieving", "正在检索知识库"],
+  ["reading-memory", "正在读取记忆"], ["writing-memory", "正在写入记忆"], ["calling-tool", "正在调用工具"],
+  ["executing-command", "正在执行命令"], ["reading-file", "正在读取文件"], ["generating-file", "正在生成文件"],
+  ["waiting-approval", "等待用户授权"], ["waiting-input", "等待补充信息"], ["complete", "已完成"],
+  ["cancelled", "已取消"], ["failed", "执行失败"],
+] as const;
+
+export const componentExamples: Record<string, { react: string; vue: string; props: Array<[string, string, string]> }> = {
+  Button: {
+    react: `<Button variant="primary" icon="plus">新建任务</Button>`,
+    vue: `<AxiomButton variant="primary" icon="plus">新建任务</AxiomButton>`,
+    props: [["variant", "primary | secondary | ghost | subtle | danger | outline", "secondary"], ["size", "xs | sm | md | lg", "md"], ["loading", "boolean", "false"], ["icon", "AxiomIconName", "—"]],
+  },
+  Composer: {
+    react: `<Composer value={draft} onValueChange={setDraft} onSubmit={send} busy={running} />`,
+    vue: `<AxiomComposer v-model="draft" :busy="running" @submit="send" />`,
+    props: [["value / modelValue", "string", "—"], ["busy", "boolean", "false"], ["onSubmit / @submit", "(value: string) => void", "—"], ["tools", "ReactNode / slot", "—"]],
+  },
+  ApprovalRequest: {
+    react: `<ApprovalRequest title="允许读取工作区文件？" onApprove={grant} onReject={deny}>仅发送所选的两份文档。</ApprovalRequest>`,
+    vue: `<AxiomApprovalRequest title="允许读取工作区文件？" @approve="grant" @reject="deny">仅发送所选的两份文档。</AxiomApprovalRequest>`,
+    props: [["title", "ReactNode / string", "—"], ["busy", "boolean", "false"], ["onApprove / @approve", "() => void", "—"], ["onReject / @reject", "() => void", "—"]],
+  },
+  DataTable: {
+    react: `<DataTable rows={rows} columns={columns} rowKey={(row) => row.id} caption="工单" />`,
+    vue: `<AxiomDataTable :rows="rows" :columns="columns" row-key="id" caption="工单" />`,
+    props: [["rows", "T[]", "—"], ["columns", "DataColumn<T>[]", "—"], ["rowKey / row-key", "(row) => string | string", "—"], ["loading", "boolean", "false"]],
+  },
+};
