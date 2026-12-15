@@ -32,17 +32,51 @@ function oklchToLinear([L, C, H]) {
   ];
 }
 
-function luminance(value) {
-  const match = value.match(/oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
-  if (!match) throw new Error(`Unsupported color ${value}`);
-  const [r, g, b] = oklchToLinear([Number(match[1]), Number(match[2]), Number(match[3])]).map((channel) =>
-    Math.min(1, Math.max(0, channel)),
-  );
+const linearToSrgb = (value) => value <= 0.0031308 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - 0.055;
+const srgbToLinear = (value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+
+function parseColor(value) {
+  const oklch = value.match(/^oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\)$/);
+  if (oklch) {
+    const [r, g, b] = oklchToLinear([Number(oklch[1]), Number(oklch[2]), Number(oklch[3])]).map((channel) => linearToSrgb(Math.min(1, Math.max(0, channel))));
+    const alpha = oklch[4] ? (oklch[4].endsWith("%") ? Number(oklch[4].slice(0, -1)) / 100 : Number(oklch[4])) : 1;
+    return { r, g, b, a: alpha };
+  }
+  const hex = value.match(/^#([\da-f]{3}|[\da-f]{6})$/i);
+  if (hex) {
+    const digits = hex[1].length === 3 ? [...hex[1]].map((part) => part + part).join("") : hex[1];
+    return { r: parseInt(digits.slice(0, 2), 16) / 255, g: parseInt(digits.slice(2, 4), 16) / 255, b: parseInt(digits.slice(4, 6), 16) / 255, a: 1 };
+  }
+  const rgb = value.match(/^rgb\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:\s*[/ ,]\s*([\d.]+%?))?\s*\)$/);
+  if (rgb) {
+    const alpha = rgb[4] ? (rgb[4].endsWith("%") ? Number(rgb[4].slice(0, -1)) / 100 : Number(rgb[4])) : 1;
+    return { r: Number(rgb[1]) / 255, g: Number(rgb[2]) / 255, b: Number(rgb[3]) / 255, a: alpha };
+  }
+  throw new Error(`Unsupported color ${value}`);
+}
+
+function composite(foreground, background) {
+  const alpha = Math.min(1, Math.max(0, foreground.a));
+  return {
+    r: foreground.r * alpha + background.r * (1 - alpha),
+    g: foreground.g * alpha + background.g * (1 - alpha),
+    b: foreground.b * alpha + background.b * (1 - alpha),
+    a: 1,
+  };
+}
+
+function luminance(color) {
+  const r = srgbToLinear(color.r);
+  const g = srgbToLinear(color.g);
+  const b = srgbToLinear(color.b);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-function contrast(a, b) {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+function contrast(foreground, background, canvas) {
+  const opaqueCanvas = composite(parseColor(canvas), { r: 1, g: 1, b: 1, a: 1 });
+  const backgroundOpaque = composite(parseColor(background), opaqueCanvas);
+  const foregroundOpaque = composite(parseColor(foreground), backgroundOpaque);
+  const [hi, lo] = [luminance(foregroundOpaque), luminance(backgroundOpaque)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 }
 
@@ -57,7 +91,7 @@ for (const [name, theme] of Object.entries(themes)) {
   for (const scheme of ["light", "dark"]) {
     const mapping = theme[scheme];
     for (const [fg, bg, minimum] of pairs) {
-      const ratio = contrast(lookup(mapping[fg]), lookup(mapping[bg]));
+      const ratio = contrast(lookup(mapping[fg]), lookup(mapping[bg]), lookup(mapping.canvas));
       rows.push({ theme: name, scheme, pair: `${fg}/${bg}`, ratio: Number(ratio.toFixed(2)), minimum });
       if (ratio < minimum) failures.push(`${name}/${scheme} ${fg}/${bg}: ${ratio.toFixed(2)} < ${minimum}`);
     }

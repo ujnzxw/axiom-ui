@@ -72,8 +72,8 @@ type Density = "comfortable" | "compact";
 
 const themeMeta: Array<{ id: ThemeName; label: string; statement: string }> = [
   { id: "default", label: "Axiom Default", statement: "青蓝信号色，冷静的通用秩序。" },
-  { id: "deepwork", label: "DeepWork", statement: "石墨与钴蓝，服务于长时间专注。" },
-  { id: "netfree", label: "Netfree", statement: "理工蓝与克制的校园红，面向高密度运维。" },
+  { id: "deepwork", label: "DeepWork", statement: "黑白灰中性色，克制、精确并适合长时间专注。" },
+  { id: "netfree", label: "Netfree", statement: "以生产基线为准，完整保留苹果灰、Indigo 与 AI Violet。" },
 ];
 
 const categoryLabels: Record<ComponentCategory, string> = {
@@ -574,7 +574,7 @@ function AgentsPage({ copy }: { copy: (text: string, label: string) => void }) {
 function ThemesPage({ theme, setTheme, scheme, setScheme, density, setDensity }: { theme: ThemeName; setTheme: (value: ThemeName) => void; scheme: Scheme; setScheme: (value: Scheme) => void; density: Density; setDensity: (value: Density) => void }) {
   return (
     <div className="docs-page">
-      <PageHeading eyebrow="System / Themes" title="One system. Distinct products." lead="产品主题改变语义色与密度，不改变 API、状态或交互规则。Axiom Default 保持独立品牌，DeepWork 安静专注，Netfree 保留校园品牌工程感。" />
+      <PageHeading eyebrow="System / Themes" title="One system. Distinct products." lead="产品主题显式启用并拥有独立语义、几何与兼容层。Axiom Default 服务文档和新产品；DeepWork 使用黑白灰；Netfree 严格锁定生产基线，不继承默认主题。" />
       <div className="docs-current-controls">
         <div><span>Color scheme</span><SegmentedControl label="颜色模式" value={scheme} onChange={setScheme} options={[{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }]} /></div>
         <div><span>Density</span><SegmentedControl label="信息密度" value={density} onChange={setDensity} options={[{ value: "comfortable", label: "舒适" }, { value: "compact", label: "紧凑" }]} /></div>

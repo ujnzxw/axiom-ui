@@ -1,6 +1,8 @@
 # DeepWork 与 Netfree 现有设计资产审计
 
 > 核实日期：2026-12-15。审计对象为 `~/Developer/deepwork-harness` 与 `~/Developer/netfree-web` 的 `feat/axiom-ui` 分支起点。本文记录审计及处置结论；迁移后的验证状态见 [双产品迁移与验证](../reports/migration-and-validation.md)。
+>
+> **2026-12-16 策略更正**：项目负责人已撤销“双产品统一大规模改版”。本文关于 Netfree 视觉缺陷的观察和历史资产分类保留为研究证据，但其中“重新设计/迁移 Netfree 页面”的建议不再执行。Netfree 以 `9cfbd3c` 为生产视觉兼容基线，任何视觉变化须另行明确授权；当前结论以 [Netfree 视觉恢复报告](../reports/netfree-visual-recovery.md) 为准。
 
 ## 1. 审计范围与证据
 

@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./styles.css": "./dist/index.css",
+    "./themes/*.css": "./dist/themes/*.css",
     "./reset.css": "./dist/reset.css",
     "./components.css": "./dist/components.css",
     "./ai.css": "./dist/ai.css",

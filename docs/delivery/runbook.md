@@ -69,11 +69,11 @@ pnpm desktop:build
 pnpm quality:fast
 ```
 
-本轮已经生成真实 Electron 重构前后截图并完成五组桌面冒烟；项目悬停断言出现一次偶发失败，单独重跑通过。浏览器原型仍不能替代 Electron 验证。
+DeepWork 继续采用黑白灰中性主题。真实 Electron 截图已更新，Desktop 类型检查、38 项测试、架构/UI 治理、构建与五组冒烟有通过证据；浏览器原型不能替代 Electron 验证。
 
 ## 3. Netfree 师生端与运维端
 
-CSS、Icons 与 Vue 三个 Axiom 0.1.0 tarball 已固化到 `vendor/axiom-ui/`，`package.json` 与 `package-lock.json` 都使用仓库内相对路径，干净检出不再依赖兄弟目录。
+Netfree 为生产视觉兼容模式，当前运行时不加载 Axiom CSS/组件或主题桥。视觉基线为 `9cfbd3c`，恢复提交为 `e5f9066`；`package.json` / `package-lock.json` 已移除 Axiom 依赖。
 
 ```sh
 cd ~/Developer/netfree-web
@@ -81,15 +81,15 @@ npm ci
 npm run dev
 ```
 
-本地无后端时，可只启动 Vite 进行界面检查：
+本地无后端或登录服务时，可启动固定数据免登录演示：
 
 ```sh
-VITE_DEV_FAKE_SESSION=true VITE_DEV_MOCK_HOME=true VITE_DEV_MOCK_SSE=true VITE_DISABLE_VUE_DEVTOOLS=1 ./node_modules/.bin/vite --host 127.0.0.1 --port 5173
+npm run demo
 ```
 
-- 运维管理端：`http://127.0.0.1:5173/`
-- 师生端：`http://127.0.0.1:5173/chat/`
-- 组件 Gallery：`http://127.0.0.1:5173/design-system/`
+- 运维管理端：`http://127.0.0.1:5199/overview`
+- 师生端：`http://127.0.0.1:5199/chat/`
+- 组件 Gallery：`http://127.0.0.1:5199/design-system/`
 
 有真实后端时，按 `README.md` 配置 `.env` 后使用 `npm run dev`。
 
@@ -106,15 +106,15 @@ vite build
 python3 scripts/file_header.py --check
 ```
 
-视觉基线位于 `tests/visual/visual.spec.ts-snapshots/`。更新前必须先查看实际页面与差异；推荐使用 `tests/visual/mock-api.ts` 固定后端状态，而不是盲目接受差异。
+视觉基线位于 `tests/visual/visual.spec.ts-snapshots/`。任何视觉修改都需先获得明确授权；恢复验证使用 [A/B/C 对照报告](../reports/netfree-visual-recovery.html)，不要盲目接受快照差异。
 
 ## 4. 回滚方式
 
 本项目未发布到远程 Registry，也未操作生产环境，回滚局限在本地源码与依赖：
 
 - **Axiom 版本回滚**：恢复上一版 `releases/*.tgz` 与 `checksums.json`，或从产品中移除对应 `file:` 依赖，让产品回到自身旧 Token/包装实现。
-- **Netfree**：恢复 `package.json`、`package-lock.json`、`src/shared/styles/index.scss`、两个 `main.ts`，并回退 `App*` 包装与首页/工单页面改动；旧视觉快照未删除前可用于核对。
-- **DeepWork**：恢复 `apps/desktop/package.json`、`pnpm-lock.yaml`、受影响 Renderer 文件与 `design-system` 组件；`apps/desktop/vendor/axiom-ui` 是新增目录，可单独移除而不影响原业务数据。
+- **Netfree**：当前视觉恢复以 `e5f9066` 为基线；回滚 Axiom 迁移需恢复 `9cfbd3c` 原始实现。保护未提交工作的备份分支为 `backup/netfree-demo-20261216`。
+- **DeepWork**：`apps/desktop/vendor/axiom-ui` 中 CSS 主题需与 Axiom DeepWork 中性主题同步；回滚到上一版只需恢复旧 tarball 与 `pnpm-lock.yaml`。
 - **文档与截图**：`docs/` 与 `docs/visual-review/` 均为新增文档资产，回滚不影响产品运行。
 
 回滚后重新运行各产品原有门禁，确认类型检查、业务测试与构建恢复，不通过强制 Git 历史改写或删除用户文件。

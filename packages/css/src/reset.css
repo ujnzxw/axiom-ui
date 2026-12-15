@@ -2,13 +2,9 @@
  * @file reset.css
  * @author zhaoxiaowei
  * @date 2026/12/15
- * @responsibility Establish a quiet, predictable baseline for Axiom UI consumers.
+ * @responsibility Establish a scoped, predictable baseline without touching the host product.
  */
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--ax-canvas);
+:where(.ax-root) {
   color: var(--ax-text);
   font-family: var(--ax-font-sans);
   font-size: var(--ax-text-body);
@@ -16,20 +12,58 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
-button, input, textarea, select { color: inherit; font: inherit; }
-button, [role="button"] { -webkit-tap-highlight-color: transparent; }
-a { color: var(--ax-brand-text); text-underline-offset: 0.2em; }
-img, svg, video, canvas { display: block; max-width: 100%; }
-h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
-h1, h2, h3, h4, h5, h6 { font-weight: var(--ax-font-weight-medium); }
-:where(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+
+.ax-root *,
+.ax-root *::before,
+.ax-root *::after {
+  box-sizing: border-box;
+}
+
+.ax-root :where(button, input, textarea, select) {
+  color: inherit;
+  font: inherit;
+}
+
+.ax-root :where(button, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ax-root :where(a) {
+  color: var(--ax-brand-text);
+  text-underline-offset: 0.2em;
+}
+
+.ax-root :where(img, svg, video, canvas) {
+  display: block;
+  max-width: 100%;
+}
+
+.ax-root :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+
+.ax-root :where(h1, h2, h3, h4, h5, h6) {
+  font-weight: var(--ax-font-weight-medium);
+}
+
+.ax-root :where(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--ax-focus);
   outline-offset: 2px;
 }
-::selection { color: var(--ax-text); background: var(--ax-selection); }
-[hidden] { display: none !important; }
+
+.ax-root ::selection {
+  color: var(--ax-text);
+  background: var(--ax-selection);
+}
+
+.ax-root [hidden] {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  .ax-root *,
+  .ax-root *::before,
+  .ax-root *::after {
     scroll-behavior: auto !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;

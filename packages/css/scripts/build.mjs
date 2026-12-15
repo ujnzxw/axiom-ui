@@ -15,6 +15,7 @@ mkdirSync(dist, { recursive: true });
 for (const file of ["reset.css", "components.css", "ai.css", "utilities.css"]) {
   cpSync(join(root, "src", file), join(dist, file));
 }
+cpSync(join(root, "..", "tokens", "dist", "themes"), join(dist, "themes"), { recursive: true });
 const tokens = readFileSync(join(root, "..", "tokens", "dist", "tokens.css"), "utf8");
 const layers = ["reset.css", "components.css", "ai.css", "utilities.css"].map((file) => readFileSync(join(root, "src", file), "utf8")).join("\n");
 writeFileSync(join(dist, "index.css"), `${tokens}\n${layers}`);

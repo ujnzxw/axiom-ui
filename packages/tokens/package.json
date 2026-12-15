@@ -9,6 +9,7 @@
       "import": "./dist/index.js"
     },
     "./tokens.css": "./dist/tokens.css",
+    "./themes/*.css": "./dist/themes/*.css",
     "./tokens.json": "./tokens.json",
     "./tokens.dtcg.json": "./dist/tokens.dtcg.json",
     "./themes.json": "./themes.json"

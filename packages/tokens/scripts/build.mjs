@@ -57,22 +57,29 @@ for (const [key, token] of Object.entries(tokens.density)) {
   primitive.push([`--ax-density-${key}`, token.$value]);
 }
 
-const semantic = (mapping, selector, extra = "") => {
-  const entries = Object.entries(mapping).map(([key, value]) => [`--ax-${key}`, ref(value)]);
-  return `${selector} {\n${extra}${declarations(entries)}\n}`;
+const themeDeclarations = (theme, scheme) => [
+  ...Object.entries(theme[scheme]).map(([key, value]) => [`--ax-${key}`, ref(value)]),
+  ...(scheme === "light" ? Object.entries(theme.foundations ?? {}) : []),
+  ...Object.entries(theme.compatibility?.[scheme] ?? {}),
+];
+
+const themeBlock = (theme, scheme, selector) => {
+  const colorScheme = scheme === "dark" ? "  color-scheme: dark;\n" : "  color-scheme: light;\n";
+  return `${selector} {\n${colorScheme}${declarations(themeDeclarations(theme, scheme))}\n}`;
 };
 
 const blocks = [
   "/* Generated from tokens.json and themes.json. Do not edit by hand. */",
-  `:root {\n${declarations(primitive)}\n  --ax-font-size: var(--ax-text-body);\n  --ax-line-height: var(--ax-leading-body);\n  color-scheme: light dark;\n}`,
+  `:root {\n${declarations(primitive)}\n  --ax-font-size: var(--ax-text-body);\n  --ax-line-height: var(--ax-leading-body);\n}`,
 ];
+mkdirSync(join(dist, "themes"), { recursive: true });
 for (const [name, theme] of Object.entries(themes)) {
-  const lightSelector = name === "default" ? ':root, [data-axiom-theme="default"]' : `[data-axiom-theme="${name}"]`;
-  blocks.push(semantic(theme.light, lightSelector));
-  const darkSelector = name === "default"
-    ? ':root[data-axiom-color-scheme="dark"], [data-axiom-theme="default"][data-axiom-color-scheme="dark"], [data-axiom-theme="default"] [data-axiom-color-scheme="dark"]'
-    : `[data-axiom-theme="${name}"][data-axiom-color-scheme="dark"], [data-axiom-theme="${name}"] [data-axiom-color-scheme="dark"]`;
-  blocks.push(semantic(theme.dark, darkSelector, "  color-scheme: dark;\n"));
+  const lightSelector = `[data-axiom-theme="${name}"]`;
+  const darkSelector = `[data-axiom-theme="${name}"][data-axiom-color-scheme="dark"], [data-axiom-theme="${name}"] [data-axiom-color-scheme="dark"]`;
+  const lightBlock = themeBlock(theme, "light", lightSelector);
+  const darkBlock = themeBlock(theme, "dark", darkSelector);
+  blocks.push(lightBlock, darkBlock);
+  writeFileSync(join(dist, "themes", `${name}.css`), `${lightBlock}\n\n${darkBlock}\n`);
 }
 
 const css = blocks.join("\n\n");

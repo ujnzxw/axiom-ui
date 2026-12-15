@@ -20,9 +20,9 @@ Axiom UI 的视觉方向是“经过校准的仪器”：冷静、精确、克�
 
 ### 2.1 真源与空间
 
-- Primitive 色阶采用 **OKLCH**，定义于 `packages/tokens/tokens.json`，覆盖中性、Axiom 青蓝、DeepWork 钴蓝、Netfree 理工蓝、琥珀、紫、红与成功/警告/危险/信息状态色，并分别提供浅色与暗色阶。
-- `packages/tokens/themes.json` 把 Primitive 映射到 40 个语义角色；`packages/tokens/scripts/build.mjs` 生成 `dist/tokens.css` 与元数据。
-- 构建后运行 `scripts/check-contrast.mjs`，在 3 个主题 × 2 种模式的 54 组前景/背景语义组合上检查 WCAG。最近一次通过结果的最低值为 `on-brand / brand-solid = 6.31:1`（default / light）。
+- Axiom Default 与 DeepWork 的 Primitive 色阶采用 **OKLCH**，定义于 `packages/tokens/tokens.json`。Netfree 是不可改写的生产兼容主题，其颜色直接冻结为基线 Commit `9cfbd3cabfed…` 提取的原始值，不从 Axiom Default 推导。
+- `packages/tokens/themes.json` 把语义角色、基础尺寸与产品兼容 Token 分开维护；`packages/tokens/scripts/build.mjs` 生成全量 `dist/tokens.css`、各主题独立 `dist/themes/*.css` 与元数据。
+- 构建后运行 `scripts/check-contrast.mjs`，在 3 个主题 × 2 种模式的 54 组前景/背景语义组合上检查 WCAG。最近一次通过结果的最低值为 `text-muted / canvas = 4.66:1`（netfree / light）。Netfree 原始实色与兼容值完整保存在 `--ax-netfree-*` Token 中。
 - 浏览器产物使用 CSS Custom Properties；语义变量名是 `--ax-<role>`，Primitive 名为 `--ax-color-<family>-<step>` 或 `--ax-<group>-<key>`。
 
 ### 2.2 语义角色
@@ -39,17 +39,28 @@ Axiom UI 的视觉方向是“经过校准的仪器”：冷静、精确、克�
 
 | 主题 | Primitive 主色 | 辅助强调 | 产品意图 |
 | --- | --- | --- | --- |
-| `default` / Axiom Default | `brand-axiom`，青蓝信号 | `accent-amber` | 独立品牌，理性、清晰，用于文档与通用场景 |
-| `deepwork` / DeepWork | `brand-cobalt`，钴蓝 | `accent-violet` | 安静的石墨工作区，强调内容与成果，面向长时间桌面使用 |
-| `netfree` / Netfree | `brand-qut`，理工蓝 | `accent-red` | 保留校园品牌工程感，品牌红只做关键强调、紧急或校徽语境 |
+| `default` / Axiom Default | `brand-axiom`，青蓝信号 | `accent-amber` | 独立品牌，吸收 Tone UI 的克制与层级思想，只用于文档、新产品和通用展示 |
+| `deepwork` / DeepWork | 黑白灰中性阶 | 中性阶 | 极简、安静、精确、专注；远离蓝紫渐变、大面积彩色、玻璃拟态和过重阴影，只保留必要语义色 |
+| `netfree` / Netfree | 原始 Radix Indigo `#3e63dd` | 原始 AI Violet `#7c3aed` | **生产视觉兼容主题**：以 `9cfbd3c` 为唯一事实源，完整承载原色系、字体、间距、圆角、阴影、尺寸和响应式行为 |
 
-产品主题只改变 `themes.json` 中的语义映射，不改变组件 API、状态名、键盘行为或可访问规则。
+产品主题只改变语义、基础与兼容 Token，不改变组件 API、状态名、键盘行为或可访问规则。Netfree 的原始品牌红 `#871c21` 只在校徽/品牌标识语境保留，不作为交互主色；这些原始值保存在 `--ax-netfree-*` 兼容层，不要求当前 Netfree 为使用 Axiom 而改变视觉。
 
 ### 2.4 浅色、深色与密度
 
-- DOM 通过 `data-axiom-theme` 选择主题，通过 `data-axiom-color-scheme="light|dark"` 选择明暗；Netfree 的既有 `html.dark` 由 `installAxiomTheme` 同步，DeepWork 由根容器属性同步。
+- DOM 必须通过显式 `data-axiom-theme` 选择主题，通过 `data-axiom-color-scheme="light|dark"` 选择明暗。Axiom Default 不再写入 `:root`；全局 reset 限定在 `.ax-root` 内，不覆盖宿主产品的 `body`、字体、标题、表单或 Element Plus。
+- 可只加载 `@ujnzxw/axiom-css/themes/<name>.css` 的单主题产物，避免其他产品变量进入构建。DeepWork 由根容器属性选择 `deepwork`；Netfree 当前优先保留原 Sass/CSS Token 实现，Axiom 兼容主题只作为经像素验证后的可选适配层，不在生产页面自动启用。
 - 深色模式保持表面层级和语义对比，不把所有颜色简单反相；状态色在深色下使用更亮的对应阶与更暗的 `-subtle` 背景。
 - 密度 Token：`compact: 0.86`、`comfortable: 1`、`spacious: 1.18`。运维表格与模型目录可使用紧凑密度；聊天和文档保持舒适密度。
+
+### 2.5 非对称视觉演进策略（2026-12-16 负责人决策）
+
+| 产品 | 策略 | 约束 |
+| --- | --- | --- |
+| Netfree | **视觉兼容优先** | 生产有真实用户；恢复并保持 `9cfbd3c` 的原始视觉、布局、控件与操作习惯。未获明确授权，不进行大规模视觉风格变更 |
+| DeepWork | **中性色重新设计** | 仍处研发阶段；可继续优化布局、组件和交互，坚持黑白灰、内容优先与克制的语义反馈 |
+| Axiom Default | **独立设计系统展示** | 用于文档、新产品与通用展示，不默认继承到任何既有产品 |
+
+视觉恢复优先于组件迁移率。某个 Axiom 组件若暂时不能视觉兼容 Netfree，应恢复该产品原有实现，再独立改进 Axiom 适配层。
 
 ## 3. 排版系统
 

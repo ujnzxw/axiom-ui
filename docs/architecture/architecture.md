@@ -38,8 +38,9 @@
 └────────────────┘   │ tokens/sync  │   └──────────────────┘
                      └──────────────┘
 
-DeepWork ───────► Axiom React + Axiom CSS + Axiom Icons
-Netfree  ───────► Axiom Vue   + Axiom CSS + Axiom Icons
+DeepWork ───────► Axiom React + Axiom CSS + Axiom Icons（中性色主题）
+Netfree baseline ─X 不自动继承 Axiom Default / reset / 字体 / 几何
+Netfree  ── 可选 opt-in  ──► Axiom Netfree 兼容主题（须像素验证后启用）
                        │
                        ▼
              禁止 Axiom 反向依赖产品
@@ -51,8 +52,8 @@ Netfree  ───────► Axiom Vue   + Axiom CSS + Axiom Icons
 
 | 包 | 责任 | 当前实现要点 |
 | --- | --- | --- |
-| `@ujnzxw/axiom-tokens` | Primitive 与语义主题真源 | `tokens.json` 使用 OKLCH；`themes.json` 定义 default/deepwork/netfree 浅/深色；编译出 `tokens.css`、元数据与对比度校验 |
-| `@ujnzxw/axiom-css` | 框架无关 CSS 契约 | `reset`、`components`、`ai`、`utilities` 分层；构建时把 Axiom Token 与各层合并为自包含 `dist/index.css`，消费者不额外安装 Token 包也可显示正确主题 |
+| `@ujnzxw/axiom-tokens` | Primitive、语义与产品主题真源 | Default/DeepWork 使用 OKLCH；Netfree 冻结 `9cfbd3c` 的 161 个浅色/57 个暗色兼容 Token 与完整基础参数；显式 `data-axiom-theme` 选择，构建出全量 CSS、独立 `themes/*.css`、DTCG 与对比度校验 |
+| `@ujnzxw/axiom-css` | 框架无关 CSS 契约 | `reset` 仅作用于 `.ax-root`，不触碰宿主 `body`；`components`、`ai`、`utilities` 分层；构建时合并自包含 `dist/index.css` 并复制独立产品主题 |
 | `@ujnzxw/axiom-icons` | 统一图标词汇 | 55 个可信图标名，使用 24×24 网格、1.75 描边；React、Vue 与静态 SVG 共用定义；不把模型输入拼成 SVG HTML |
 | `@ujnzxw/axiom-react` | React 原生组件 | 使用 React props、refs、state、forwardRef 与原生事件；包括基础、输入、布局、反馈、数据和 AI Native 组件 |
 | `@ujnzxw/axiom-vue` | Vue 原生组件 | 使用 Vue `defineComponent`、render functions、slots、props、emits；Catalog 中 64 个组件均有 `Axiom<Name>` 导出，另有卡片子部件等公共导出 |
@@ -73,7 +74,7 @@ Netfree  ───────► Axiom Vue   + Axiom CSS + Axiom Icons
 ### 4.2 产品消费现状
 
 - **DeepWork**：`apps/desktop/package.json` 通过 `file:vendor/axiom-ui/ujnzxw-axiom-{css,icons,react}-0.1.0.tgz` 消费；tarball 复制入产品仓库，生产构建不依赖本机 `axiom-ui` 绝对路径。
-- **Netfree**：`package.json` 与 `package-lock.json` 记录 `file:../axiom-ui/releases/ujnzxw-axiom-{css,icons,vue}-0.1.0.tgz`，是相对路径，适合当前同工作区联调；独立 CI 仍需把对应 tarball 纳入 Netfree vendor 目录或接入私有 Registry。
+- **Netfree**：2026-12-16 起改为严格视觉兼容。当前分支恢复 `9cfbd3c` 的原始样式与组件实现，不再加载 Axiom CSS、Vue 组件或主题桥；原 Axiom 迁移工作保留在 `backup/netfree-demo-20261216` 与历史提交 `74b7826`。Axiom 的 Netfree 主题完整保留在 Token 包中，待未来逐像素验证后才可作为可选适配层接入。
 - 版本升级/回滚：构建新的语义版本 tarball 与 checksums → 产品更新依赖并安装 → 运行产品现有门禁与新版本审计。回滚时恢复旧 tarball 和锁文件即可，不需要远端服务。
 - 未配置远程 Registry 不影响本地研发；未执行公开 npm 发布或生产部署。
 
@@ -100,7 +101,8 @@ tokens.json（Primitive/OKLCH/字号/空间/圆角/阴影/动效/密度）
         ▼
 scripts/build.mjs + themes.json（语义映射）
         │
-        ├── dist/tokens.css（:root、[data-axiom-theme]、dark 选择器）
+        ├── dist/tokens.css（仅 Primitive 在 :root；语义只绑定显式 [data-axiom-theme]）
+        ├── dist/themes/{default,deepwork,netfree}.css（产品可单独加载）
         ├── dist/index.js（themeMetadata / schemaVersion）
         └── scripts/check-contrast.mjs（54 组组合校验）
         │
@@ -113,8 +115,8 @@ React / Vue 组件类名 → 产品主题适配层
 
 产品边界适配原则：
 
-- DeepWork 将既有 `--canvas`、`--shell`、`--panel`、`--text-*`、`--accent`、`--border-*`、`--shadow-*` 等映射到 `--ax-*`，保留旧语义名避免一次性重写全部 CSS。
-- Netfree 将 `--ui-*` 与 Element Plus `--ep-*` 映射到 Axiom 的 `netfree` 主题，同时保留旧包装组件 props/events，并在内部委托 Axiom Vue。
+- DeepWork 将既有 `--canvas`、`--shell`、`--panel`、`--text-*`、`--accent`、`--border-*`、`--shadow-*` 等映射到 Axiom DeepWork 中性主题，保留旧语义名并继续优化布局与交互。
+- Netfree 当前保留原 `--ui-*`、Sass Token、Element Plus 包装与页面实现；Axiom `netfree` 主题保存原值但不自动注入。未来适配必须显式加载单主题 CSS、限定 `.ax-root`，并以 A/C 截图一致为门槛。
 - 页面新 CSS 不得继续复制颜色/字号/圆角真值；临时桥接只存在产品边界，不能反向进入 Axiom。
 
 ## 7. AI Native 与 Generative UI 安全边界

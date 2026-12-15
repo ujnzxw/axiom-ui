@@ -30,3 +30,10 @@ The docs site runs at `http://127.0.0.1:4180/`.
 | `@ujnzxw/axiom-cli` | `audit`, `doctor`, `tokens`, `components`, `sync` |
 
 Product adapters live in `themes/deepwork` and `themes/netfree`; they override semantic variables and never leak business logic into Axiom.
+
+## Theme contract
+
+- Theme selection is explicit: set `data-axiom-theme="default|deepwork|netfree"` on the host element. Axiom Default is not applied to the document root when CSS is loaded by a product.
+- `@ujnzxw/axiom-css/reset.css` is scoped to `.ax-root`; it does not restyle host `body`, headings, controls or elements outside Axiom.
+- `default` is the independent Axiom/Tone-informed theme for documentation and new products. `deepwork` uses black, white, gray and semantic status colors only. `netfree` freezes the real production baseline (`9cfbd3c`) and owns all original colors, typography, geometry, elevation, control sizes and compatibility tokens.
+- Netfree is on a visual-compatibility track: do not apply Axiom components or theme variables to Netfree unless the result is pixel-preserving and explicitly validated. DeepWork may continue neutral redesign work.

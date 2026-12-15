@@ -41,6 +41,35 @@ describe("Axiom repository policy", () => {
     expect(Object.values(themes).every((theme) => Object.keys(theme.light).length >= 30 && Object.keys(theme.dark).length === Object.keys(theme.light).length)).toBe(true);
   });
 
+  it("keeps Axiom Default opt-in and product themes scoped away from the host document", () => {
+    const tokensCss = readFileSync(join(packagesDir, "tokens/dist/tokens.css"), "utf8");
+    const resetCss = readFileSync(join(packagesDir, "css/src/reset.css"), "utf8");
+    expect(tokensCss).toContain('[data-axiom-theme="default"] {');
+    expect(tokensCss).not.toContain(':root, [data-axiom-theme="default"]');
+    expect(tokensCss).not.toContain(":root[data-axiom-color-scheme=\"dark\"]");
+    expect(resetCss).toContain(".ax-root *,");
+    expect(resetCss).toContain("box-sizing: border-box;");
+    expect(resetCss).not.toMatch(/(^|\n)body\s*\{/);
+    expect(resetCss).not.toMatch(/(^|\n)\*,\s*\*::before/);
+  });
+
+  it("freezes Netfree visual compatibility and neutralizes DeepWork brand colors", () => {
+    const themes = JSON.parse(readFileSync(join(packagesDir, "tokens/themes.json"), "utf8")) as Record<string, { light: Record<string, string>; dark: Record<string, string>; foundations?: Record<string, string>; compatibility?: { light: Record<string, string>; dark: Record<string, string> }; source?: { baselineCommit: string } }>;
+    expect(themes.netfree?.source?.baselineCommit).toBe("9cfbd3cabfed33f41adee6627a3e358cdb8e5ece");
+    expect(themes.netfree?.light.canvas).toBe("#f5f5f7");
+    expect(themes.netfree?.light["brand-solid"]).toBe("#3e63dd");
+    expect(themes.netfree?.light["accent-solid"]).toBe("#7c3aed");
+    expect(themes.netfree?.compatibility?.light["--ax-netfree-brand-red"]).toBe("#871c21");
+    expect(themes.netfree?.compatibility?.light["--ax-netfree-primary-1"]).toBe("#fdfdfe");
+    expect(themes.netfree?.dark.canvas).toBe("#0f172a");
+    expect(themes.netfree?.foundations?.["--ax-font-size"]).toBe("14px");
+    expect(Object.keys(themes.netfree?.compatibility?.light ?? {}).length).toBeGreaterThanOrEqual(150);
+    const deepworkCss = readFileSync(join(packagesDir, "tokens/dist/themes/deepwork.css"), "utf8");
+    expect(deepworkCss).not.toContain("brand-cobalt");
+    expect(deepworkCss).not.toContain("accent-violet");
+    expect(deepworkCss).toContain("var(--ax-color-neutral-11)");
+  });
+
   it("exports every catalog entry from both native framework packages", async () => {
     const registry = await import(join(packagesDir, "registry/dist/index.js")) as { componentCatalog: Array<{ name: string }> };
     const react = await import(join(packagesDir, "react/dist/index.js")) as Record<string, unknown>;
