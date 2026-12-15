@@ -8,6 +8,8 @@
 cd ~/Developer/axiom-ui
 pnpm install --frozen-lockfile
 pnpm build
+pnpm lint
+pnpm format:check
 pnpm test
 pnpm docs:build
 pnpm check:licenses
@@ -67,15 +69,15 @@ pnpm desktop:build
 pnpm quality:fast
 ```
 
-真实桌面视觉复验收尾后，单独记录 Electron 截图与测试结果，不用浏览器原型代替 Electron。
+本轮已经生成真实 Electron 重构前后截图并完成五组桌面冒烟；项目悬停断言出现一次偶发失败，单独重跑通过。浏览器原型仍不能替代 Electron 验证。
 
 ## 3. Netfree 师生端与运维端
 
-当前 `package-lock.json` 指向同工作区相对路径 `../axiom-ui/releases/`。在独立 CI 使用前，应把对应 tarball 纳入 Netfree 仓库的 vendor 目录或配置私有 Registry。
+CSS、Icons 与 Vue 三个 Axiom 0.1.0 tarball 已固化到 `vendor/axiom-ui/`，`package.json` 与 `package-lock.json` 都使用仓库内相对路径，干净检出不再依赖兄弟目录。
 
 ```sh
 cd ~/Developer/netfree-web
-npm ci --ignore-scripts --no-audit --no-fund
+npm ci
 npm run dev
 ```
 
