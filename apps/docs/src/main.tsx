@@ -7,6 +7,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@ujnzxw/axiom-css/styles.css";
+import "@ujnzxw/axiom-charts/styles.css";
+import "@ujnzxw/axiom-markdown/styles.css";
+import "@ujnzxw/axiom-workbench/styles.css";
 import "./docs.css";
 import { App } from "./App.js";
 

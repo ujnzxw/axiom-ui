@@ -1,15 +1,20 @@
 {
   "version": "0.2.0",
   "stats": {
-    "total": 74,
+    "total": 159,
     "categories": {
       "foundation": 15,
-      "input": 13,
+      "input": 29,
       "layout": 6,
-      "navigation": 5,
-      "feedback": 12,
-      "data": 8,
-      "ai": 15
+      "navigation": 13,
+      "feedback": 19,
+      "data": 9,
+      "ai": 15,
+      "visualization": 15,
+      "content": 9,
+      "workspace": 9,
+      "knowledge": 10,
+      "review": 10
     }
   },
   "components": [
@@ -36,7 +41,26 @@
         "保留原生 button 语义",
         "图标补充文本或可访问名称"
       ],
-      "avoid": "同屏放置多个主按钮"
+      "avoid": "同屏放置多个主按钮",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "IconButton",
@@ -60,7 +84,26 @@
         "必须提供 accessible label",
         "Tooltip 只作补充"
       ],
-      "avoid": "用字符箭头代替图标"
+      "avoid": "用字符箭头代替图标",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "ButtonGroup",
@@ -80,7 +123,26 @@
       "accessibility": [
         "提供 group 语义和组标题"
       ],
-      "avoid": "把无关操作拼成工具栏"
+      "avoid": "把无关操作拼成工具栏",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Link",
@@ -102,7 +164,26 @@
       "accessibility": [
         "保持可辨识的下划线或焦点，外链说明目标"
       ],
-      "avoid": "用链接执行数据写入"
+      "avoid": "用链接执行数据写入",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Icon",
@@ -122,7 +203,26 @@
         "装饰性图标 aria-hidden",
         "有含义时提供 label"
       ],
-      "avoid": "拼接不可信 SVG 字符串"
+      "avoid": "拼接不可信 SVG 字符串",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Avatar",
@@ -142,7 +242,26 @@
       "accessibility": [
         "图片提供 alt，失败时保留可读缩写"
       ],
-      "avoid": "用头像替代姓名"
+      "avoid": "用头像替代姓名",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Badge",
@@ -167,7 +286,26 @@
       "accessibility": [
         "颜色之外同时给文字或图标含义"
       ],
-      "avoid": "只靠颜色传达状态"
+      "avoid": "只靠颜色传达状态",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Tag",
@@ -192,7 +330,26 @@
       "accessibility": [
         "删除类标签提供独立可访问按钮"
       ],
-      "avoid": "把长段落塞入标签"
+      "avoid": "把长段落塞入标签",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Divider",
@@ -212,7 +369,26 @@
       "accessibility": [
         "保留 hr 语义，装饰性分隔标记 hidden"
       ],
-      "avoid": "用大量分割线代替信息层级"
+      "avoid": "用大量分割线代替信息层级",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Typography",
@@ -239,7 +415,26 @@
         "维持标题层级和可读行长",
         "不要跳级"
       ],
-      "avoid": "为每个页面自定义字号"
+      "avoid": "为每个页面自定义字号",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Spinner",
@@ -258,7 +453,26 @@
       "accessibility": [
         "提供 role=status 或与 aria-busy 关联"
       ],
-      "avoid": "无状态地在后台永久旋转"
+      "avoid": "无状态地在后台永久旋转",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Skeleton",
@@ -279,7 +493,26 @@
         "aria-hidden 占用率",
         "容器报告加载态"
       ],
-      "avoid": "模拟与最终布局不同的骨架"
+      "avoid": "模拟与最终布局不同的骨架",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Progress",
@@ -299,7 +532,26 @@
       "accessibility": [
         "设置 progressbar 名称和值域"
       ],
-      "avoid": "把未知进度伪装成百分比"
+      "avoid": "把未知进度伪装成百分比",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Kbd",
@@ -318,7 +570,26 @@
       "accessibility": [
         "文案必须与同一命令定义一致"
       ],
-      "avoid": "展示并不存在的快捷键"
+      "avoid": "展示并不存在的快捷键",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "ScrollArea",
@@ -338,7 +609,26 @@
       "accessibility": [
         "可聚焦滚动区域提供名称"
       ],
-      "avoid": "制造嵌套的全页滚动"
+      "avoid": "制造嵌套的全页滚动",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Input",
@@ -362,7 +652,26 @@
       "accessibility": [
         "通过 Field 关联 label、hint 和错误"
       ],
-      "avoid": "仅用 placeholder 代替标签"
+      "avoid": "仅用 placeholder 代替标签",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Textarea",
@@ -384,7 +693,26 @@
       "accessibility": [
         "错误与控件建立 aria-describedby 关联"
       ],
-      "avoid": "无限撑高破坏页面滚动"
+      "avoid": "无限撑高破坏页面滚动",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Select",
@@ -406,7 +734,26 @@
       "accessibility": [
         "保留原生键盘行为与可读 option 文本"
       ],
-      "avoid": "为少量选项伪造复杂下拉"
+      "avoid": "为少量选项伪造复杂下拉",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Checkbox",
@@ -427,7 +774,26 @@
       "accessibility": [
         "关联可见标签与说明"
       ],
-      "avoid": "点击整个段落执行危险操作"
+      "avoid": "点击整个段落执行危险操作",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "提供 unstyled 组合入口并保留原生语义",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Radio",
@@ -448,7 +814,26 @@
       "accessibility": [
         "同组共享 name 与组标签"
       ],
-      "avoid": "允许取消唯一必选项"
+      "avoid": "允许取消唯一必选项",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "提供 unstyled 组合入口并保留原生语义",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Switch",
@@ -470,7 +855,26 @@
       "accessibility": [
         "使用 switch 语义并保留可见标签"
       ],
-      "avoid": "要求保存后才生效的字段用开关"
+      "avoid": "要求保存后才生效的字段用开关",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "提供 unstyled 组合入口并保留原生语义",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Slider",
@@ -491,7 +895,26 @@
       "accessibility": [
         "展示当前值或范围"
       ],
-      "avoid": "缺少精确输入替代"
+      "avoid": "缺少精确输入替代",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Field",
@@ -513,7 +936,26 @@
         "label 关联控件",
         "错误使用 role=alert 或描述关联"
       ],
-      "avoid": "错误只出现在顶部 Toast"
+      "avoid": "错误只出现在顶部 Toast",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "FileUpload",
@@ -534,7 +976,26 @@
       "accessibility": [
         "键盘可触发并说明大小、类型和去向"
       ],
-      "avoid": "上传前隐藏外发范围"
+      "avoid": "上传前隐藏外发范围",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Combobox",
@@ -559,7 +1020,26 @@
         "输入框使用 combobox 语义并关联 listbox",
         "方向键移动、Enter 确认、Escape 关闭"
       ],
-      "avoid": "在选项多且需要自由输入时强迫用户逐项滚动"
+      "avoid": "在选项多且需要自由输入时强迫用户逐项滚动",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "AppShell",
@@ -580,7 +1060,26 @@
       "accessibility": [
         "提供跳到主内容的路径与地标"
       ],
-      "avoid": "用 div 堆出多层容器"
+      "avoid": "用 div 堆出多层容器",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Sidebar",
@@ -601,7 +1100,26 @@
       "accessibility": [
         "导航具备 aria-label，当前项使用 aria-current"
       ],
-      "avoid": "在侧栏复制主区全部信息"
+      "avoid": "在侧栏复制主区全部信息",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Header",
@@ -621,7 +1139,26 @@
       "accessibility": [
         "维持页面唯一 h1 和可定位控件"
       ],
-      "avoid": "把所有按钮都塞进标题栏"
+      "avoid": "把所有按钮都塞进标题栏",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Toolbar",
@@ -641,7 +1178,26 @@
       "accessibility": [
         "提供 toolbar 语义与分组"
       ],
-      "avoid": "把筛选表单和批量动作混在一起"
+      "avoid": "把筛选表单和批量动作混在一起",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Nav",
@@ -662,7 +1218,26 @@
       "accessibility": [
         "nav 地标、当前页 aria-current、键盘顺序自然"
       ],
-      "avoid": "把切换误实现成按钮却保留链接样式"
+      "avoid": "把切换误实现成按钮却保留链接样式",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Breadcrumb",
@@ -682,7 +1257,26 @@
       "accessibility": [
         "有序列表与当前页 aria-current"
       ],
-      "avoid": "替代主导航"
+      "avoid": "替代主导航",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Tabs",
@@ -704,7 +1298,26 @@
       "accessibility": [
         "tablist/tab/tabpanel 关系与键盘切换"
       ],
-      "avoid": "把独立路由强塞进标签页"
+      "avoid": "把独立路由强塞进标签页",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "提供 unstyled 组合入口并保留原生语义",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "SegmentedControl",
@@ -725,7 +1338,26 @@
       "accessibility": [
         "使用 pressed 或 radio 语义并给组名称"
       ],
-      "avoid": "用于超过五个长标签"
+      "avoid": "用于超过五个长标签",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Pagination",
@@ -745,7 +1377,26 @@
       "accessibility": [
         "当前页 aria-current，边界按钮禁用"
       ],
-      "avoid": "分页后丢失查询条件"
+      "avoid": "分页后丢失查询条件",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "SplitPane",
@@ -765,7 +1416,26 @@
       "accessibility": [
         "窄屏退化单列且保持唯一滚动责任"
       ],
-      "avoid": "两个区域同时争抢滚动"
+      "avoid": "两个区域同时争抢滚动",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Accordion",
@@ -785,7 +1455,26 @@
       "accessibility": [
         "使用原生 details/summary 或等价 ARIA"
       ],
-      "avoid": "隐藏完成任务必需的主操作"
+      "avoid": "隐藏完成任务必需的主操作",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Alert",
@@ -807,7 +1496,26 @@
       "accessibility": [
         "严重错误 role=alert，标题说明结果与下一步"
       ],
-      "avoid": "可恢复错误仅用自动消失 Toast"
+      "avoid": "可恢复错误仅用自动消失 Toast",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Banner",
@@ -831,7 +1539,26 @@
       "accessibility": [
         "允许关闭时保留可再次访问的信息"
       ],
-      "avoid": "无关通知占据全局顶部"
+      "avoid": "无关通知占据全局顶部",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Dialog",
@@ -851,7 +1578,26 @@
       "accessibility": [
         "模态语义、初始焦点、Escape、焦点恢复"
       ],
-      "avoid": "用弹窗承载长流程"
+      "avoid": "用弹窗承载长流程",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "提供 unstyled 组合入口并保留原生语义",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Drawer",
@@ -873,7 +1619,26 @@
       "accessibility": [
         "模态标记、关闭控制、窄屏安全宽度"
       ],
-      "avoid": "层级抽屉叠三层"
+      "avoid": "层级抽屉叠三层",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Toast",
@@ -895,7 +1660,26 @@
       "accessibility": [
         "polite 区域、关闭控制、足够停留时间"
       ],
-      "avoid": "用 Toast 承载必须处理授权"
+      "avoid": "用 Toast 承载必须处理授权",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Tooltip",
@@ -918,7 +1702,26 @@
         "以 aria-describedby 关联说明",
         "Escape 可关闭，触控不能只依赖悬浮"
       ],
-      "avoid": "在提示中放必须操作的按钮或长段说明"
+      "avoid": "在提示中放必须操作的按钮或长段说明",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "提供 unstyled 组合入口并保留原生语义",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Menu",
@@ -940,7 +1743,26 @@
       "accessibility": [
         "menu/menuitem、Escape 与方向键、焦点返回"
       ],
-      "avoid": "把导航链接伪装成菜单命令"
+      "avoid": "把导航链接伪装成菜单命令",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "提供 unstyled 组合入口并保留原生语义",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Popover",
@@ -967,7 +1789,26 @@
         "浮层有可访问名称",
         "外部点击与 Escape 可关闭，Escape 后焦点返回触发器"
       ],
-      "avoid": "用于长流程或缺少清晰触发器关系的内容"
+      "avoid": "用于长流程或缺少清晰触发器关系的内容",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "HoverCard",
@@ -991,7 +1832,26 @@
         "触发元素通过 aria-describedby 关联详情",
         "支持延迟、Escape 与焦点返回"
       ],
-      "avoid": "承载必须填写的表单、授权或主操作"
+      "avoid": "承载必须填写的表单、授权或主操作",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "ContextMenu",
@@ -1014,7 +1874,26 @@
         "菜单拥有标签",
         "方向键、Home/End 与 Escape 可用，关闭后归还焦点"
       ],
-      "avoid": "把唯一关键操作藏在右键菜单"
+      "avoid": "把唯一关键操作藏在右键菜单",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "CommandPalette",
@@ -1038,7 +1917,26 @@
       "accessibility": [
         "组合框与 listbox 关系、方向键/Enter/Escape、原生模态对话语义"
       ],
-      "avoid": "伪造命令结果或使用不可访问的自绘输入"
+      "avoid": "伪造命令结果或使用不可访问的自绘输入",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "DateRangePicker",
@@ -1063,7 +1961,26 @@
         "触发按钮声明弹出语义",
         "方向键移动日期，Escape 关闭并归还焦点"
       ],
-      "avoid": "用两个独立自由文本输入冒充日期区间"
+      "avoid": "用两个独立自由文本输入冒充日期区间",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "TreeSelect",
@@ -1089,7 +2006,26 @@
         "树节点保留层级与选中状态",
         "方向键遍历、Enter 选择、Escape 关闭"
       ],
-      "avoid": "把深层树强制展平成无序标签"
+      "avoid": "把深层树强制展平成无序标签",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "VirtualDataGrid",
@@ -1113,7 +2049,26 @@
         "网格保留行/列计数、表头与选中行",
         "键盘上下移动并滚动到可见区"
       ],
-      "avoid": "把十万行一次性挂载到 DOM"
+      "avoid": "把十万行一次性挂载到 DOM",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "RichTextEditor",
@@ -1137,7 +2092,26 @@
         "工具栏按钮提供名称和按下状态",
         "粘贴只接收纯文本，输出移除脚本、属性与危险节点"
       ],
-      "avoid": "把未净化 HTML 直接渲染或保存"
+      "avoid": "把未净化 HTML 直接渲染或保存",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "EmptyState",
@@ -1157,7 +2131,26 @@
       "accessibility": [
         "标题和操作具备语义，装饰图标隐藏"
       ],
-      "avoid": "只展示空白插画"
+      "avoid": "只展示空白插画",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Statistic",
@@ -1178,7 +2171,26 @@
       "accessibility": [
         "数字对齐，变化同时给符号和文字"
       ],
-      "avoid": "缺少口径和时间的孤立数字"
+      "avoid": "缺少口径和时间的孤立数字",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "DataTable",
@@ -1200,7 +2212,26 @@
       "accessibility": [
         "caption、列标题、空态与窄屏滚动责任"
       ],
-      "avoid": "移动端挤压成不可读列"
+      "avoid": "移动端挤压成不可读列",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "List",
@@ -1220,7 +2251,26 @@
       "accessibility": [
         "使用列表语义与可读焦点"
       ],
-      "avoid": "所有列表都做成卡片"
+      "avoid": "所有列表都做成卡片",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "DescriptionList",
@@ -1239,7 +2289,26 @@
       "accessibility": [
         "使用 dl/dt/dd 语义"
       ],
-      "avoid": "用占位值掩盖缺失数据"
+      "avoid": "用占位值掩盖缺失数据",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Timeline",
@@ -1261,7 +2330,26 @@
       "accessibility": [
         "有序列表与真实时间戳"
       ],
-      "avoid": "伪造未发生的步骤"
+      "avoid": "伪造未发生的步骤",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "CodeBlock",
@@ -1281,7 +2369,30 @@
       "accessibility": [
         "等宽字体、局部滚动、语言标注"
       ],
-      "avoid": "把可执行用户输入作为 HTML 注入"
+      "avoid": "把可执行用户输入作为 HTML 注入",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "核心入口保留兼容实现；可选 Markdown 模块提供独立实现",
+      "alsoAvailableIn": [
+        "@ujnzxw/axiom-markdown/react",
+        "@ujnzxw/axiom-markdown/vue"
+      ]
     },
     {
       "name": "Tree",
@@ -1301,7 +2412,26 @@
       "accessibility": [
         "树语义与层级指示"
       ],
-      "avoid": "无必要地给树加拖拽"
+      "avoid": "无必要地给树加拖拽",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Conversation",
@@ -1322,7 +2452,26 @@
       "accessibility": [
         "对话地标、内容顺序与滚动锚点"
       ],
-      "avoid": "自动滚动打断用户阅读"
+      "avoid": "自动滚动打断用户阅读",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Message",
@@ -1344,7 +2493,26 @@
       "accessibility": [
         "作者可见，流式区域报告忙碌"
       ],
-      "avoid": "用气泡包裹所有助手内容"
+      "avoid": "用气泡包裹所有助手内容",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "StreamingText",
@@ -1364,7 +2532,26 @@
       "accessibility": [
         "aria-busy 仅在真实流打开时为真"
       ],
-      "avoid": "用定时器伪造输出"
+      "avoid": "用定时器伪造输出",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "ThinkingIndicator",
@@ -1385,7 +2572,26 @@
         "状态文案与 aria-live",
         "不展示隐藏推理"
       ],
-      "avoid": "把思考时长做成装饰动画"
+      "avoid": "把思考时长做成装饰动画",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Composer",
@@ -1408,7 +2614,26 @@
         "输入法组合期不发送",
         "Enter 与 Shift+Enter 明确"
       ],
-      "avoid": "在忙碌时仍允许重复提交"
+      "avoid": "在忙碌时仍允许重复提交",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Suggestion",
@@ -1429,7 +2654,26 @@
       "accessibility": [
         "使用按钮语义，文本即动作"
       ],
-      "avoid": "制造用户没问过的长段落"
+      "avoid": "制造用户没问过的长段落",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "ToolCall",
@@ -1451,7 +2695,26 @@
       "accessibility": [
         "名称、摘要和状态可读，详情可展开"
       ],
-      "avoid": "暴露令牌或隐藏参数"
+      "avoid": "暴露令牌或隐藏参数",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "ExecutionTimeline",
@@ -1475,7 +2738,26 @@
       "accessibility": [
         "有序列表、真实事件时间与状态"
       ],
-      "avoid": "前端补造工具步骤"
+      "avoid": "前端补造工具步骤",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "TaskPlan",
@@ -1497,7 +2779,26 @@
       "accessibility": [
         "步骤状态图标和文字同时表达"
       ],
-      "avoid": "把计划伪装成已完成结果"
+      "avoid": "把计划伪装成已完成结果",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "TaskProgress",
@@ -1517,7 +2818,26 @@
       "accessibility": [
         "进度值来自真实任务状态"
       ],
-      "avoid": "用随机百分比制造进展"
+      "avoid": "用随机百分比制造进展",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "ApprovalRequest",
@@ -1540,7 +2860,26 @@
         "说明动作、对象和后果",
         "焦点可到达"
       ],
-      "avoid": "授权只能通过 Toast 撤销"
+      "avoid": "授权只能通过 Toast 撤销",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Citation",
@@ -1560,7 +2899,30 @@
       "accessibility": [
         "链接提供完整来源名称"
       ],
-      "avoid": "编造不存在的引用"
+      "avoid": "编造不存在的引用",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "核心入口保留兼容实现；可选 Markdown 模块提供独立实现",
+      "alsoAvailableIn": [
+        "@ujnzxw/axiom-markdown/react",
+        "@ujnzxw/axiom-markdown/vue"
+      ]
     },
     {
       "name": "SourceList",
@@ -1580,7 +2942,26 @@
       "accessibility": [
         "来源标题和定位可访问"
       ],
-      "avoid": "只给域名不给来源"
+      "avoid": "只给域名不给来源",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "Artifact",
@@ -1601,7 +2982,26 @@
       "accessibility": [
         "标题、状态和操作可读，预览安全隔离"
       ],
-      "avoid": "执行未提供的文件操作"
+      "avoid": "执行未提供的文件操作",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
     },
     {
       "name": "ContextUsage",
@@ -1622,7 +3022,3434 @@
       "accessibility": [
         "文本百分比与进度含义并存"
       ],
-      "avoid": "在数据缺失时伪造占用"
+      "avoid": "在数据缺失时伪造占用",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom UI 原有公开组件",
+      "research": "首轮通用化与双产品视觉等价迁移形成的组件契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "语义元素与可覆盖类名契约",
+      "docs": "complete",
+      "tests": [
+        "React/Vue 交互或构建测试"
+      ],
+      "consumerMigration": "partial",
+      "limitations": "当前以 jsdom 与组件契约测试为主，产品级浏览器覆盖以迁移报告为准"
+    },
+    {
+      "name": "ChartContainer",
+      "slug": "chart-container",
+      "category": "visualization",
+      "summary": "统一图表标题、说明、加载、空态与图例框架",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart",
+      "states": [
+        "default",
+        "loading",
+        "empty"
+      ],
+      "accessibility": [
+        "标题与说明形成可访问名称和描述"
+      ],
+      "avoid": "让业务卡片重复实现图表状态",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "ChartLegend",
+      "slug": "chart-legend",
+      "category": "visualization",
+      "summary": "以文本与色块解释图表系列",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart-legend",
+      "states": [
+        "default",
+        "wrap"
+      ],
+      "accessibility": [
+        "不单独依赖颜色区分系列"
+      ],
+      "avoid": "省略系列名称或把图例当操作按钮",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "ChartTooltip",
+      "slug": "chart-tooltip",
+      "category": "visualization",
+      "summary": "为图表数据点提供可聚焦的详情",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart-tooltip",
+      "states": [
+        "hidden",
+        "visible"
+      ],
+      "accessibility": [
+        "数值和单位以文本表达"
+      ],
+      "avoid": "用只悬停可见的提示承载关键结论",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "LineChart",
+      "slug": "line-chart",
+      "category": "visualization",
+      "summary": "展示连续区间的趋势",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__svg",
+      "states": [
+        "default",
+        "empty",
+        "loading"
+      ],
+      "accessibility": [
+        "提供图表名称与等价数据摘要"
+      ],
+      "avoid": "用截断纵轴夸大微小变化",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "AreaChart",
+      "slug": "area-chart",
+      "category": "visualization",
+      "summary": "强调连续数值的累计与分组",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__svg",
+      "states": [
+        "default",
+        "empty",
+        "loading"
+      ],
+      "accessibility": [
+        "重叠系列仍可显式分辨"
+      ],
+      "avoid": "用面积遮盖其他系列而不说明",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "BarChart",
+      "slug": "bar-chart",
+      "category": "visualization",
+      "summary": "比较离散分类的数量",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__svg",
+      "states": [
+        "default",
+        "empty",
+        "loading"
+      ],
+      "accessibility": [
+        "分类标签保持可读"
+      ],
+      "avoid": "使用倾斜三维柱形",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "HorizontalBarChart",
+      "slug": "horizontal-bar-chart",
+      "category": "visualization",
+      "summary": "比较较多分类或长名称",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__svg",
+      "states": [
+        "default",
+        "empty",
+        "loading"
+      ],
+      "accessibility": [
+        "长分类可换行或被完整读取"
+      ],
+      "avoid": "为少量短标签增加冗余方向选择",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "Sparkline",
+      "slug": "sparkline",
+      "category": "visualization",
+      "summary": "在受限空间呈现单一趋势",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__svg",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "父级提供真实指标与变化说明"
+      ],
+      "avoid": "省略基线导致趋势误读",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "PieChart",
+      "slug": "pie-chart",
+      "category": "visualization",
+      "summary": "展示少量部分的组成",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__svg",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "扇区类别和图例文字对应"
+      ],
+      "avoid": "用饼图比较超过七个精确数值",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "DonutChart",
+      "slug": "donut-chart",
+      "category": "visualization",
+      "summary": "在环形中心展示总量或单一关键值",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__svg",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "中心信息不是唯一的数据说明"
+      ],
+      "avoid": "把中心数字伪装成图表自动计算结果",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "ScatterChart",
+      "slug": "scatter-chart",
+      "category": "visualization",
+      "summary": "展示两个连续维度的分布与相关",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__svg",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "坐标轴、单位与点数量可读"
+      ],
+      "avoid": "由散点图推断未经验证的因果",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "RadarChart",
+      "slug": "radar-chart",
+      "category": "visualization",
+      "summary": "比较少数对象在多个维度上的轮廓",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__svg",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "轴名称与尺度清晰"
+      ],
+      "avoid": "用超过八个轴或面积遮盖精度",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "Heatmap",
+      "slug": "heatmap",
+      "category": "visualization",
+      "summary": "按行列与强度展示密集矩阵",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__heatmap",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "提供可读数值与视觉强度双重编码"
+      ],
+      "avoid": "只靠低对比颜色区分数值",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "Gauge",
+      "slug": "gauge",
+      "category": "visualization",
+      "summary": "展示有明确范围的关键指标",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart__gauge",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "同时显示数值、单位、范围与标签"
+      ],
+      "avoid": "对没有上限的指标制造仪表盘",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "MiniTrend",
+      "slug": "mini-trend",
+      "category": "visualization",
+      "summary": "在指标卡内组合迷你趋势、变化与标签",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-chart--mini",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "趋势语义与文字变化同时存在"
+      ],
+      "avoid": "在紧凑卡片里隐藏数据时间口径",
+      "packageName": "@ujnzxw/axiom-charts/react",
+      "vuePackageName": "@ujnzxw/axiom-charts/vue",
+      "source": "Axiom 独立 SVG 图表几何与可选模块",
+      "research": "比较 ECharts、Recharts、visx 的图表分工，拆分设计 Token、主题默认值、图表配置和数据",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "纯几何与数据模型可从包根入口使用；SVG 视觉层位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 几何与语义测试；主题对比度检查"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前不含跨系列十字准星、刷选缩放和大数据降采样；SVG 提示以焦点与安全文本呈现"
+    },
+    {
+      "name": "Markdown",
+      "slug": "markdown",
+      "category": "content",
+      "summary": "把安全 Markdown AST 渲染为结构化内容",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-markdown",
+      "states": [
+        "default",
+        "streaming"
+      ],
+      "accessibility": [
+        "保留标题层级、列表和链接语义"
+      ],
+      "avoid": "把原始 HTML 交给注入入口",
+      "packageName": "@ujnzxw/axiom-markdown/react",
+      "vuePackageName": "@ujnzxw/axiom-markdown/vue",
+      "source": "Axiom 安全 Markdown AST 与阅读组件",
+      "research": "对照 CommonMark 的块级语义与成熟阅读界面，采用结构化节点，不执行原始 HTML",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口导出安全 AST、标题提取与解析选项；视觉渲染位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 安全解析、危险链接、局部表格溢出和流式完整性测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "Math 是可访问文本排版，不包含 KaTeX 排版引擎；语法高亮为基础词法着色"
+    },
+    {
+      "name": "MarkdownViewer",
+      "slug": "markdown-viewer",
+      "category": "content",
+      "summary": "面向中文长文的带目录阅读界面",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-markdown-viewer",
+      "states": [
+        "default",
+        "toc",
+        "empty"
+      ],
+      "accessibility": [
+        "标题可生成目录并保持可读顺序"
+      ],
+      "avoid": "隐藏目录或制造不可读的行长",
+      "packageName": "@ujnzxw/axiom-markdown/react",
+      "vuePackageName": "@ujnzxw/axiom-markdown/vue",
+      "source": "Axiom 安全 Markdown AST 与阅读组件",
+      "research": "对照 CommonMark 的块级语义与成熟阅读界面，采用结构化节点，不执行原始 HTML",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口导出安全 AST、标题提取与解析选项；视觉渲染位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 安全解析、危险链接、局部表格溢出和流式完整性测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "Math 是可访问文本排版，不包含 KaTeX 排版引擎；语法高亮为基础词法着色"
+    },
+    {
+      "name": "StreamingMarkdown",
+      "slug": "streaming-markdown",
+      "category": "content",
+      "summary": "投影真实流入且可能暂不完整的 Markdown",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-markdown--streaming",
+      "states": [
+        "idle",
+        "streaming",
+        "complete"
+      ],
+      "accessibility": [
+        "仅由 busy 报告流状态"
+      ],
+      "avoid": "用计时器伪造源源不断的内容",
+      "packageName": "@ujnzxw/axiom-markdown/react",
+      "vuePackageName": "@ujnzxw/axiom-markdown/vue",
+      "source": "Axiom 安全 Markdown AST 与阅读组件",
+      "research": "对照 CommonMark 的块级语义与成熟阅读界面，采用结构化节点，不执行原始 HTML",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口导出安全 AST、标题提取与解析选项；视觉渲染位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 安全解析、危险链接、局部表格溢出和流式完整性测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "Math 是可访问文本排版，不包含 KaTeX 排版引擎；语法高亮为基础词法着色"
+    },
+    {
+      "name": "SyntaxHighlight",
+      "slug": "syntax-highlight",
+      "category": "content",
+      "summary": "为代码文本提供轻量词法着色与复制",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-markdown-code",
+      "states": [
+        "default",
+        "copy",
+        "overflow"
+      ],
+      "accessibility": [
+        "代码保持可复制文本与局部滚动"
+      ],
+      "avoid": "把未经信任的标记作为 HTML 插入",
+      "packageName": "@ujnzxw/axiom-markdown/react",
+      "vuePackageName": "@ujnzxw/axiom-markdown/vue",
+      "source": "Axiom 安全 Markdown AST 与阅读组件",
+      "research": "对照 CommonMark 的块级语义与成熟阅读界面，采用结构化节点，不执行原始 HTML",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口导出安全 AST、标题提取与解析选项；视觉渲染位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 安全解析、危险链接、局部表格溢出和流式完整性测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "Math 是可访问文本排版，不包含 KaTeX 排版引擎；语法高亮为基础词法着色"
+    },
+    {
+      "name": "InlineCode",
+      "slug": "inline-code",
+      "category": "content",
+      "summary": "在正文中区分短代码与普通文字",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-inline-code",
+      "states": [
+        "default",
+        "wrap"
+      ],
+      "accessibility": [
+        "不改变文本的可选择性与朗读顺序"
+      ],
+      "avoid": "为长段落使用行内代码样式",
+      "packageName": "@ujnzxw/axiom-markdown/react",
+      "vuePackageName": "@ujnzxw/axiom-markdown/vue",
+      "source": "Axiom 安全 Markdown AST 与阅读组件",
+      "research": "对照 CommonMark 的块级语义与成熟阅读界面，采用结构化节点，不执行原始 HTML",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口导出安全 AST、标题提取与解析选项；视觉渲染位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 安全解析、危险链接、局部表格溢出和流式完整性测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "Math 是可访问文本排版，不包含 KaTeX 排版引擎；语法高亮为基础词法着色"
+    },
+    {
+      "name": "Math",
+      "slug": "math",
+      "category": "content",
+      "summary": "以可访问文本呈现数学表达式",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-math",
+      "states": [
+        "inline",
+        "block"
+      ],
+      "accessibility": [
+        "提供 label 或保留原始表达式"
+      ],
+      "avoid": "把未验证输入交给可执行排版脚本",
+      "packageName": "@ujnzxw/axiom-markdown/react",
+      "vuePackageName": "@ujnzxw/axiom-markdown/vue",
+      "source": "Axiom 安全 Markdown AST 与阅读组件",
+      "research": "对照 CommonMark 的块级语义与成熟阅读界面，采用结构化节点，不执行原始 HTML",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口导出安全 AST、标题提取与解析选项；视觉渲染位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 安全解析、危险链接、局部表格溢出和流式完整性测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "Math 是可访问文本排版，不包含 KaTeX 排版引擎；语法高亮为基础词法着色"
+    },
+    {
+      "name": "Table",
+      "slug": "table",
+      "category": "content",
+      "summary": "渲染带标题和对齐关系的 Markdown 表格",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-markdown-table",
+      "states": [
+        "default",
+        "overflow"
+      ],
+      "accessibility": [
+        "caption 与表头语义完整"
+      ],
+      "avoid": "让宽表撑破阅读容器",
+      "packageName": "@ujnzxw/axiom-markdown/react",
+      "vuePackageName": "@ujnzxw/axiom-markdown/vue",
+      "source": "Axiom 安全 Markdown AST 与阅读组件",
+      "research": "对照 CommonMark 的块级语义与成熟阅读界面，采用结构化节点，不执行原始 HTML",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口导出安全 AST、标题提取与解析选项；视觉渲染位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 安全解析、危险链接、局部表格溢出和流式完整性测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "Math 是可访问文本排版，不包含 KaTeX 排版引擎；语法高亮为基础词法着色"
+    },
+    {
+      "name": "RichContent",
+      "slug": "rich-content",
+      "category": "content",
+      "summary": "为结构化富内容提供统一排版边界",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-rich-content",
+      "states": [
+        "default",
+        "overflow"
+      ],
+      "accessibility": [
+        "只承载受信任的节点或受控内容"
+      ],
+      "avoid": "接收未经净化的任意 HTML",
+      "packageName": "@ujnzxw/axiom-markdown/react",
+      "vuePackageName": "@ujnzxw/axiom-markdown/vue",
+      "source": "Axiom 安全 Markdown AST 与阅读组件",
+      "research": "对照 CommonMark 的块级语义与成熟阅读界面，采用结构化节点，不执行原始 HTML",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口导出安全 AST、标题提取与解析选项；视觉渲染位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 安全解析、危险链接、局部表格溢出和流式完整性测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "Math 是可访问文本排版，不包含 KaTeX 排版引擎；语法高亮为基础词法着色"
+    },
+    {
+      "name": "DocumentViewer",
+      "slug": "document-viewer",
+      "category": "content",
+      "summary": "组合标题、元信息、目录与只读正文",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-document-viewer",
+      "states": [
+        "default",
+        "loading",
+        "empty"
+      ],
+      "accessibility": [
+        "文档标题与元信息可被辅助技术读取"
+      ],
+      "avoid": "把业务文件权限交给展示组件",
+      "packageName": "@ujnzxw/axiom-markdown/react",
+      "vuePackageName": "@ujnzxw/axiom-markdown/vue",
+      "source": "Axiom 安全 Markdown AST 与阅读组件",
+      "research": "对照 CommonMark 的块级语义与成熟阅读界面，采用结构化节点，不执行原始 HTML",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口导出安全 AST、标题提取与解析选项；视觉渲染位于 ./react 与 ./vue",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 安全解析、危险链接、局部表格溢出和流式完整性测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "Math 是可访问文本排版，不包含 KaTeX 排版引擎；语法高亮为基础词法着色"
+    },
+    {
+      "name": "SplitView",
+      "slug": "split-view",
+      "category": "workspace",
+      "summary": "组织可调整比例的水平或垂直双区域",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-split-view",
+      "states": [
+        "horizontal",
+        "vertical",
+        "resized"
+      ],
+      "accessibility": [
+        "分隔器可聚焦并用键盘调整"
+      ],
+      "avoid": "在两个区域同时制造全页滚动",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 可序列化布局模型与受控工作区组件",
+      "research": "比较可调整面板、可停靠布局和标签拖放的成熟交互，保留浏览器原生拖放与键盘操作",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口提供布局、标签、尺寸恢复与序列化契约；持久化由消费者负责",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 布局恢复、调整、折叠、最大化和键盘重排测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前支持矩形分栏和同组标签重排，不包含跨窗口、自由坐标停靠或跨进程同步"
+    },
+    {
+      "name": "ResizablePanel",
+      "slug": "resizable-panel",
+      "category": "workspace",
+      "summary": "以最小最大尺寸约束可调整面板",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-resizable-panel",
+      "states": [
+        "expanded",
+        "collapsed",
+        "resizing"
+      ],
+      "accessibility": [
+        "折叠与尺寸变化具有可访问名称"
+      ],
+      "avoid": "允许面板缩成不可恢复的零宽度",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 可序列化布局模型与受控工作区组件",
+      "research": "比较可调整面板、可停靠布局和标签拖放的成熟交互，保留浏览器原生拖放与键盘操作",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口提供布局、标签、尺寸恢复与序列化契约；持久化由消费者负责",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 布局恢复、调整、折叠、最大化和键盘重排测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前支持矩形分栏和同组标签重排，不包含跨窗口、自由坐标停靠或跨进程同步"
+    },
+    {
+      "name": "PanelGroup",
+      "slug": "panel-group",
+      "category": "workspace",
+      "summary": "管理多个可调整和可折叠面板",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-panel-group",
+      "states": [
+        "default",
+        "resizing"
+      ],
+      "accessibility": [
+        "面板标题与分隔器建立名称关系"
+      ],
+      "avoid": "把无关浮层塞进常驻面板组",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 可序列化布局模型与受控工作区组件",
+      "research": "比较可调整面板、可停靠布局和标签拖放的成熟交互，保留浏览器原生拖放与键盘操作",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口提供布局、标签、尺寸恢复与序列化契约；持久化由消费者负责",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 布局恢复、调整、折叠、最大化和键盘重排测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前支持矩形分栏和同组标签重排，不包含跨窗口、自由坐标停靠或跨进程同步"
+    },
+    {
+      "name": "Workspace",
+      "slug": "workspace",
+      "category": "workspace",
+      "summary": "提供可恢复的通用多区域工作台",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-workspace",
+      "states": [
+        "default",
+        "restored",
+        "empty"
+      ],
+      "accessibility": [
+        "区域各有地标与可辨认标题"
+      ],
+      "avoid": "在组件内绑定产品业务工作区",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 可序列化布局模型与受控工作区组件",
+      "research": "比较可调整面板、可停靠布局和标签拖放的成熟交互，保留浏览器原生拖放与键盘操作",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口提供布局、标签、尺寸恢复与序列化契约；持久化由消费者负责",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 布局恢复、调整、折叠、最大化和键盘重排测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前支持矩形分栏和同组标签重排，不包含跨窗口、自由坐标停靠或跨进程同步"
+    },
+    {
+      "name": "DockLayout",
+      "slug": "dock-layout",
+      "category": "workspace",
+      "summary": "以可折叠、最大化和调整的结构组织停靠区域",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-dock-layout",
+      "states": [
+        "default",
+        "collapsed",
+        "maximized"
+      ],
+      "accessibility": [
+        "最大化与恢复保持焦点和可撤销路径"
+      ],
+      "avoid": "提供无法用键盘完成的唯一拖放操作",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 可序列化布局模型与受控工作区组件",
+      "research": "比较可调整面板、可停靠布局和标签拖放的成熟交互，保留浏览器原生拖放与键盘操作",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口提供布局、标签、尺寸恢复与序列化契约；持久化由消费者负责",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 布局恢复、调整、折叠、最大化和键盘重排测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前支持矩形分栏和同组标签重排，不包含跨窗口、自由坐标停靠或跨进程同步"
+    },
+    {
+      "name": "TabGroup",
+      "slug": "tab-group",
+      "category": "workspace",
+      "summary": "在面板内管理可切换与恢复的标签",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-tab-group",
+      "states": [
+        "selected",
+        "empty",
+        "overflow"
+      ],
+      "accessibility": [
+        "使用 tab 关系并支持方向键"
+      ],
+      "avoid": "让关闭标签的动作依赖微小像素目标",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 可序列化布局模型与受控工作区组件",
+      "research": "比较可调整面板、可停靠布局和标签拖放的成熟交互，保留浏览器原生拖放与键盘操作",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口提供布局、标签、尺寸恢复与序列化契约；持久化由消费者负责",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 布局恢复、调整、折叠、最大化和键盘重排测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前支持矩形分栏和同组标签重排，不包含跨窗口、自由坐标停靠或跨进程同步"
+    },
+    {
+      "name": "DraggableTabs",
+      "slug": "draggable-tabs",
+      "category": "workspace",
+      "summary": "支持拖拽与键盘重排的标签集合",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-draggable-tabs",
+      "states": [
+        "default",
+        "dragging",
+        "disabled"
+      ],
+      "accessibility": [
+        "拖拽不是重排的唯一方式"
+      ],
+      "avoid": "在指针移动中立即提交不可逆业务变化",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 可序列化布局模型与受控工作区组件",
+      "research": "比较可调整面板、可停靠布局和标签拖放的成熟交互，保留浏览器原生拖放与键盘操作",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口提供布局、标签、尺寸恢复与序列化契约；持久化由消费者负责",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 布局恢复、调整、折叠、最大化和键盘重排测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前支持矩形分栏和同组标签重排，不包含跨窗口、自由坐标停靠或跨进程同步"
+    },
+    {
+      "name": "PanelHeader",
+      "slug": "panel-header",
+      "category": "workspace",
+      "summary": "统一工作面板的标题与操作区域",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-panel-header",
+      "states": [
+        "default",
+        "collapsed"
+      ],
+      "accessibility": [
+        "标题层级清晰，动作具备名称"
+      ],
+      "avoid": "让面板头部承担页面唯一 h1",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 可序列化布局模型与受控工作区组件",
+      "research": "比较可调整面板、可停靠布局和标签拖放的成熟交互，保留浏览器原生拖放与键盘操作",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口提供布局、标签、尺寸恢复与序列化契约；持久化由消费者负责",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 布局恢复、调整、折叠、最大化和键盘重排测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前支持矩形分栏和同组标签重排，不包含跨窗口、自由坐标停靠或跨进程同步"
+    },
+    {
+      "name": "PanelToolbar",
+      "slug": "panel-toolbar",
+      "category": "workspace",
+      "summary": "组织针对当前面板的紧凑操作",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-panel-toolbar",
+      "states": [
+        "default",
+        "wrap"
+      ],
+      "accessibility": [
+        "toolbar 语义并保留键盘顺序"
+      ],
+      "avoid": "混入整个产品的全局导航",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 可序列化布局模型与受控工作区组件",
+      "research": "比较可调整面板、可停靠布局和标签拖放的成熟交互，保留浏览器原生拖放与键盘操作",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "包根入口提供布局、标签、尺寸恢复与序列化契约；持久化由消费者负责",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 布局恢复、调整、折叠、最大化和键盘重排测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "当前支持矩形分栏和同组标签重排，不包含跨窗口、自由坐标停靠或跨进程同步"
+    },
+    {
+      "name": "Command",
+      "slug": "command",
+      "category": "navigation",
+      "summary": "声明可搜索、可禁用并可执行的命令数据",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-command",
+      "states": [
+        "enabled",
+        "disabled"
+      ],
+      "accessibility": [
+        "名称与动作结果以文本表达"
+      ],
+      "avoid": "在数据对象中偷偷执行权限判断",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 命令注册表、作用域、快捷键归一化与呈现层",
+      "research": "比较现代命令面板和作用域快捷键系统，业务执行与系统注册留给宿主",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "命令注册、搜索、作用域、平台归一化与冲突检测不依赖渲染层",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 搜索、禁用、作用域、捕获与冲突测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不拦截浏览器或操作系统保留快捷键，不持久化用户键位，也不执行应用业务命令"
+    },
+    {
+      "name": "CommandGroup",
+      "slug": "command-group",
+      "category": "navigation",
+      "summary": "按稳定语义分组呈现命令",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-command-group",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "分组拥有可读名称"
+      ],
+      "avoid": "按单个用户临时偏好打乱组",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 命令注册表、作用域、快捷键归一化与呈现层",
+      "research": "比较现代命令面板和作用域快捷键系统，业务执行与系统注册留给宿主",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "命令注册、搜索、作用域、平台归一化与冲突检测不依赖渲染层",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 搜索、禁用、作用域、捕获与冲突测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不拦截浏览器或操作系统保留快捷键，不持久化用户键位，也不执行应用业务命令"
+    },
+    {
+      "name": "CommandRegistry",
+      "slug": "command-registry",
+      "category": "navigation",
+      "summary": "搜索和解析调用方注册的命令",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-command-registry",
+      "states": [
+        "default",
+        "empty",
+        "disabled"
+      ],
+      "accessibility": [
+        "禁用原因可被读出"
+      ],
+      "avoid": "把业务命令硬编码进组件",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 命令注册表、作用域、快捷键归一化与呈现层",
+      "research": "比较现代命令面板和作用域快捷键系统，业务执行与系统注册留给宿主",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "命令注册、搜索、作用域、平台归一化与冲突检测不依赖渲染层",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 搜索、禁用、作用域、捕获与冲突测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不拦截浏览器或操作系统保留快捷键，不持久化用户键位，也不执行应用业务命令"
+    },
+    {
+      "name": "CommandScope",
+      "slug": "command-scope",
+      "category": "navigation",
+      "summary": "按上下文限定命令可见性与执行作用域",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-command-scope",
+      "states": [
+        "active",
+        "inactive"
+      ],
+      "accessibility": [
+        "当前作用域可由辅助技术理解"
+      ],
+      "avoid": "依赖焦点位置猜测业务作用域",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 命令注册表、作用域、快捷键归一化与呈现层",
+      "research": "比较现代命令面板和作用域快捷键系统，业务执行与系统注册留给宿主",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "命令注册、搜索、作用域、平台归一化与冲突检测不依赖渲染层",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 搜索、禁用、作用域、捕获与冲突测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不拦截浏览器或操作系统保留快捷键，不持久化用户键位，也不执行应用业务命令"
+    },
+    {
+      "name": "Shortcut",
+      "slug": "shortcut",
+      "category": "navigation",
+      "summary": "归一化展示跨平台快捷键",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-shortcut",
+      "states": [
+        "default",
+        "disabled"
+      ],
+      "accessibility": [
+        "符号与平台键名都可理解"
+      ],
+      "avoid": "展示应用并未注册的快捷键",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 命令注册表、作用域、快捷键归一化与呈现层",
+      "research": "比较现代命令面板和作用域快捷键系统，业务执行与系统注册留给宿主",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "命令注册、搜索、作用域、平台归一化与冲突检测不依赖渲染层",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 搜索、禁用、作用域、捕获与冲突测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不拦截浏览器或操作系统保留快捷键，不持久化用户键位，也不执行应用业务命令"
+    },
+    {
+      "name": "ShortcutRecorder",
+      "slug": "shortcut-recorder",
+      "category": "navigation",
+      "summary": "让用户记录新的按键组合",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-shortcut-recorder",
+      "states": [
+        "idle",
+        "recording",
+        "captured",
+        "error"
+      ],
+      "accessibility": [
+        "录制状态有文本且可取消"
+      ],
+      "avoid": "自动占用操作系统保留快捷键",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 命令注册表、作用域、快捷键归一化与呈现层",
+      "research": "比较现代命令面板和作用域快捷键系统，业务执行与系统注册留给宿主",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "命令注册、搜索、作用域、平台归一化与冲突检测不依赖渲染层",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 搜索、禁用、作用域、捕获与冲突测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不拦截浏览器或操作系统保留快捷键，不持久化用户键位，也不执行应用业务命令"
+    },
+    {
+      "name": "ShortcutConflict",
+      "slug": "shortcut-conflict",
+      "category": "navigation",
+      "summary": "说明快捷键与其他作用域的冲突",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-shortcut-conflict",
+      "states": [
+        "clear",
+        "conflict"
+      ],
+      "accessibility": [
+        "冲突对象与解决选择可读"
+      ],
+      "avoid": "静默覆盖更具体的快捷键",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 命令注册表、作用域、快捷键归一化与呈现层",
+      "research": "比较现代命令面板和作用域快捷键系统，业务执行与系统注册留给宿主",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "命令注册、搜索、作用域、平台归一化与冲突检测不依赖渲染层",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 搜索、禁用、作用域、捕获与冲突测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不拦截浏览器或操作系统保留快捷键，不持久化用户键位，也不执行应用业务命令"
+    },
+    {
+      "name": "KeyboardHints",
+      "slug": "keyboard-hints",
+      "category": "navigation",
+      "summary": "按真实注册命令汇总键盘提示",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-keyboard-hints",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "提示与命令名称成对出现"
+      ],
+      "avoid": "生成不存在的快捷键说明",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 命令注册表、作用域、快捷键归一化与呈现层",
+      "research": "比较现代命令面板和作用域快捷键系统，业务执行与系统注册留给宿主",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "命令注册、搜索、作用域、平台归一化与冲突检测不依赖渲染层",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 搜索、禁用、作用域、捕获与冲突测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不拦截浏览器或操作系统保留快捷键，不持久化用户键位，也不执行应用业务命令"
+    },
+    {
+      "name": "NotificationCenter",
+      "slug": "notification-center",
+      "category": "feedback",
+      "summary": "组合通知筛选、列表、批量动作和状态",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-notification-center",
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "ready"
+      ],
+      "accessibility": [
+        "整体状态变化用文字报告"
+      ],
+      "avoid": "直接绑定消息推送或业务 API",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 纯受控通知中心",
+      "research": "比较持久通知收件箱的类别、未读、批量选择、时间分组和恢复状态",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "通知模型、筛选和时间分组为纯函数；组件仅发出事件和受控选择",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、未读、批量、分组及空/错误状态测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不提供推送、数据库、实时订阅或服务端已读同步"
+    },
+    {
+      "name": "NotificationList",
+      "slug": "notification-list",
+      "category": "feedback",
+      "summary": "按类别与时间分组呈现通知条目",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-notification-list",
+      "states": [
+        "default",
+        "grouped",
+        "empty"
+      ],
+      "accessibility": [
+        "列表顺序与时间分组可朗读"
+      ],
+      "avoid": "用无限滚动隐藏关键未读",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 纯受控通知中心",
+      "research": "比较持久通知收件箱的类别、未读、批量选择、时间分组和恢复状态",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "通知模型、筛选和时间分组为纯函数；组件仅发出事件和受控选择",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、未读、批量、分组及空/错误状态测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不提供推送、数据库、实时订阅或服务端已读同步"
+    },
+    {
+      "name": "NotificationItem",
+      "slug": "notification-item",
+      "category": "feedback",
+      "summary": "呈现单条通知、状态、动作和选择",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-notification-item",
+      "states": [
+        "unread",
+        "read",
+        "selected",
+        "action"
+      ],
+      "accessibility": [
+        "未读不只依靠粗体或颜色"
+      ],
+      "avoid": "把破坏性批量动作放在行主体",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 纯受控通知中心",
+      "research": "比较持久通知收件箱的类别、未读、批量选择、时间分组和恢复状态",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "通知模型、筛选和时间分组为纯函数；组件仅发出事件和受控选择",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、未读、批量、分组及空/错误状态测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不提供推送、数据库、实时订阅或服务端已读同步"
+    },
+    {
+      "name": "NotificationGroup",
+      "slug": "notification-group",
+      "category": "feedback",
+      "summary": "以可读时间标题组织通知",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-notification-group",
+      "states": [
+        "expanded",
+        "collapsed"
+      ],
+      "accessibility": [
+        "分组标题与条目数量可读"
+      ],
+      "avoid": "按浏览器时区误标历史时间",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 纯受控通知中心",
+      "research": "比较持久通知收件箱的类别、未读、批量选择、时间分组和恢复状态",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "通知模型、筛选和时间分组为纯函数；组件仅发出事件和受控选择",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、未读、批量、分组及空/错误状态测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不提供推送、数据库、实时订阅或服务端已读同步"
+    },
+    {
+      "name": "NotificationBadge",
+      "slug": "notification-badge",
+      "category": "feedback",
+      "summary": "表达未读或分类计数",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-notification-badge",
+      "states": [
+        "zero",
+        "count",
+        "overflow"
+      ],
+      "accessibility": [
+        "同时提供屏幕文本含义"
+      ],
+      "avoid": "只显示无上限的大数字",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 纯受控通知中心",
+      "research": "比较持久通知收件箱的类别、未读、批量选择、时间分组和恢复状态",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "通知模型、筛选和时间分组为纯函数；组件仅发出事件和受控选择",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、未读、批量、分组及空/错误状态测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不提供推送、数据库、实时订阅或服务端已读同步"
+    },
+    {
+      "name": "NotificationFilter",
+      "slug": "notification-filter",
+      "category": "feedback",
+      "summary": "按全部、未读或业务提供类别筛选",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-notification-filter",
+      "states": [
+        "all",
+        "unread",
+        "category"
+      ],
+      "accessibility": [
+        "当前筛选和数量可读"
+      ],
+      "avoid": "筛选后丢失批量选择上下文",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 纯受控通知中心",
+      "research": "比较持久通知收件箱的类别、未读、批量选择、时间分组和恢复状态",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "通知模型、筛选和时间分组为纯函数；组件仅发出事件和受控选择",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、未读、批量、分组及空/错误状态测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不提供推送、数据库、实时订阅或服务端已读同步"
+    },
+    {
+      "name": "NotificationActions",
+      "slug": "notification-actions",
+      "category": "feedback",
+      "summary": "提供已读、删除与业务提供的批量操作",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-notification-actions",
+      "states": [
+        "default",
+        "disabled",
+        "busy"
+      ],
+      "accessibility": [
+        "每个动作具有独立名称"
+      ],
+      "avoid": "组件自行执行删除或读取 API",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 纯受控通知中心",
+      "research": "比较持久通知收件箱的类别、未读、批量选择、时间分组和恢复状态",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "通知模型、筛选和时间分组为纯函数；组件仅发出事件和受控选择",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、未读、批量、分组及空/错误状态测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不提供推送、数据库、实时订阅或服务端已读同步"
+    },
+    {
+      "name": "MemoryList",
+      "slug": "memory-list",
+      "category": "knowledge",
+      "summary": "浏览、搜索和选择通用记忆条目",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-memory-list",
+      "states": [
+        "default",
+        "selected",
+        "empty"
+      ],
+      "accessibility": [
+        "选中项与列表名称可读"
+      ],
+      "avoid": "绑定具体记忆存储结构",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 通用记忆和知识浏览交互",
+      "research": "提炼列表、卡片、编辑、检查器与资源选择模式，避免绑定存储协议",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "记忆和知识资源使用调用方传入的数据与回调查询，不假设存储结构",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 选择、搜索、编辑、空态与资源元数据测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不含向量检索、知识图谱、模型写入、来源鉴权和业务同步"
+    },
+    {
+      "name": "MemoryCard",
+      "slug": "memory-card",
+      "category": "knowledge",
+      "summary": "以标题、摘要、标签和更新时间呈现记忆",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-memory-card",
+      "states": [
+        "default",
+        "selected"
+      ],
+      "accessibility": [
+        "标签不是理解内容的唯一途径"
+      ],
+      "avoid": "把整段长文塞入紧凑卡片",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 通用记忆和知识浏览交互",
+      "research": "提炼列表、卡片、编辑、检查器与资源选择模式，避免绑定存储协议",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "记忆和知识资源使用调用方传入的数据与回调查询，不假设存储结构",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 选择、搜索、编辑、空态与资源元数据测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不含向量检索、知识图谱、模型写入、来源鉴权和业务同步"
+    },
+    {
+      "name": "MemoryEditor",
+      "slug": "memory-editor",
+      "category": "knowledge",
+      "summary": "受控编辑记忆标题、正文、标签与范围",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-memory-editor",
+      "states": [
+        "edit",
+        "dirty",
+        "disabled",
+        "error"
+      ],
+      "accessibility": [
+        "字段均有标签，错误就位显示"
+      ],
+      "avoid": "保存时直接调用后台存储",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 通用记忆和知识浏览交互",
+      "research": "提炼列表、卡片、编辑、检查器与资源选择模式，避免绑定存储协议",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "记忆和知识资源使用调用方传入的数据与回调查询，不假设存储结构",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 选择、搜索、编辑、空态与资源元数据测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不含向量检索、知识图谱、模型写入、来源鉴权和业务同步"
+    },
+    {
+      "name": "MemoryInspector",
+      "slug": "memory-inspector",
+      "category": "knowledge",
+      "summary": "查看选中记忆的完整内容与元数据",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-memory-inspector",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "元数据用描述列表语义"
+      ],
+      "avoid": "在检查器内隐藏用户主要编辑入口",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 通用记忆和知识浏览交互",
+      "research": "提炼列表、卡片、编辑、检查器与资源选择模式，避免绑定存储协议",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "记忆和知识资源使用调用方传入的数据与回调查询，不假设存储结构",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 选择、搜索、编辑、空态与资源元数据测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不含向量检索、知识图谱、模型写入、来源鉴权和业务同步"
+    },
+    {
+      "name": "KnowledgeBrowser",
+      "slug": "knowledge-browser",
+      "category": "knowledge",
+      "summary": "组合主题导航、查询与资源浏览",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-knowledge-browser",
+      "states": [
+        "default",
+        "filtered",
+        "empty"
+      ],
+      "accessibility": [
+        "主题与搜索状态可读"
+      ],
+      "avoid": "把知识引擎和检索协议嵌入展示层",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 通用记忆和知识浏览交互",
+      "research": "提炼列表、卡片、编辑、检查器与资源选择模式，避免绑定存储协议",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "记忆和知识资源使用调用方传入的数据与回调查询，不假设存储结构",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 选择、搜索、编辑、空态与资源元数据测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不含向量检索、知识图谱、模型写入、来源鉴权和业务同步"
+    },
+    {
+      "name": "KnowledgeSpace",
+      "slug": "knowledge-space",
+      "category": "knowledge",
+      "summary": "组织主题集合、条目与检查区域",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-knowledge-space",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "区域拥有可辨认地标"
+      ],
+      "avoid": "把个人与团队权限判断写进组件",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 通用记忆和知识浏览交互",
+      "research": "提炼列表、卡片、编辑、检查器与资源选择模式，避免绑定存储协议",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "记忆和知识资源使用调用方传入的数据与回调查询，不假设存储结构",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 选择、搜索、编辑、空态与资源元数据测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不含向量检索、知识图谱、模型写入、来源鉴权和业务同步"
+    },
+    {
+      "name": "TopicCollection",
+      "slug": "topic-collection",
+      "category": "knowledge",
+      "summary": "展示可选知识主题及数量",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-topic-collection",
+      "states": [
+        "default",
+        "selected",
+        "empty"
+      ],
+      "accessibility": [
+        "当前主题使用选中语义"
+      ],
+      "avoid": "用无法辨认的装饰色块充当主题",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 通用记忆和知识浏览交互",
+      "research": "提炼列表、卡片、编辑、检查器与资源选择模式，避免绑定存储协议",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "记忆和知识资源使用调用方传入的数据与回调查询，不假设存储结构",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 选择、搜索、编辑、空态与资源元数据测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不含向量检索、知识图谱、模型写入、来源鉴权和业务同步"
+    },
+    {
+      "name": "ContextResource",
+      "slug": "context-resource",
+      "category": "knowledge",
+      "summary": "描述可供引用的上下文资源",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-context-resource",
+      "states": [
+        "default",
+        "selected",
+        "disabled"
+      ],
+      "accessibility": [
+        "来源、类型和状态以文字表达"
+      ],
+      "avoid": "暴露未授权的内部资源位置",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 通用记忆和知识浏览交互",
+      "research": "提炼列表、卡片、编辑、检查器与资源选择模式，避免绑定存储协议",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "记忆和知识资源使用调用方传入的数据与回调查询，不假设存储结构",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 选择、搜索、编辑、空态与资源元数据测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不含向量检索、知识图谱、模型写入、来源鉴权和业务同步"
+    },
+    {
+      "name": "ResourcePicker",
+      "slug": "resource-picker",
+      "category": "knowledge",
+      "summary": "按查询和选择模式挑选上下文资源",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-resource-picker",
+      "states": [
+        "default",
+        "filtered",
+        "empty"
+      ],
+      "accessibility": [
+        "选择与禁用原因可读"
+      ],
+      "avoid": "选择后自动外发或写入资源",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 通用记忆和知识浏览交互",
+      "research": "提炼列表、卡片、编辑、检查器与资源选择模式，避免绑定存储协议",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "记忆和知识资源使用调用方传入的数据与回调查询，不假设存储结构",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 选择、搜索、编辑、空态与资源元数据测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不含向量检索、知识图谱、模型写入、来源鉴权和业务同步"
+    },
+    {
+      "name": "SourceInspector",
+      "slug": "source-inspector",
+      "category": "knowledge",
+      "summary": "检查来源标题、定位、摘要和元数据",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-source-inspector",
+      "states": [
+        "default",
+        "empty"
+      ],
+      "accessibility": [
+        "来源定位保持可读与可追溯"
+      ],
+      "avoid": "把未验证内容标为可信来源",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 通用记忆和知识浏览交互",
+      "research": "提炼列表、卡片、编辑、检查器与资源选择模式，避免绑定存储协议",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "记忆和知识资源使用调用方传入的数据与回调查询，不假设存储结构",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 选择、搜索、编辑、空态与资源元数据测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不含向量检索、知识图谱、模型写入、来源鉴权和业务同步"
+    },
+    {
+      "name": "ExecutionTrace",
+      "slug": "execution-trace",
+      "category": "review",
+      "summary": "按真实事件时间线投影执行轨迹",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-execution-trace",
+      "states": [
+        "running",
+        "complete",
+        "error",
+        "filtered"
+      ],
+      "accessibility": [
+        "真实状态与时间顺序可读"
+      ],
+      "avoid": "补造运行步骤或隐藏推理",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 执行轨迹、结构化数据、差异和成果审阅组件",
+      "research": "对照用户视图与技术事件双轨、行差异、版本切换和交付回执模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "事件、筛选、差异和回执数据均为调用方提供的受控值",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、折叠、版本、批准/拒绝和回执测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不判定敏感字段、不授权原始事件访问，也不执行真实业务审批"
+    },
+    {
+      "name": "TraceInspector",
+      "slug": "trace-inspector",
+      "category": "review",
+      "summary": "在友好视图与授权技术视图间检查轨迹",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-trace-inspector",
+      "states": [
+        "friendly",
+        "technical",
+        "empty"
+      ],
+      "accessibility": [
+        "仅展示调用方明确提供的事件字段"
+      ],
+      "avoid": "默认暴露原始敏感事件",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 执行轨迹、结构化数据、差异和成果审阅组件",
+      "research": "对照用户视图与技术事件双轨、行差异、版本切换和交付回执模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "事件、筛选、差异和回执数据均为调用方提供的受控值",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、折叠、版本、批准/拒绝和回执测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不判定敏感字段、不授权原始事件访问，也不执行真实业务审批"
+    },
+    {
+      "name": "TraceEvent",
+      "slug": "trace-event",
+      "category": "review",
+      "summary": "呈现单条结构化执行事件",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-trace-event",
+      "states": [
+        "pending",
+        "running",
+        "success",
+        "error",
+        "skipped"
+      ],
+      "accessibility": [
+        "状态同时用文字表达"
+      ],
+      "avoid": "把事件描述写成未经证实的成功",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 执行轨迹、结构化数据、差异和成果审阅组件",
+      "research": "对照用户视图与技术事件双轨、行差异、版本切换和交付回执模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "事件、筛选、差异和回执数据均为调用方提供的受控值",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、折叠、版本、批准/拒绝和回执测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不判定敏感字段、不授权原始事件访问，也不执行真实业务审批"
+    },
+    {
+      "name": "TraceFilter",
+      "slug": "trace-filter",
+      "category": "review",
+      "summary": "按状态、类型或类别筛选执行事件",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-trace-filter",
+      "states": [
+        "default",
+        "filtered"
+      ],
+      "accessibility": [
+        "筛选条件可读且可清除"
+      ],
+      "avoid": "筛选时改写原始事件集合",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 执行轨迹、结构化数据、差异和成果审阅组件",
+      "research": "对照用户视图与技术事件双轨、行差异、版本切换和交付回执模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "事件、筛选、差异和回执数据均为调用方提供的受控值",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、折叠、版本、批准/拒绝和回执测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不判定敏感字段、不授权原始事件访问，也不执行真实业务审批"
+    },
+    {
+      "name": "EventDetail",
+      "slug": "event-detail",
+      "category": "review",
+      "summary": "以可访问方式展开事件事实和结构化字段",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-event-detail",
+      "states": [
+        "collapsed",
+        "expanded",
+        "empty"
+      ],
+      "accessibility": [
+        "展开状态和字段名称可读"
+      ],
+      "avoid": "把令牌、密钥或隐藏参数直接显示",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 执行轨迹、结构化数据、差异和成果审阅组件",
+      "research": "对照用户视图与技术事件双轨、行差异、版本切换和交付回执模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "事件、筛选、差异和回执数据均为调用方提供的受控值",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、折叠、版本、批准/拒绝和回执测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不判定敏感字段、不授权原始事件访问，也不执行真实业务审批"
+    },
+    {
+      "name": "StructuredDataViewer",
+      "slug": "structured-data-viewer",
+      "category": "review",
+      "summary": "安全展示键值、数组和嵌套结构",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-structured-data-viewer",
+      "states": [
+        "default",
+        "collapsed",
+        "overflow"
+      ],
+      "accessibility": [
+        "结构与复制内容保持文本安全"
+      ],
+      "avoid": "用 HTML 注入渲染任意结构",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 执行轨迹、结构化数据、差异和成果审阅组件",
+      "research": "对照用户视图与技术事件双轨、行差异、版本切换和交付回执模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "事件、筛选、差异和回执数据均为调用方提供的受控值",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、折叠、版本、批准/拒绝和回执测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不判定敏感字段、不授权原始事件访问，也不执行真实业务审批"
+    },
+    {
+      "name": "DiffViewer",
+      "slug": "diff-viewer",
+      "category": "review",
+      "summary": "逐行比较两个文本版本",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-diff-viewer",
+      "states": [
+        "unchanged",
+        "added",
+        "removed"
+      ],
+      "accessibility": [
+        "差异同时用符号与文字说明"
+      ],
+      "avoid": "仅靠红绿颜色区分增删",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 执行轨迹、结构化数据、差异和成果审阅组件",
+      "research": "对照用户视图与技术事件双轨、行差异、版本切换和交付回执模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "事件、筛选、差异和回执数据均为调用方提供的受控值",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、折叠、版本、批准/拒绝和回执测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不判定敏感字段、不授权原始事件访问，也不执行真实业务审批"
+    },
+    {
+      "name": "ArtifactReview",
+      "slug": "artifact-review",
+      "category": "review",
+      "summary": "组合成果预览、版本切换与审阅决定",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-artifact-review",
+      "states": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "accessibility": [
+        "审阅动作具有对象和后果名称"
+      ],
+      "avoid": "组件自行批准或写入业务系统",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 执行轨迹、结构化数据、差异和成果审阅组件",
+      "research": "对照用户视图与技术事件双轨、行差异、版本切换和交付回执模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "事件、筛选、差异和回执数据均为调用方提供的受控值",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、折叠、版本、批准/拒绝和回执测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不判定敏感字段、不授权原始事件访问，也不执行真实业务审批"
+    },
+    {
+      "name": "ReviewPanel",
+      "slug": "review-panel",
+      "category": "review",
+      "summary": "组织差异、说明和审阅状态区域",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-review-panel",
+      "states": [
+        "default",
+        "empty",
+        "submitted"
+      ],
+      "accessibility": [
+        "区域和动作均有可读名称"
+      ],
+      "avoid": "在未展示范围前默认确认",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 执行轨迹、结构化数据、差异和成果审阅组件",
+      "research": "对照用户视图与技术事件双轨、行差异、版本切换和交付回执模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "事件、筛选、差异和回执数据均为调用方提供的受控值",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、折叠、版本、批准/拒绝和回执测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不判定敏感字段、不授权原始事件访问，也不执行真实业务审批"
+    },
+    {
+      "name": "DeliveryReceipt",
+      "slug": "delivery-receipt",
+      "category": "review",
+      "summary": "记录并展示成果交付与审阅回执",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-delivery-receipt",
+      "states": [
+        "pending",
+        "complete",
+        "error"
+      ],
+      "accessibility": [
+        "状态、时间和字段以清楚文本呈现"
+      ],
+      "avoid": "用装饰性成功动画代替真实回执",
+      "packageName": "@ujnzxw/axiom-workbench/react",
+      "vuePackageName": "@ujnzxw/axiom-workbench/vue",
+      "source": "Axiom 执行轨迹、结构化数据、差异和成果审阅组件",
+      "research": "对照用户视图与技术事件双轨、行差异、版本切换和交付回执模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "事件、筛选、差异和回执数据均为调用方提供的受控值",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 筛选、折叠、版本、批准/拒绝和回执测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "不判定敏感字段、不授权原始事件访问，也不执行真实业务审批"
+    },
+    {
+      "name": "NumberInput",
+      "slug": "number-input",
+      "category": "input",
+      "summary": "精确采集受边界和精度约束的数字",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-number-input",
+      "states": [
+        "default",
+        "focus",
+        "invalid",
+        "disabled",
+        "readonly"
+      ],
+      "accessibility": [
+        "保留数字输入语义并关联标签和错误"
+      ],
+      "avoid": "用无法精确键入的滑块替代数值输入",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "NumberStepper",
+      "slug": "number-stepper",
+      "category": "input",
+      "summary": "通过输入与步进按钮调整数字",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-number-stepper",
+      "states": [
+        "default",
+        "focus",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": [
+        "步进按钮有名称，边界状态明确"
+      ],
+      "avoid": "在自由连续数域上滥用离散步进",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "DatePicker",
+      "slug": "date-picker",
+      "category": "input",
+      "summary": "使用原生日期语义选择单日",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-date-picker",
+      "states": [
+        "default",
+        "focus",
+        "invalid",
+        "disabled",
+        "clear"
+      ],
+      "accessibility": [
+        "标签和错误与原生输入关联"
+      ],
+      "avoid": "用自由文本伪装日期语义",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "TimePicker",
+      "slug": "time-picker",
+      "category": "input",
+      "summary": "使用原生时间语义选择时刻",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-time-picker",
+      "states": [
+        "default",
+        "focus",
+        "invalid",
+        "disabled",
+        "clear"
+      ],
+      "accessibility": [
+        "保留时间输入可访问名称"
+      ],
+      "avoid": "假设未声明的时区",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "DateTimePicker",
+      "slug": "date-time-picker",
+      "category": "input",
+      "summary": "使用原生 date-time 语义选择本地日期时间",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-date-time-picker",
+      "states": [
+        "default",
+        "focus",
+        "invalid",
+        "disabled",
+        "clear"
+      ],
+      "accessibility": [
+        "值格式与标签明确"
+      ],
+      "avoid": "把本地时间当成绝对 UTC 时间",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "SearchableSelect",
+      "slug": "searchable-select",
+      "category": "input",
+      "summary": "在可搜索选择器中选择单个值",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-searchable-select",
+      "states": [
+        "closed",
+        "open",
+        "filtered",
+        "disabled",
+        "clear"
+      ],
+      "accessibility": [
+        "复用 Combobox 键盘与 ARIA 关系"
+      ],
+      "avoid": "在下拉中隐藏当前已选值",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "MultiSelect",
+      "slug": "multi-select",
+      "category": "input",
+      "summary": "从选项集合选择并展示多个值",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-multi-select",
+      "states": [
+        "closed",
+        "open",
+        "selected",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": [
+        "选中值与移除动作可单独理解"
+      ],
+      "avoid": "保留已被禁止或失效的选项",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "ClearableSelect",
+      "slug": "clearable-select",
+      "category": "input",
+      "summary": "以原生选择语义选择并显式清空单值",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-clearable-select",
+      "states": [
+        "default",
+        "focus",
+        "invalid",
+        "disabled",
+        "clear"
+      ],
+      "accessibility": [
+        "清空按钮具有名称且保留标签"
+      ],
+      "avoid": "允许清空必填值却不显示错误",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "CheckboxGroup",
+      "slug": "checkbox-group",
+      "category": "input",
+      "summary": "把相关复选项组织成语义字段集",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-checkbox-group",
+      "states": [
+        "default",
+        "selected",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": [
+        "fieldset/legend 与环境错误关联"
+      ],
+      "avoid": "用独立复选框假装互斥选项",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "RadioGroup",
+      "slug": "radio-group",
+      "category": "input",
+      "summary": "组织互斥选择的单选字段集",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-radio-group",
+      "states": [
+        "default",
+        "selected",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": [
+        "同组共享名称与图例"
+      ],
+      "avoid": "允许所有项同时取消",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "SwitchGroup",
+      "slug": "switch-group",
+      "category": "input",
+      "summary": "把相关立即生效设置组织成组",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-switch-group",
+      "states": [
+        "default",
+        "selected",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": [
+        "每项保留独立开关名称"
+      ],
+      "avoid": "要求保存后生效的字段使用开关",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "Cascader",
+      "slug": "cascader",
+      "category": "input",
+      "summary": "沿层级路径选择值",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-cascader",
+      "states": [
+        "closed",
+        "open",
+        "expanded",
+        "selected",
+        "disabled",
+        "clear"
+      ],
+      "accessibility": [
+        "路径与失效选择可读"
+      ],
+      "avoid": "用多级悬停菜单隐藏返回和取消路径",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "Upload",
+      "slug": "upload",
+      "category": "input",
+      "summary": "组合文件选择区域与受控上传队列",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-upload",
+      "states": [
+        "empty",
+        "queued",
+        "uploading",
+        "error",
+        "complete"
+      ],
+      "accessibility": [
+        "选择文件、取消与重试都有名称"
+      ],
+      "avoid": "在组件中偷偷开始网络传输",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "UploadQueue",
+      "slug": "upload-queue",
+      "category": "input",
+      "summary": "展示文件任务、进度与取消重试动作",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-upload-queue",
+      "states": [
+        "empty",
+        "queued",
+        "uploading",
+        "error",
+        "success"
+      ],
+      "accessibility": [
+        "进度状态不只依靠进度条颜色"
+      ],
+      "avoid": "移除正在传输任务却没有提示",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "UploadProgress",
+      "slug": "upload-progress",
+      "category": "input",
+      "summary": "以进度条和数值描述单个上传任务",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-upload-progress",
+      "states": [
+        "uploading",
+        "success",
+        "error",
+        "paused"
+      ],
+      "accessibility": [
+        "提供名称、数值与状态文本"
+      ],
+      "avoid": "在错误时仍显示满进度",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "FileDropzone",
+      "slug": "file-dropzone",
+      "category": "input",
+      "summary": "通过点击、键盘或拖放选择文件",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-file-dropzone",
+      "states": [
+        "default",
+        "dragover",
+        "disabled",
+        "invalid"
+      ],
+      "accessibility": [
+        "拖放之外保留原生文件选择路径"
+      ],
+      "avoid": "只允许指针拖放而不提供键盘入口",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 原生语义表单控件与统一控件外观",
+      "research": "比较原生表单、可搜索选择器、级联与服务端上传队列，复用已有 Combobox 与 Field 契约",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "日期时间保留原生输入语义；选择器和上传队列采用受控值与事件契约",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 键盘、受控值、边界、错误、清空和上传队列回调测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "日期时间不提供自定义日历弹层；上传只管理队列和意图，传输由外部适配器实现"
+    },
+    {
+      "name": "DataGrid",
+      "slug": "data-grid",
+      "category": "data",
+      "summary": "受控排序、筛选、列调整、分组、分页与虚拟滚动的高级网格",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "beta",
+      "className": "ax-grid",
+      "states": [
+        "default",
+        "sorted",
+        "filtered",
+        "grouped",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "accessibility": [
+        "保留表格语义、aria-sort、标签和键盘列调整"
+      ],
+      "avoid": "在服务端模式重复切片或伪造远端结果",
+      "packageName": "@ujnzxw/axiom-react",
+      "vuePackageName": "@ujnzxw/axiom-vue",
+      "source": "Axiom 高级 DataGrid；与现有 VirtualDataGrid 并存",
+      "research": "对照成熟数据网格的排序、筛选、固定列、列调整、分组、虚拟化和服务端受控模式",
+      "themes": [
+        "default",
+        "monochrome",
+        "sand",
+        "slate",
+        "light",
+        "dark"
+      ],
+      "headless": "排序、筛选、分页和列状态可由调用方受控，交互仅发出意图",
+      "docs": "partial",
+      "tests": [
+        "React/Vue jsdom 多列排序、筛选、键盘调整、虚拟窗口、分组、分页与服务端模式测试"
+      ],
+      "consumerMigration": "none",
+      "limitations": "尚未实现嵌套表头、树形数据行、可编辑单元格和公式计算；服务端请求由消费者管理"
     }
   ]
 }

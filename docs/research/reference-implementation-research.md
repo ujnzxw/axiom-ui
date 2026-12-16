@@ -51,3 +51,15 @@ The Vue Tabs trigger uses a roving focus item, supports automatic and manual act
 ## Adoption rule
 
 A capability enters the core only when it has a clear semantic role, works across themes and schemes, respects density and accessibility, and is implemented and documented for its supported frameworks. Counts are derived from real exports and tested behavior. Planned entries are not reported as completed components.
+
+## Advanced capability follow-up
+
+The 2026-12-16 expansion evaluated capabilities against mature public contracts rather than copying product pages:
+
+- **Charts:** ECharts and Recharts separate series data from visual configuration; visx shows how low-level scales can be reused. Axiom keeps a small, optional SVG geometry layer and a token map instead of shipping a full general charting engine to every consumer. Cross-series brushes and large-data downsampling remain explicit limitations.
+- **Headless controls:** Base UI, Radix UI and Reka UI separate state, keyboard interaction and rendered markup. Axiom adopts native HTML behavior where sufficient and publishes `/headless` entries for controls, menus, tabs, tooltips and dialogs. It does not wrap simple native elements in a new abstraction merely for appearance.
+- **Markdown and content:** The safe default is a structured AST that never feeds untrusted HTML to an injection sink. Streaming is a projection of caller-provided increments, not a timer animation. Math text and lightweight highlighting remain bounded implementations rather than claims of full TeX or IDE-grade engines.
+- **Tables:** Mature data grids rely on controlled column state, stable row identity, explicit server mode and a separate request layer. Axiom keeps sorting, filtering, pagination and layout state local or controlled while the consumer owns caching and transport.
+- **Workbench:** Commands, notifications, memory, traces and review surfaces are composed from caller-owned records and callbacks. The framework-neutral package root exposes the deterministic registry, grouping, serialization, filtering and diff behavior so other renderers can reuse it.
+
+These are design comparisons and contracts implemented in this repository. No upstream source was vendored into the optional modules. Icon geometry is the deliberate exception: normalized Lucide 1.81 paths and circles are checked in with license notices so products share the same trusted icon entry.

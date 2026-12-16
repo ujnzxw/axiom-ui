@@ -87,7 +87,13 @@
       "overlay-soft": "rgb(15 23 42 / 32%)",
       "overlay-close": "var(--ax-text-secondary)",
       "overlay-close-hover": "var(--ax-text)",
-      "overlay-close-hover-bg": "var(--ax-surface-hover)"
+      "overlay-close-hover-bg": "var(--ax-surface-hover)",
+      "chart-axis": "var(--ax-text-muted)",
+      "chart-grid": "var(--ax-border-subtle)",
+      "chart-label": "var(--ax-text-secondary)",
+      "chart-tooltip-bg": "var(--ax-surface-raised)",
+      "chart-tooltip-text": "var(--ax-text)",
+      "chart-label-bg": "var(--ax-surface)"
     },
     "dark": {
       "canvas": "{color.neutral-dark.2}",
@@ -174,7 +180,13 @@
       "overlay-soft": "rgb(15 23 42 / 32%)",
       "overlay-close": "var(--ax-text-secondary)",
       "overlay-close-hover": "var(--ax-text)",
-      "overlay-close-hover-bg": "var(--ax-surface-hover)"
+      "overlay-close-hover-bg": "var(--ax-surface-hover)",
+      "chart-axis": "var(--ax-text-muted)",
+      "chart-grid": "var(--ax-border-subtle)",
+      "chart-label": "var(--ax-text-secondary)",
+      "chart-tooltip-bg": "var(--ax-surface-raised)",
+      "chart-tooltip-text": "var(--ax-text)",
+      "chart-label-bg": "var(--ax-surface)"
     }
   },
   "monochrome": {
@@ -230,7 +242,13 @@
       "skeleton-base": "var(--ax-surface-active)",
       "skeleton-highlight": "var(--ax-surface-hover)",
       "text-placeholder": "var(--ax-text-muted)",
-      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)"
+      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)",
+      "chart-axis": "var(--ax-text-muted)",
+      "chart-grid": "var(--ax-border-subtle)",
+      "chart-label": "var(--ax-text-secondary)",
+      "chart-tooltip-bg": "var(--ax-surface-raised)",
+      "chart-tooltip-text": "var(--ax-text)",
+      "chart-label-bg": "var(--ax-surface)"
     },
     "dark": {
       "canvas": "{color.grayscale-dark.1}",
@@ -282,7 +300,13 @@
       "skeleton-base": "var(--ax-surface-active)",
       "skeleton-highlight": "var(--ax-surface-hover)",
       "text-placeholder": "var(--ax-text-muted)",
-      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)"
+      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)",
+      "chart-axis": "var(--ax-text-muted)",
+      "chart-grid": "var(--ax-border-subtle)",
+      "chart-label": "var(--ax-text-secondary)",
+      "chart-tooltip-bg": "var(--ax-surface-raised)",
+      "chart-tooltip-text": "var(--ax-text)",
+      "chart-label-bg": "var(--ax-surface)"
     },
     "foundations": {
       "--ax-shadow-xs": "0 1px 2px rgb(0 0 0 / 5%)",
@@ -344,7 +368,13 @@
       "skeleton-base": "var(--ax-surface-active)",
       "skeleton-highlight": "var(--ax-surface-hover)",
       "text-placeholder": "var(--ax-text-muted)",
-      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)"
+      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)",
+      "chart-axis": "var(--ax-text-muted)",
+      "chart-grid": "var(--ax-border-subtle)",
+      "chart-label": "var(--ax-text-secondary)",
+      "chart-tooltip-bg": "var(--ax-surface-raised)",
+      "chart-tooltip-text": "var(--ax-text)",
+      "chart-label-bg": "var(--ax-surface)"
     },
     "dark": {
       "canvas": "{color.sand-dark.1}",
@@ -396,7 +426,13 @@
       "skeleton-base": "var(--ax-surface-active)",
       "skeleton-highlight": "var(--ax-surface-hover)",
       "text-placeholder": "var(--ax-text-muted)",
-      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)"
+      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)",
+      "chart-axis": "var(--ax-text-muted)",
+      "chart-grid": "var(--ax-border-subtle)",
+      "chart-label": "var(--ax-text-secondary)",
+      "chart-tooltip-bg": "var(--ax-surface-raised)",
+      "chart-tooltip-text": "var(--ax-text)",
+      "chart-label-bg": "var(--ax-surface)"
     }
   },
   "slate": {
@@ -452,7 +488,13 @@
       "skeleton-base": "var(--ax-surface-active)",
       "skeleton-highlight": "var(--ax-surface-hover)",
       "text-placeholder": "var(--ax-text-muted)",
-      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)"
+      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)",
+      "chart-axis": "var(--ax-text-muted)",
+      "chart-grid": "var(--ax-border-subtle)",
+      "chart-label": "var(--ax-text-secondary)",
+      "chart-tooltip-bg": "var(--ax-surface-raised)",
+      "chart-tooltip-text": "var(--ax-text)",
+      "chart-label-bg": "var(--ax-surface)"
     },
     "dark": {
       "canvas": "{color.slate-dark.1}",
@@ -504,7 +546,13 @@
       "skeleton-base": "var(--ax-surface-active)",
       "skeleton-highlight": "var(--ax-surface-hover)",
       "text-placeholder": "var(--ax-text-muted)",
-      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)"
+      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)",
+      "chart-axis": "var(--ax-text-muted)",
+      "chart-grid": "var(--ax-border-subtle)",
+      "chart-label": "var(--ax-text-secondary)",
+      "chart-tooltip-bg": "var(--ax-surface-raised)",
+      "chart-tooltip-text": "var(--ax-text)",
+      "chart-label-bg": "var(--ax-surface)"
     }
   }
 }

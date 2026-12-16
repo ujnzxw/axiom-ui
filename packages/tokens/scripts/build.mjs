@@ -21,7 +21,7 @@ for (const [family, steps] of Object.entries(tokens.color)) {
     primitive.push([`--ax-color-${family}-${step}`, token.$value]);
   }
 }
-for (const group of ["space", "radius", "size", "border", "z", "opacity", "focus", "component", "breakpoint", "layout"]) {
+for (const group of ["space", "radius", "size", "border", "z", "opacity", "focus", "component", "breakpoint", "layout", "shape", "chart"]) {
   for (const [key, token] of Object.entries(tokens[group])) {
     primitive.push([cssName(group, key), token.$value]);
   }
@@ -38,7 +38,7 @@ for (const [key, token] of Object.entries(tokens.font.text)) {
 }
 for (const [key, token] of Object.entries(tokens.shadow)) {
   const v = token.$value;
-  primitive.push([`--ax-shadow-${key}`, `${v.offsetX} ${v.offsetY} ${v.blur} ${v.spread} ${v.color}`]);
+  primitive.push([`--ax-shadow-${key}`, `${v.inset ? "inset " : ""}${v.offsetX} ${v.offsetY} ${v.blur} ${v.spread} ${v.color}`]);
 }
 for (const [key, token] of Object.entries(tokens.motion)) {
   const value = token.$type === "cubicBezier" ? `cubic-bezier(${token.$value.join(", ")})` : token.$value;
@@ -76,9 +76,8 @@ const dtcg = {
   }))])),
 };
 // 非颜色令牌保留其层次与 DTCG 类型，使设计工具无需解析 CSS 变量即可读取。
-for (const group of ["space", "radius", "size", "border", "z", "density", "opacity", "layout", "breakpoint", "focus", "component"]) {
-  const type = group === "z" || group === "density" || group === "opacity" ? "number" : group === "component" ? "string" : "dimension";
-  dtcg[group] = Object.fromEntries(Object.entries(tokens[group]).map(([key, token]) => [key, { $type: type, $value: token.$value }]));
+for (const group of ["space", "radius", "size", "border", "z", "density", "opacity", "layout", "breakpoint", "focus", "component", "shape", "chart"]) {
+  dtcg[group] = Object.fromEntries(Object.entries(tokens[group]).map(([key, token]) => [key, { $type: token.$type, $value: token.$value }]));
 }
 dtcg.motion = Object.fromEntries(Object.entries(tokens.motion).map(([key, token]) => [key, { $type: token.$type, $value: token.$value }]));
 dtcg.shadow = Object.fromEntries(Object.entries(tokens.shadow).map(([key, token]) => [key, { $type: "shadow", $value: token.$value }]));

@@ -4,6 +4,6 @@
   "license": "MIT",
   "type": "module",
   "exports": {".": {"types": "./dist/index.d.ts", "import": "./dist/index.js"}},
-  "files": ["dist"],
+  "files": ["dist", "LICENSE-LUCIDE.txt"],
   "scripts": {"build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit", "test": "node --test test/icons.test.mjs"}
 }

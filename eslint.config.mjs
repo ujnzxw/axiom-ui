@@ -24,7 +24,7 @@ export default tseslint.config(
     languageOptions: { globals: { process: "readonly", URL: "readonly", console: "readonly" } },
   },
   {
-    files: ["packages/{react,vue}/test/*.mjs"],
-    languageOptions: { globals: { process: "readonly", document: "readonly", window: "readonly", Event: "readonly", KeyboardEvent: "readonly", MouseEvent: "readonly", setTimeout: "readonly", clearTimeout: "readonly", HTMLElement: "readonly", SVGElement: "readonly", Element: "readonly", Node: "readonly", navigator: "readonly" } },
+    files: ["packages/**/test/*.mjs"],
+    languageOptions: { globals: { process: "readonly", document: "readonly", window: "readonly", Event: "readonly", KeyboardEvent: "readonly", MouseEvent: "readonly", PointerEvent: "readonly", setTimeout: "readonly", clearTimeout: "readonly", requestAnimationFrame: "readonly", cancelAnimationFrame: "readonly", HTMLElement: "readonly", SVGElement: "readonly", Element: "readonly", Node: "readonly", navigator: "readonly" } },
   },
 );

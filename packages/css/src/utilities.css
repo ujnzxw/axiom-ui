@@ -19,6 +19,8 @@
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 .ax-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ax-squircle { border-radius: var(--ax-radius-xl); corner-shape: var(--ax-shape-squircle); }
+.ax-radius-circle { border-radius: var(--ax-radius-circle); }
 .ax-text-muted { color: var(--ax-text-muted); }
 .ax-text-secondary { color: var(--ax-text-secondary); }
 .ax-numeric { font-variant-numeric: tabular-nums; }

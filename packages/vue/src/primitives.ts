@@ -181,15 +181,15 @@ export const AxiomSelect = defineComponent({
 export const AxiomSwitch = defineComponent({
   name: "AxiomSwitch",
   inheritAttrs: false,
-  props: { modelValue: Boolean, label: String, disabled: Boolean },
+  props: { modelValue: Boolean, label: String, disabled: Boolean, unstyled: Boolean, trackClass: String },
   emits: ["update:modelValue"],
   setup(props, { attrs, slots, emit }) {
-    return () => h("label", mergeProps(attrs, { class: "ax-switch" }), [
+    return () => h("label", mergeProps(attrs, { class: props.unstyled ? attrs.class : cls("ax-switch", attrs.class as string | undefined) }), [
       h("input", {
         type: "checkbox", role: "switch", disabled: props.disabled, checked: props.modelValue,
         onChange: (event: Event) => emit("update:modelValue", (event.target as HTMLInputElement).checked),
       }),
-      h("span", { class: "ax-switch__track", "aria-hidden": "true" }),
+      h("span", { class: props.unstyled ? props.trackClass : cls("ax-switch__track", props.trackClass), "aria-hidden": "true" }),
       h("span", props.label ?? slots.default?.()),
     ]);
   },
@@ -264,9 +264,10 @@ export const AxiomEmptyState = defineComponent({
 
 export const AxiomDialog = defineComponent({
   name: "AxiomDialog",
-  props: { open: Boolean, title: { type: String, required: true } },
+  inheritAttrs: false,
+  props: { open: Boolean, title: { type: String, required: true }, unstyled: Boolean, rootClass: String, headerClass: String, bodyClass: String, footerClass: String },
   emits: ["close"],
-  setup(props, { slots, emit }) {
+  setup(props, { slots, emit, attrs }) {
     const dialog = ref<HTMLDialogElement | null>(null);
     let previous: HTMLElement | null = null;
     const restore = () => { if (dialog.value?.open) dialog.value.close(); previous?.focus(); previous = null; };
@@ -278,13 +279,13 @@ export const AxiomDialog = defineComponent({
       if (!node.open) { if (typeof node.showModal === "function") node.showModal(); else node.setAttribute("open", ""); }
     }, { immediate: true, flush: "post" });
     onBeforeUnmount(restore);
-    return () => props.open ? h("dialog", {
-      ref: dialog, class: "ax-dialog", "aria-label": props.title, style: { padding: 0 },
+    return () => props.open ? h("dialog", mergeProps(attrs, {
+      ref: dialog, class: props.unstyled ? [props.rootClass] : cls("ax-dialog", props.rootClass), "aria-label": props.title, style: props.unstyled ? undefined : { padding: 0 },
       onCancel: (event: Event) => { event.preventDefault(); emit("close"); },
-    }, [
-      h("div", { class: "ax-dialog__header" }, [h("h2", { class: "ax-typography--section-title" }, props.title), h(AxiomIconButton, { icon: "x", label: "关闭", size: "sm", onClick: () => emit("close") })]),
-      h("div", { class: "ax-dialog__body" }, slots.default?.()),
-      slots.footer ? h("div", { class: "ax-dialog__footer" }, slots.footer()) : null,
+    }), [
+      h("div", { class: props.unstyled ? props.headerClass : cls("ax-dialog__header", props.headerClass) }, [h("h2", { class: props.unstyled ? undefined : "ax-typography--section-title" }, props.title), h(AxiomIconButton, { unstyled: props.unstyled, icon: "x", label: "关闭", size: "sm", onClick: () => emit("close") })]),
+      h("div", { class: props.unstyled ? props.bodyClass : cls("ax-dialog__body", props.bodyClass) }, slots.default?.()),
+      slots.footer ? h("div", { class: props.unstyled ? props.footerClass : cls("ax-dialog__footer", props.footerClass) }, slots.footer()) : null,
     ]) : null;
   },
 });

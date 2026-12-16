@@ -19,3 +19,14 @@ test("DTCG exposes layout, motion, typography and component tokens with their ty
   assert.equal(dtcg.font.text.body.$type, "typography");
   assert.equal(dtcg.component["button-gap"].$type, "string");
 });
+
+test("advanced shape, inset shadow and chart tokens retain their design types", () => {
+  assert.equal(dtcg.shape.squircle.$type, "string");
+  assert.equal(dtcg.radius.circle.$type, "dimension");
+  assert.equal(dtcg.shadow["inset-subtle"].$type, "shadow");
+  assert.equal(dtcg.shadow["inset-subtle"].$value.inset, true);
+  assert.equal(dtcg.shadow.invalid.$type, "shadow");
+  assert.equal(dtcg.chart["height-md"].$type, "dimension");
+  assert.equal(dtcg.chart["line-smooth"].$type, "number");
+  assert.equal(dtcg.chart["animation-duration"].$type, "duration");
+});

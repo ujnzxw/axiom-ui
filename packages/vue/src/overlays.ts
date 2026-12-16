@@ -89,6 +89,7 @@ export const AxiomMenu = defineComponent({
   props: {
     items: { type: Array as PropType<Array<{ id: string; label: string; icon?: AxiomIconName; danger?: boolean; disabled?: boolean }>>, required: true },
     label: { type: String, default: "操作菜单" },
+    unstyled: Boolean,
   },
   emits: ["select", "close"],
   setup(props, { emit }) {
@@ -104,9 +105,9 @@ export const AxiomMenu = defineComponent({
           : event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : -1;
       if (next >= 0) { event.preventDefault(); buttons[next]?.focus(); }
     };
-    return () => h("div", { class: "ax-menu", role: "menu", "aria-label": props.label, onKeydown }, props.items.map((item) => h("button", {
+    return () => h("div", { class: props.unstyled ? undefined : "ax-menu", role: "menu", "aria-label": props.label, onKeydown }, props.items.map((item) => h("button", {
       key: item.id, type: "button", role: "menuitem", disabled: item.disabled,
-      class: cls("ax-menu__item", item.danger && "ax-menu__item--danger"), onClick: () => emit("select", item.id),
+      class: props.unstyled ? undefined : cls("ax-menu__item", item.danger && "ax-menu__item--danger"), onClick: () => emit("select", item.id),
     }, [item.icon ? h(AxiomIcon, { name: item.icon, size: 16 }) : null, item.label])));
   },
 });

@@ -123,6 +123,12 @@ export const semanticGroups: TokenGroup[] = [
       { name: "chart-4", label: "Chart 4", description: "并列分类色四：绿。" },
       { name: "chart-5", label: "Chart 5", description: "并列分类色五：琥珀。" },
       { name: "chart-6", label: "Chart 6", description: "并列分类色六：玫红。" },
+      { name: "chart-axis", label: "Chart axis", description: "坐标轴刻度与轴线，由各主题定义对比度。" },
+      { name: "chart-grid", label: "Chart grid", description: "图表网格线，保持克制并服从主题表面。" },
+      { name: "chart-label", label: "Chart label", description: "轴标签与图表标注文字。" },
+      { name: "chart-tooltip-bg", label: "Chart tooltip background", description: "图表数据提示的表面色。" },
+      { name: "chart-tooltip-text", label: "Chart tooltip text", description: "图表数据提示的前景文字。" },
+      { name: "chart-label-bg", label: "Chart label background", description: "直接数据标签的可读背景。" },
       { name: "code-bg", label: "Code background", description: "代码与命令块的背景。" },
       { name: "code-text", label: "Code text", description: "代码与命令块的正文字色。" },
     ],
@@ -166,6 +172,7 @@ export const radiusRows = [
   { name: "md", usage: "按钮、输入框、列表项" },
   { name: "lg", usage: "卡片、代码块和浮层" },
   { name: "xl", usage: "对话框与大幅内容面" },
+  { name: "circle", usage: "头像、状态点与圆形工具" },
 ];
 
 export const auditRules = [

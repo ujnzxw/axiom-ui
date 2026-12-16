@@ -96,12 +96,22 @@ describe("Axiom repository policy", () => {
     expect(Object.keys(tokens.color.neutral ?? {})).toHaveLength(12);
   });
 
-  it("exports every catalog entry from both native framework packages", async () => {
-    const registry = await import(join(packagesDir, "registry/dist/index.js")) as { componentCatalog: Array<{ name: string }> };
-    const react = await import(join(packagesDir, "react/dist/index.js")) as Record<string, unknown>;
-    const vue = await import(join(packagesDir, "vue/dist/index.js")) as Record<string, unknown>;
-    const missingReact = registry.componentCatalog.filter((item) => !(item.name in react)).map((item) => item.name);
-    const missingVue = registry.componentCatalog.filter((item) => !(`Axiom${item.name}` in vue)).map((item) => item.name);
+  it("exports every catalog entry from its declared framework package", async () => {
+    const registry = await import(join(packagesDir, "registry/dist/index.js")) as { componentCatalog: Array<{ name: string; packageName: string; vuePackageName: string }> };
+    const react = {
+      "@ujnzxw/axiom-react": await import(join(packagesDir, "react/dist/index.js")) as Record<string, unknown>,
+      "@ujnzxw/axiom-charts/react": await import(join(packagesDir, "charts/dist/react.js")) as Record<string, unknown>,
+      "@ujnzxw/axiom-markdown/react": await import(join(packagesDir, "markdown/dist/react.js")) as Record<string, unknown>,
+      "@ujnzxw/axiom-workbench/react": await import(join(packagesDir, "workbench/dist/react.js")) as Record<string, unknown>,
+    } as const;
+    const vue = {
+      "@ujnzxw/axiom-vue": await import(join(packagesDir, "vue/dist/index.js")) as Record<string, unknown>,
+      "@ujnzxw/axiom-charts/vue": await import(join(packagesDir, "charts/dist/vue.js")) as Record<string, unknown>,
+      "@ujnzxw/axiom-markdown/vue": await import(join(packagesDir, "markdown/dist/vue.js")) as Record<string, unknown>,
+      "@ujnzxw/axiom-workbench/vue": await import(join(packagesDir, "workbench/dist/vue.js")) as Record<string, unknown>,
+    } as const;
+    const missingReact = registry.componentCatalog.filter((item) => !(item.name in react[item.packageName as keyof typeof react])).map((item) => `${item.packageName}:${item.name}`);
+    const missingVue = registry.componentCatalog.filter((item) => !(`Axiom${item.name}` in vue[item.vuePackageName as keyof typeof vue])).map((item) => `${item.vuePackageName}:${item.name}`);
     expect(missingReact).toEqual([]);
     expect(missingVue).toEqual([]);
   });

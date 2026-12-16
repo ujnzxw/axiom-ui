@@ -10,12 +10,15 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@ujnzxw/axiom-charts": "workspace:*",
     "@ujnzxw/axiom-css": "workspace:*",
     "@ujnzxw/axiom-icons": "workspace:*",
     "@ujnzxw/axiom-json-render": "workspace:*",
+    "@ujnzxw/axiom-markdown": "workspace:*",
     "@ujnzxw/axiom-react": "workspace:*",
     "@ujnzxw/axiom-registry": "workspace:*",
     "@ujnzxw/axiom-tokens": "workspace:*",
+    "@ujnzxw/axiom-workbench": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

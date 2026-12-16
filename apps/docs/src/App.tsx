@@ -61,6 +61,7 @@ import {
   type RuntimeState,
 } from "@ujnzxw/axiom-react";
 import { ICON_NAMES } from "@ujnzxw/axiom-icons";
+import { LineChart } from "@ujnzxw/axiom-charts/react";
 import { ActionRegistry, PROTOCOL_VERSION, type UiDocument } from "@ujnzxw/axiom-json-render";
 import { AxiomDocumentView } from "@ujnzxw/axiom-json-render/react";
 import { createTheme, validateTheme } from "@ujnzxw/axiom-tokens";
@@ -79,10 +80,18 @@ import SearchFilterPattern from "./examples/patterns/SearchFilterPattern.js";
 import ApprovalPattern from "./examples/patterns/ApprovalPattern.js";
 import SetupPattern from "./examples/patterns/SetupPattern.js";
 import FileSelectionPattern from "./examples/patterns/FileSelectionPattern.js";
+import CommandShortcutPattern from "./examples/patterns/CommandShortcutPattern.js";
+import NotificationTriagePattern from "./examples/patterns/NotificationTriagePattern.js";
+import ReviewDecisionPattern from "./examples/patterns/ReviewDecisionPattern.js";
+import WorkspaceLayoutPattern from "./examples/patterns/WorkspaceLayoutPattern.js";
 import searchSource from "./examples/patterns/SearchFilterPattern.tsx?raw";
 import approvalSource from "./examples/patterns/ApprovalPattern.tsx?raw";
 import setupSource from "./examples/patterns/SetupPattern.tsx?raw";
 import fileSelectionSource from "./examples/patterns/FileSelectionPattern.tsx?raw";
+import commandShortcutSource from "./examples/patterns/CommandShortcutPattern.tsx?raw";
+import notificationTriageSource from "./examples/patterns/NotificationTriagePattern.tsx?raw";
+import reviewDecisionSource from "./examples/patterns/ReviewDecisionPattern.tsx?raw";
+import workspaceLayoutSource from "./examples/patterns/WorkspaceLayoutPattern.tsx?raw";
 import patternsCss from "./examples/patterns/patterns.css?raw";
 import LoginTemplate from "./examples/templates/LoginTemplate.js";
 import WorkspaceTemplate from "./examples/templates/WorkspaceTemplate.js";
@@ -92,6 +101,15 @@ import LibraryTemplate from "./examples/templates/LibraryTemplate.js";
 import AgentTemplate from "./examples/templates/AgentTemplate.js";
 import AdminTemplate from "./examples/templates/AdminTemplate.js";
 import MobileTemplate from "./examples/templates/MobileTemplate.js";
+import CollectionTemplate from "./examples/templates/CollectionTemplate.js";
+import MasterDetailTemplate from "./examples/templates/MasterDetailTemplate.js";
+import DetailTemplate from "./examples/templates/DetailTemplate.js";
+import ActivityTemplate from "./examples/templates/ActivityTemplate.js";
+import EditorTemplate from "./examples/templates/EditorTemplate.js";
+import AnalyticsTemplate from "./examples/templates/AnalyticsTemplate.js";
+import KnowledgeWorkspaceTemplate from "./examples/templates/KnowledgeWorkspaceTemplate.js";
+import ReviewWorkspaceTemplate from "./examples/templates/ReviewWorkspaceTemplate.js";
+import NotificationInboxTemplate from "./examples/templates/NotificationInboxTemplate.js";
 import loginSource from "./examples/templates/LoginTemplate.tsx?raw";
 import workspaceSource from "./examples/templates/WorkspaceTemplate.tsx?raw";
 import dashboardSource from "./examples/templates/DashboardTemplate.tsx?raw";
@@ -100,8 +118,18 @@ import librarySource from "./examples/templates/LibraryTemplate.tsx?raw";
 import agentSource from "./examples/templates/AgentTemplate.tsx?raw";
 import adminSource from "./examples/templates/AdminTemplate.tsx?raw";
 import mobileSource from "./examples/templates/MobileTemplate.tsx?raw";
+import collectionSource from "./examples/templates/CollectionTemplate.tsx?raw";
+import masterDetailSource from "./examples/templates/MasterDetailTemplate.tsx?raw";
+import detailSource from "./examples/templates/DetailTemplate.tsx?raw";
+import activitySource from "./examples/templates/ActivityTemplate.tsx?raw";
+import editorSource from "./examples/templates/EditorTemplate.tsx?raw";
+import analyticsSource from "./examples/templates/AnalyticsTemplate.tsx?raw";
+import knowledgeWorkspaceSource from "./examples/templates/KnowledgeWorkspaceTemplate.tsx?raw";
+import reviewWorkspaceSource from "./examples/templates/ReviewWorkspaceTemplate.tsx?raw";
+import notificationInboxSource from "./examples/templates/NotificationInboxTemplate.tsx?raw";
 import templatesCss from "./examples/templates/templates.css?raw";
 import { primitiveHex } from "./colorValues.js";
+import { AdvancedPreview } from "./AdvancedPreview.js";
 
 type ThemeName = "default" | "monochrome" | "sand" | "slate";
 type Scheme = "light" | "dark";
@@ -122,6 +150,11 @@ const categoryLabels: Record<ComponentCategory, string> = {
   feedback: "反馈",
   data: "数据",
   ai: "AI Native",
+  visualization: "数据可视化",
+  content: "内容展示",
+  workspace: "工作区",
+  knowledge: "知识界面",
+  review: "审阅",
 };
 
 function readHash(): string {
@@ -386,6 +419,15 @@ function GeometryPage() {
         </div>
       </section>
       <section className="docs-geometry-block">
+        <div className="docs-section-label"><h2>Squircle & inset treatments</h2><span>continuous shape · graceful fallback</span></div>
+        <div className="docs-shape-grid">
+          <div><span className="ax-squircle">Squircle</span><small>支持 <code>corner-shape</code> 时使用连续曲率，旧浏览器保留圆角降级。</small></div>
+          <div><span className="ax-radius-circle">Circle</span><small><code>--ax-radius-circle</code> 用于头像、状态点与圆形工具。</small></div>
+          <div><span style={{ boxShadow: "var(--ax-shadow-inset-subtle)" }}>Inset subtle</span><small>内嵌边界与凹陷表面，不模拟浮层高度。</small></div>
+          <div><span style={{ boxShadow: "var(--ax-shadow-invalid)" }}>Error inset</span><small>错误字段的内边界，颜色之外仍保留错误文本。</small></div>
+        </div>
+      </section>
+      <section className="docs-geometry-block">
         <div className="docs-section-label"><h2>Layout grid</h2><span>12 columns · calm rhythm</span></div>
         <div className="docs-grid-demo" aria-hidden="true">{Array.from({ length: 12 }, (_, index) => <i key={index} />)}</div>
       </section>
@@ -537,7 +579,7 @@ function ComponentPreview({ name }: { name: string }) {
   if (name === "Citation" || name === "KnowledgeCitation" || name === "SourceList") {
     return <div className="docs-demo-stack"><p>读者需要完成身份确认后才能继续访问 <Citation index={1} href="#source" title="身份确认说明" /> <Citation index={2} href="#source" title="访问恢复指南" /></p><SourceList items={[{ id: "1", title: "身份确认说明", meta: "知识库 · 第 3 节" }, { id: "2", title: "访问恢复指南", meta: "运维手册" }]} /></div>;
   }
-  return <div className="docs-generic-preview"><Icon name="component" size={24} /><strong>{name}</strong><span>此预览使用 Axiom 的语义样式与状态契约。</span><Badge tone="brand">stable</Badge></div>;
+  return <AdvancedPreview name={name} />;
 }
 
 function ComponentsPage({ selected, navigate }: { selected: string | undefined; navigate: (route: string) => void }) {
@@ -606,7 +648,21 @@ function ComponentDetail({ manifest, viewport, onViewport, navigate }: { manifes
           <DescriptionList items={[{ label: "States", value: <span className="docs-chip-row">{manifest.states.map((state) => <Badge key={state} tone="neutral">{state}</Badge>)}</span> }, { label: "Accessibility", value: manifest.accessibility.join("；") }, { label: "Avoid", value: manifest.avoid }]} />
         </section>
       </div>
-      <section className="docs-code-section"><div className="docs-section-label"><h2>Usage</h2><span>{authored ? "copy-ready" : "example pending"}</span></div>{authored ? <CodeSample react={authored.react} vue={authored.vue} /> : <Alert tone="warning" title="可复制示例待按真实 props 补齐">当前只提供实时交互预览与状态契约；为避免展示无法编译的伪代码，等 TypeScript 类型生成完整清单后再发布该条目的 React/Vue 示例。</Alert>}</section>
+      <section className="docs-code-section docs-capability-provenance">
+        <div className="docs-section-label"><h2>Capability provenance</h2><span>source · coverage · limits</span></div>
+        <DescriptionList items={[
+          { label: "Package", value: <code>{manifest.packageName} · {manifest.vuePackageName}</code> },
+          { label: "Themes", value: manifest.themes.join(" · ") },
+          { label: "Source", value: manifest.source },
+          { label: "Research basis", value: manifest.research },
+          { label: "Headless / primitives", value: manifest.headless },
+          { label: "Documentation", value: manifest.docs },
+          { label: "Tests", value: manifest.tests.join("；") },
+          { label: "Consumer migration", value: manifest.consumerMigration },
+          { label: "Known limit", value: manifest.limitations },
+        ]} />
+      </section>
+      <section className="docs-code-section"><div className="docs-section-label"><h2>Usage</h2><span>{authored ? "copy-ready" : "typed import starter"}</span></div>{authored ? <CodeSample react={authored.react} vue={authored.vue} /> : <><CodeSample react={`import { ${manifest.name} } from "${manifest.packageName}";`} vue={`import { Axiom${manifest.name} } from "${manifest.vuePackageName}";`} /><Alert tone="info" title="组合参数以上方实时示例为准">完整 props 由包的 TypeScript 声明提供。此条目保持 beta 直到真实浏览器视觉验证与消费者迁移均完成。</Alert></>}</section>
       <div className="docs-detail-nav"><Button variant="ghost" icon="arrow-left" onClick={() => navigate("components")}>返回组件目录</Button></div>
     </div>
   );
@@ -720,7 +776,7 @@ function PlaygroundPage({
   density: Density;
   setDensity: (value: Density) => void;
 }) {
-  const brandDefaults: Record<ThemeName, string> = { default: "#0f766e", monochrome: "#171717", sand: "#9a5c21", slate: "#3f6294" };
+  const brandDefaults: Record<ThemeName, string> = { default: "#3E63DD", monochrome: "#171717", sand: "#9a5c21", slate: "#3f6294" };
   const [brand, setBrand] = useState(brandDefaults[theme]);
   const [radius, setRadius] = useState(8);
   const [motion, setMotion] = useState<"normal" | "reduced">("normal");
@@ -731,6 +787,8 @@ function PlaygroundPage({
       density,
       motion,
       variables: {
+        "chart-1": brand,
+        "chart-2": brand,
         "radius-sm": `${Math.max(0, radius - 2)}px`,
         "radius-md": `${radius}px`,
         "radius-lg": `${radius + 4}px`,
@@ -796,6 +854,7 @@ function PlaygroundPage({
               <Field label="默认视图"><Select defaultValue="board"><option value="board">看板</option><option value="list">列表</option><option value="timeline">时间线</option></Select></Field>
             </div>
             <Alert tone="success" title="主题已绑定当前作用域">切换上方参数，这个区域会即时更新，页面其余部分保持自己的主题。</Alert>
+            <div className="docs-playground__chart"><LineChart title="每周处理量" description="图表色随主题参数更新" data={[{ label: "一", value: 18 }, { label: "二", value: 26 }, { label: "三", value: 22 }, { label: "四", value: 34 }, { label: "五", value: 30 }]} aria-label="主题预览折线图" height={190} /></div>
             <div className="docs-playground__status"><Badge tone="brand">进行中</Badge><Badge tone="success">已完成</Badge><Badge tone="warning">待确认</Badge><Progress value={68} label="预览进度" /></div>
           </div>
         </section>
@@ -809,6 +868,10 @@ const patternCatalog = [
   { id: "approval", label: "确认审批", summary: "明确动作、对象和后果，等待用户显式选择。" },
   { id: "setup", label: "分步设置", summary: "把复杂配置拆成可返回的步骤，并给出完成状态。" },
   { id: "files", label: "文件选择", summary: "说明文件去向、大小与当前选择。" },
+  { id: "commands", label: "命令与快捷键", summary: "用注册表、作用域与可见提示连接可发现的键盘操作。" },
+  { id: "notifications", label: "通知分拣", summary: "按持久状态处理未读、筛选和批量操作。" },
+  { id: "review", label: "成果审阅", summary: "先展示差异与版本，再记录明确决定并返回回执。" },
+  { id: "workspace", label: "工作区布局", summary: "在可调整面板与可重排标签之间保持清晰边界。" },
 ] as const;
 type PatternId = (typeof patternCatalog)[number]["id"];
 const patternViews: Record<PatternId, { file: string; source: string; component: ReactNode }> = {
@@ -816,6 +879,10 @@ const patternViews: Record<PatternId, { file: string; source: string; component:
   approval: { file: "ApprovalPattern.tsx", source: approvalSource, component: <ApprovalPattern /> },
   setup: { file: "SetupPattern.tsx", source: setupSource, component: <SetupPattern /> },
   files: { file: "FileSelectionPattern.tsx", source: fileSelectionSource, component: <FileSelectionPattern /> },
+  commands: { file: "CommandShortcutPattern.tsx", source: commandShortcutSource, component: <CommandShortcutPattern /> },
+  notifications: { file: "NotificationTriagePattern.tsx", source: notificationTriageSource, component: <NotificationTriagePattern /> },
+  review: { file: "ReviewDecisionPattern.tsx", source: reviewDecisionSource, component: <ReviewDecisionPattern /> },
+  workspace: { file: "WorkspaceLayoutPattern.tsx", source: workspaceLayoutSource, component: <WorkspaceLayoutPattern /> },
 };
 
 function ExampleSource({ file, source, css }: { file: string; source: string; css: string }) {
@@ -863,6 +930,15 @@ const templateCatalog = [
   { id: "agent", label: "Agent 工作空间", note: "对话、工具事件与授权" },
   { id: "admin", label: "响应式管理后台", note: "数据表格与移动端退让" },
   { id: "mobile", label: "移动端应用", note: "窄屏任务列表与底部操作" },
+  { id: "collection", label: "Collection", note: "筛选、空态与紧凑记录" },
+  { id: "master-detail", label: "Master-Detail", note: "集合选择与详情同步" },
+  { id: "detail", label: "Detail", note: "事实、动作与活动历史分层" },
+  { id: "activity", label: "Activity", note: "可筛选且真实的事件时间线" },
+  { id: "editor", label: "Editor", note: "受控编辑与保存反馈" },
+  { id: "analytics", label: "Analytics", note: "指标、趋势与分类比较" },
+  { id: "knowledge-workspace", label: "Knowledge Workspace", note: "主题、记忆列表与检查器" },
+  { id: "review-workspace", label: "Review Workspace", note: "版本、差异、审阅与回执" },
+  { id: "notification-inbox", label: "Notification Inbox", note: "持久通知、筛选与批量处理" },
 ] as const;
 type TemplateId = (typeof templateCatalog)[number]["id"];
 const templateViews: Record<TemplateId, { file: string; source: string; component: ReactNode }> = {
@@ -874,6 +950,15 @@ const templateViews: Record<TemplateId, { file: string; source: string; componen
   agent: { file: "AgentTemplate.tsx", source: agentSource, component: <AgentTemplate /> },
   admin: { file: "AdminTemplate.tsx", source: adminSource, component: <AdminTemplate /> },
   mobile: { file: "MobileTemplate.tsx", source: mobileSource, component: <MobileTemplate /> },
+  collection: { file: "CollectionTemplate.tsx", source: collectionSource, component: <CollectionTemplate /> },
+  "master-detail": { file: "MasterDetailTemplate.tsx", source: masterDetailSource, component: <MasterDetailTemplate /> },
+  detail: { file: "DetailTemplate.tsx", source: detailSource, component: <DetailTemplate /> },
+  activity: { file: "ActivityTemplate.tsx", source: activitySource, component: <ActivityTemplate /> },
+  editor: { file: "EditorTemplate.tsx", source: editorSource, component: <EditorTemplate /> },
+  analytics: { file: "AnalyticsTemplate.tsx", source: analyticsSource, component: <AnalyticsTemplate /> },
+  "knowledge-workspace": { file: "KnowledgeWorkspaceTemplate.tsx", source: knowledgeWorkspaceSource, component: <KnowledgeWorkspaceTemplate /> },
+  "review-workspace": { file: "ReviewWorkspaceTemplate.tsx", source: reviewWorkspaceSource, component: <ReviewWorkspaceTemplate /> },
+  "notification-inbox": { file: "NotificationInboxTemplate.tsx", source: notificationInboxSource, component: <NotificationInboxTemplate /> },
 };
 
 function TemplatesPage() {
@@ -881,7 +966,7 @@ function TemplatesPage() {
   const view = templateViews[selected];
   return (
     <div className="docs-page">
-      <PageHeading eyebrow="Templates" title="Pages assembled from a shared vocabulary." lead="八个通用页面模板展示如何组合组件、间距、内容密度和状态。所有名称与数据均为虚构示例，独立源码与配套样式可直接作为新项目的起点。" />
+      <PageHeading eyebrow="Templates" title="Pages assembled from a shared vocabulary." lead="十七个通用页面模板展示如何组合组件、间距、内容密度和状态。所有名称与数据均为虚构示例，独立源码与配套样式可直接作为新项目的起点。" />
       <div className="docs-template-gallery">
         <div className="docs-template-list" role="tablist" aria-label="页面模板">
           {templateCatalog.map((item) => <button key={item.id} type="button" role="tab" aria-selected={selected === item.id} className={selected === item.id ? "is-active" : ""} onClick={() => setSelected(item.id)}><strong>{item.label}</strong><span>{item.note}</span></button>)}

@@ -8,6 +8,7 @@
     "./themes/*.css": "./dist/themes/*.css",
     "./reset.css": "./dist/reset.css",
     "./components.css": "./dist/components.css",
+    "./grid.css": "./dist/grid.css",
     "./ai.css": "./dist/ai.css",
     "./utilities.css": "./dist/utilities.css"
   },

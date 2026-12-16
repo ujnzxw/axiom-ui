@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "license": "MIT",
   "type": "module",
-  "exports": {".": {"types": "./dist/index.d.ts", "import": "./dist/index.js"}},
+  "exports": {".": {"types": "./dist/index.d.ts", "import": "./dist/index.js"}, "./headless": {"types": "./dist/headless.d.ts", "import": "./dist/headless.js"}},
   "files": ["dist"],
   "peerDependencies": {"@ujnzxw/axiom-icons": ">=0.1.0", "react": ">=19", "react-dom": ">=19"},
   "scripts": {"build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit", "test": "node --test test/*.test.mjs"},

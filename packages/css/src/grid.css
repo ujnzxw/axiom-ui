@@ -1,0 +1,64 @@
+/* Axiom advanced DataGrid. Colors, radii, typography and motion reference semantic tokens. */
+.ax-grid { display: grid; min-width: 0; overflow: hidden; border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-lg); background: var(--ax-surface); color: var(--ax-text); }
+.ax-grid__caption { display: grid; grid-template-columns: var(--ax-grid-columns); padding: var(--ax-space-3) var(--ax-space-4); border-bottom: 1px solid var(--ax-border-subtle); background: var(--ax-surface); color: var(--ax-text); font-size: var(--ax-text-label); font-weight: var(--ax-font-weight-medium); }
+.ax-grid__toolbar { display: flex; min-height: var(--ax-size-control-md); flex-wrap: wrap; align-items: center; gap: var(--ax-space-2); padding: var(--ax-space-2) var(--ax-space-3); border-bottom: 1px solid var(--ax-border-subtle); background: var(--ax-surface); color: var(--ax-text-secondary); font-size: var(--ax-text-caption); }
+.ax-grid__bulk-select { display: inline-flex; align-items: center; gap: var(--ax-space-1); cursor: pointer; }
+.ax-grid__selection-count { color: var(--ax-text-muted); }
+.ax-grid__columns { position: relative; margin-inline-start: auto; }
+.ax-grid__columns summary { padding: var(--ax-space-1) var(--ax-space-2); border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-sm); background: var(--ax-surface); color: var(--ax-text-secondary); cursor: pointer; list-style-position: inside; }
+.ax-grid__columns > div { position: absolute; z-index: var(--ax-z-dropdown); inset-inline-end: 0; display: grid; min-width: 12rem; max-height: 18rem; gap: var(--ax-space-1); margin-block-start: var(--ax-space-1); padding: var(--ax-space-3); overflow: auto; border: 1px solid var(--ax-border); border-radius: var(--ax-radius-md); background: var(--ax-surface-raised); box-shadow: var(--ax-shadow-md); }
+.ax-grid__columns label { display: flex; align-items: center; gap: var(--ax-space-2); padding: var(--ax-space-1) var(--ax-space-2); border-radius: var(--ax-radius-xs); white-space: nowrap; }
+.ax-grid__columns label:hover { background: var(--ax-surface-hover); }
+.ax-grid__canvas { min-width: 0; overflow-x: auto; overscroll-behavior: contain; scrollbar-color: var(--ax-border-strong) transparent; scrollbar-width: thin; }
+.ax-grid__scroll { display: grid; min-width: 100%; }
+.ax-grid__header { position: sticky; z-index: var(--ax-z-header); inset-block-start: 0; display: grid; grid-template-columns: var(--ax-grid-columns); align-items: stretch; min-height: var(--ax-size-control-md); border-bottom: 1px solid var(--ax-border-subtle); background: var(--ax-surface-muted); color: var(--ax-text-muted); font-size: var(--ax-text-caption); font-weight: var(--ax-font-weight-medium); }
+.ax-grid__header-cell { position: relative; display: flex; min-width: 0; align-items: center; gap: var(--ax-space-1); padding: var(--ax-space-2) var(--ax-space-3); border-inline-end: 1px solid var(--ax-border-subtle); background: var(--ax-surface-muted); }
+.ax-grid__header-cell[draggable="true"] { cursor: grab; }
+.ax-grid__cell--pinned { z-index: var(--ax-z-raised); }
+.ax-grid__select.ax-grid__cell--pinned { z-index: var(--ax-z-sticky); }
+.ax-grid__header-cell.ax-grid__cell--pinned, .ax-grid__header .ax-grid__cell--pinned { background: var(--ax-surface-muted); }
+.ax-grid__sort { display: inline-flex; min-width: 0; flex: 1 1 auto; align-items: center; justify-content: flex-start; gap: var(--ax-space-1); padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; font-weight: inherit; text-align: start; }
+.ax-grid__sort:disabled { cursor: default; opacity: 1; }
+.ax-grid__sort > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ax-grid__filter { min-width: 0; width: 100%; max-width: 9rem; padding: 2px var(--ax-space-1); border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-xs); background: var(--ax-surface); color: var(--ax-text-secondary); font: inherit; font-weight: var(--ax-font-weight-regular); }
+.ax-grid__resize { position: absolute; z-index: var(--ax-z-raised); inset-block: 0; inset-inline-end: -4px; width: 8px; cursor: col-resize; touch-action: none; }
+.ax-grid__resize::after { position: absolute; inset-block: 10px; inset-inline-start: 3px; width: 1px; background: transparent; content: ""; }
+.ax-grid__resize:hover::after, .ax-grid__resize:focus-visible::after { background: var(--ax-brand-solid); }
+.ax-grid__body, .ax-grid__viewport { min-height: 0; }
+.ax-grid__viewport { position: relative; overflow-x: hidden; overflow-x: clip; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: var(--ax-border-strong) transparent; scrollbar-width: thin; }
+.ax-grid__spacer { position: relative; }
+.ax-grid__window { position: absolute; inset-block-start: 0; inset-inline: 0; }
+.ax-grid__row { display: grid; grid-template-columns: var(--ax-grid-columns); align-items: stretch; border-bottom: 1px solid var(--ax-border-subtle); color: var(--ax-text-secondary); font-size: var(--ax-text-label); outline-offset: -2px; }
+.ax-grid__row:hover { background: var(--ax-surface-hover); }
+.ax-grid__row[aria-selected="true"] { background: var(--ax-surface-selected); color: var(--ax-text); }
+.ax-grid__row:focus-visible, .ax-grid__sort:focus-visible, .ax-grid__resize:focus-visible, .ax-grid__icon-button:focus-visible, .ax-grid__group-toggle:focus-visible, .ax-grid__pagination button:focus-visible, .ax-grid__pagination select:focus-visible, .ax-grid__columns summary:focus-visible, .ax-grid__columns input:focus-visible, .ax-grid__bulk-select input:focus-visible, .ax-grid__select input:focus-visible, .ax-grid__filter:focus-visible { outline: 2px solid var(--ax-focus); outline-offset: -2px; }
+.ax-grid__cell { display: flex; min-width: 0; align-items: center; gap: var(--ax-space-2); padding: var(--ax-space-2) var(--ax-space-3); overflow: hidden; border-inline-end: 1px solid var(--ax-border-subtle); text-overflow: ellipsis; white-space: nowrap; }
+.ax-grid__row .ax-grid__cell--pinned { background: var(--ax-surface); }
+.ax-grid__row:hover .ax-grid__cell--pinned { background: var(--ax-surface-hover); }
+.ax-grid__row[aria-selected="true"] .ax-grid__cell--pinned { background: var(--ax-surface-selected); }
+.ax-grid__select { justify-content: center; padding-inline: var(--ax-space-1); }
+.ax-grid__select input { accent-color: var(--ax-brand-solid); }
+.ax-grid__icon-button { display: inline-grid; width: var(--ax-size-control-xs); height: var(--ax-size-control-xs); place-items: center; padding: 0; border: 0; border-radius: var(--ax-radius-xs); background: transparent; color: var(--ax-text-muted); cursor: pointer; }
+.ax-grid__icon-button:hover { background: var(--ax-surface-hover); color: var(--ax-text); }
+.ax-grid__group { display: grid; grid-template-columns: var(--ax-grid-columns); border-bottom: 1px solid var(--ax-border-subtle); background: var(--ax-surface-muted); }
+.ax-grid__group-toggle { display: inline-flex; align-items: center; gap: var(--ax-space-2); width: 100%; padding: var(--ax-space-2) var(--ax-space-3); border: 0; background: transparent; color: var(--ax-text); cursor: pointer; font: inherit; text-align: start; }
+.ax-grid__group-toggle span { color: var(--ax-text-muted); font-size: var(--ax-text-caption); }
+.ax-grid__details { display: grid; grid-template-columns: var(--ax-grid-columns); padding: var(--ax-space-4) var(--ax-space-5); border-bottom: 1px solid var(--ax-border-subtle); background: var(--ax-surface-muted); color: var(--ax-text-secondary); font-size: var(--ax-text-caption); }
+.ax-grid__state { display: flex; min-height: 8rem; align-items: center; justify-content: center; gap: var(--ax-space-3); padding: var(--ax-space-6); color: var(--ax-text-muted); font-size: var(--ax-text-caption); }
+.ax-grid__state--error { color: var(--ax-danger); }
+.ax-grid__state button, .ax-grid__pagination button, .ax-grid__pagination select { min-height: var(--ax-size-control-sm); padding: 0 var(--ax-space-2); border: 1px solid var(--ax-border); border-radius: var(--ax-radius-sm); background: var(--ax-surface); color: var(--ax-text-secondary); font: inherit; }
+.ax-grid__state button, .ax-grid__pagination button { cursor: pointer; }
+.ax-grid__pagination button:disabled { background: var(--ax-surface-muted); color: var(--ax-text-disabled); cursor: not-allowed; }
+.ax-grid__pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--ax-space-2); padding: var(--ax-space-2) var(--ax-space-3); border-top: 1px solid var(--ax-border-subtle); background: var(--ax-surface); color: var(--ax-text-muted); font-size: var(--ax-text-caption); }
+.ax-grid__pagination label { display: inline-flex; align-items: center; gap: var(--ax-space-1); }
+.ax-grid__numeric { margin-inline-end: auto; font-variant-numeric: tabular-nums; }
+.ax-grid--compact .ax-grid__cell { padding-block: var(--ax-space-1); }
+.ax-grid--compact .ax-grid__header-cell { padding-block: var(--ax-space-1); }
+@media (max-width: 640px) {
+  .ax-grid__toolbar { align-items: flex-start; }
+  .ax-grid__columns { margin-inline-start: 0; }
+  .ax-grid__columns summary, .ax-grid__pagination button, .ax-grid__pagination select { min-height: var(--ax-size-control-lg); }
+  .ax-grid__pagination { justify-content: flex-start; }
+  .ax-grid__numeric { width: 100%; }
+}
+

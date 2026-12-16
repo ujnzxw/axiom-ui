@@ -5,9 +5,15 @@ import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { componentCatalog } from "../../registry/dist/index.js";
 import * as Axiom from "../dist/index.js";
+const moduleExports = {
+  "@ujnzxw/axiom-vue": Axiom,
+  "@ujnzxw/axiom-charts/vue": await import("../../charts/dist/vue.js"),
+  "@ujnzxw/axiom-markdown/vue": await import("../../markdown/dist/vue.js"),
+  "@ujnzxw/axiom-workbench/vue": await import("../../workbench/dist/vue.js"),
+};
 
-test("Vue exports a native component for every published catalog entry", () => {
-  const missing = componentCatalog.filter((item) => !(`Axiom${item.name}` in Axiom)).map((item) => item.name);
+test("each Vue package exports the components declared in its catalog entries", () => {
+  const missing = componentCatalog.filter((item) => !(`Axiom${item.name}` in moduleExports[item.vuePackageName])).map((item) => `${item.vuePackageName}:${item.name}`);
   assert.deepEqual(missing, []);
 });
 

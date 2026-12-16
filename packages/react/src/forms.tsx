@@ -31,11 +31,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
   return <select ref={ref} className={unstyled ? className : cx("ax-select", className)} aria-invalid={invalid || undefined} {...props} />;
 });
 
-export const Checkbox = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Checkbox({ className,children, ...props }, ref) { return <label className={cx("ax-check", className)}><input ref={ref} type="checkbox" {...props} /><span>{children}</span></label>; });
-export const Radio = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Radio({ className,children, ...props }, ref) { return <label className={cx("ax-check", className)}><input ref={ref} type="radio" {...props} /><span>{children}</span></label>; });
+export const Checkbox = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { unstyled?: boolean }>(function Checkbox({ className, children, unstyled, ...props }, ref) { return <label className={unstyled ? className : cx("ax-check", className)}><input ref={ref} type="checkbox" {...props} /><span>{children}</span></label>; });
+export const Radio = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { unstyled?: boolean }>(function Radio({ className, children, unstyled, ...props }, ref) { return <label className={unstyled ? className : cx("ax-check", className)}><input ref={ref} type="radio" {...props} /><span>{children}</span></label>; });
 
-export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> { label: ReactNode; }
-export function Switch({ label, className, ...props }: SwitchProps) { return <label className={cx("ax-switch", className)}><input type="checkbox" role="switch" {...props} /><span className="ax-switch__track" aria-hidden="true" /><span>{label}</span></label>; }
+export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> { label: ReactNode; unstyled?: boolean; trackClassName?: string; }
+export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch({ label, className, unstyled, trackClassName, ...props }, ref) { return <label className={unstyled ? className : cx("ax-switch", className)}><input ref={ref} type="checkbox" role="switch" {...props} /><span className={unstyled ? trackClassName : cx("ax-switch__track", trackClassName)} aria-hidden="true" /><span>{label}</span></label>; });
 export function Slider(props: InputHTMLAttributes<HTMLInputElement>) { return <input type="range" className="ax-slider" {...props} />; }
 
 export interface FileUploadProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "title"> { title?: ReactNode; description?: ReactNode; onFiles?: (files: FileList) => void; }

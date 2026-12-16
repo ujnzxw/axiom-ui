@@ -26,3 +26,11 @@ test("reject malformed selectors, bad references, cycles and injected declaratio
     assert.throws(()=>createTheme(config));
   }
 });
+
+test("default theme exposes chart semantics in both color schemes",()=>{
+  const result=createTheme({name:"chart-audit",extends:"default"});
+  for(const role of ["chart-axis","chart-grid","chart-label","chart-label-bg","chart-tooltip-bg","chart-tooltip-text"]){
+    assert.ok(result.light[role]);
+    assert.ok(result.dark[role]);
+  }
+});

@@ -38,7 +38,7 @@ test("Vue renderer resolves the same binding and disables actions without handle
   assert.match(html, /<label class="ax-label" for="([^"]+)">姓名<\/label>/);
   assert.match(html, /value="Ada"/);
   assert.match(html, /<button[^>]*disabled[^>]*>[\s\S]*保存[\s\S]*<\/button>/);
-  assert.match(html, /<path d="M4 6v6/);
+  assert.match(html, /<svg class="ax-icon"[\s\S]*<path d="M3 5a9 3/);
 });
 
 test("renderers reject duplicate ids before creating duplicate DOM identities", () => {

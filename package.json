@@ -10,7 +10,7 @@
     "typecheck": "pnpm -r --filter './packages/**' typecheck",
     "lint": "eslint packages apps/docs/src tests --max-warnings=0",
     "format:check": "node scripts/check-format.mjs",
-    "test:packages": "pnpm -r --filter './packages/**' test",
+    "test:packages": "pnpm -r --workspace-concurrency=1 --filter './packages/**' test",
     "test": "pnpm test:packages && vitest run",
     "docs:dev": "pnpm --filter @ujnzxw/axiom-docs dev",
     "docs:build": "pnpm --filter @ujnzxw/axiom-docs build",
@@ -20,7 +20,9 @@
     "check:isolation": "node scripts/check-isolation.mjs",
     "pack:local": "node scripts/pack-local.mjs",
     "audit:docs": "node packages/cli/dist/cli.js audit apps/docs/src",
-    "check:release": "node scripts/check-release.mjs"
+    "check:release": "node scripts/check-release.mjs",
+    "check:bundles": "node scripts/check-bundles.mjs",
+    "reports:matrix": "node scripts/generate-capability-matrix.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

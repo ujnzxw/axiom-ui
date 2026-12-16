@@ -20,6 +20,13 @@ Design from first principles: prefer hierarchy, spacing and clear state over dec
 4. Before finishing, read `references/review.md` and run `axiom-ui audit <changed paths>`.
 5. For old UI work, read `references/migration.md`.
 
+## Optional modules and composition layers
+
+- Keep basic controls on `@ujnzxw/axiom-react` and `@ujnzxw/axiom-vue`. Load `@ujnzxw/axiom-charts`, `@ujnzxw/axiom-markdown` and `@ujnzxw/axiom-workbench` only from their own `/react`, `/vue` and `/styles.css` entries.
+- Use the optional package root exports for framework-neutral models, parsers and geometry. These do not persist layouts, execute business commands, connect notifications, grant access or call models.
+- When a consumer owns markup and styling, import from `@ujnzxw/axiom-react/headless` or `@ujnzxw/axiom-vue/headless`. The headless entries keep native roles, form behavior, keyboard handling and focus contracts while emitting no Axiom control classes by default. Reuse the styled entries when the standard visual language is appropriate.
+- Treat chart data, command definitions, notification records, memory records, trace events and review decisions as caller-owned input. Never infer completion, authorization or hidden reasoning inside a component.
+
 ## Non-negotiable rules
 
 - Use semantic `--ax-*` variables or Axiom component classes. Put new raw values in `tokens.json`, not page CSS.

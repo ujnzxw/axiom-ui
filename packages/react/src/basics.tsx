@@ -4,11 +4,11 @@
  * @date 2026/12/15
  * @responsibility Provide typed native React primitives for buttons, typography, status and content surfaces.
  */
-import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from "react";
+import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode, type SVGAttributes } from "react";
 import { getIcon, type AxiomIconName } from "@ujnzxw/axiom-icons";
 import { cx, type ControlSize, type Tone } from "./utils.js";
 
-export interface IconProps extends Omit<HTMLAttributes<SVGSVGElement>, "children"> {
+export interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, "children"> {
   name: AxiomIconName;
   size?: number;
   label?: string;

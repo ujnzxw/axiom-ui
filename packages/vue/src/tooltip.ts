@@ -9,7 +9,7 @@ import { cloneVNode, defineComponent, Fragment, h, mergeProps, ref, Text, useId,
 export const AxiomTooltip = defineComponent({
   name: "AxiomTooltip",
   inheritAttrs: false,
-  props: { label: { type: String, required: true } },
+  props: { label: { type: String, required: true }, unstyled: Boolean, panelClass: String },
   setup(props, { attrs, slots }) {
     const id = `ax-tooltip-${useId()}`;
     const open = ref(false);
@@ -23,13 +23,13 @@ export const AxiomTooltip = defineComponent({
         ? cloneVNode(first as VNode, { "aria-describedby": [describedBy, id].filter(Boolean).join(" ") })
         : h("span", { tabindex: 0, "aria-describedby": id }, children);
       return h("span", mergeProps(attrs, {
-        class: "ax-tooltip-anchor",
+        class: props.unstyled ? attrs.class : ["ax-tooltip-anchor", attrs.class],
         onMouseenter: () => { open.value = true; },
         onMouseleave: close,
         onFocusin: () => { open.value = true; },
         onFocusout: close,
         onKeydown: (event: KeyboardEvent) => { if (event.key === "Escape") close(); },
-      }), [trigger, h("span", { id, role: "tooltip", class: "ax-tooltip", "data-open": open.value || undefined }, props.label)]);
+      }), [trigger, h("span", { id, role: "tooltip", class: props.unstyled ? props.panelClass : ["ax-tooltip", props.panelClass], "data-open": open.value || undefined }, props.label)]);
     };
   },
 });

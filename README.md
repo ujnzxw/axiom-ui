@@ -26,10 +26,15 @@ The documentation studio runs at `http://127.0.0.1:4180/`.
 | `@ujnzxw/axiom-icons` | Shared accessible vector icon definitions |
 | `@ujnzxw/axiom-react` | Typed React components and structured UI renderer |
 | `@ujnzxw/axiom-vue` | Typed Vue render-function components and structured UI renderer |
+| `@ujnzxw/axiom-charts` | Optional SVG charts, chart defaults and chart-only styles |
+| `@ujnzxw/axiom-markdown` | Optional safe Markdown, streaming content and document readers |
+| `@ujnzxw/axiom-workbench` | Optional workspace layouts, commands, notifications, knowledge and review components |
 | `@ujnzxw/axiom-registry` | Searchable component manifests and progressive agent lookup |
 | `@ujnzxw/axiom-audit` | Token, accessibility, safety and dependency boundary rules |
 | `@ujnzxw/axiom-json-render` | Restricted UI document protocol, validation and streaming patches |
 | `@ujnzxw/axiom-cli` | `audit`, `doctor`, `tokens`, `components` and `sync` commands |
+
+React and Vue each expose `./headless` entries for caller-owned markup. The framework-neutral roots of the optional modules contain models, parsers, layout algorithms, command registries, filtering and diff helpers without bringing visual components into basic consumers.
 
 ## Theme contract
 
@@ -66,8 +71,8 @@ The local documentation site exposes:
 - **Foundations** — semantic and primitive color, typography, spacing, radius, elevation and motion.
 - **Components** — searchable catalog, interactive specimens, React and Vue examples, state and accessibility contracts.
 - **AI Native and Generative UI** — runtime status, approvals, tool calls, context usage and constrained structured rendering.
-- **Patterns** — search and filter, approval, step setup and file selection. Each pattern is a standalone TSX source file under apps/docs/src/examples/patterns with shared patterns.css; the live preview imports the same file and offers source/CSS copy controls.
-- **Templates** — eight fictional page compositions covering login, workspace, dashboard, settings, files, agent workspace, responsive administration and mobile. Each template lives under apps/docs/src/examples/templates with shared templates.css; the docs app renders the extracted component and exposes its raw source for copying.
+- **Patterns** — eight patterns covering search, approval, setup, files, commands and shortcuts, notification triage, artifact review and resizable workspaces. Each pattern is a standalone TSX source file under apps/docs/src/examples/patterns with shared patterns.css; the live preview imports the same file and offers source/CSS copy controls.
+- **Templates** — seventeen fictional page compositions covering the original eight plus collection, master-detail, detail, activity, editor, analytics, knowledge workspace, review workspace and notification inbox. Each template lives under apps/docs/src/examples/templates with shared templates.css; the docs app renders the extracted component and exposes its raw source for copying.
 - **Theme Playground** — adjust a preset, brand color, radius, density, color scheme and motion; preview and export CSS or the theme configuration.
 
 All template data is fictional. The docs application does not call a model or external service.
