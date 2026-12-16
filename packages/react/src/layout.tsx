@@ -4,7 +4,7 @@
  * @date 2026/12/15
  * @responsibility Compose application shells, navigation and responsive layout primitives.
  */
-import { useRef, type HTMLAttributes, type ReactNode } from "react";
+import { type HTMLAttributes, type ReactNode } from "react";
 import { Button, Icon, IconButton } from "./basics.js";
 import { cx } from "./utils.js";
 
@@ -26,22 +26,7 @@ export function Breadcrumb({ items, label = "面包屑", className }: { items: B
   return <nav aria-label={label}><ol className={cx("ax-breadcrumb", className)} style={{ display: "flex", listStyle: "none", padding: 0, margin: 0 }}>{items.map((item, i) => <li key={i}>{item.href ? <a href={item.href}>{item.label}</a> : <span aria-current={i === items.length - 1 ? "page" : undefined}>{item.label}</span>}</li>)}</ol></nav>;
 }
 
-export interface TabItem { id: string; label: ReactNode; content?: ReactNode; disabled?: boolean; }
-export function Tabs({ items, value, onChange, label = "标签页", className }: { items: TabItem[]; value: string; onChange: (id: string) => void; label?: string; className?: string }) {
-  const active = items.find((item) => item.id === value) ?? items[0];
-  const refs = useRef<Array<HTMLButtonElement | null>>([]);
-  const move = (from: number, direction: 1 | -1 | "first" | "last") => {
-    const count = items.length;
-    let next = direction === "first" ? 0 : direction === "last" ? count - 1 : (from + direction + count) % count;
-    for (let attempts = 0; attempts < count && items[next]?.disabled; attempts += 1) next = direction === "first" || direction === "last" ? (next + 1) % count : (next + direction + count) % count;
-    const target = items[next];
-    if (!target || target.disabled) return;
-    onChange(target.id);
-    refs.current[next]?.focus();
-  };
-  return <div className={className}><div role="tablist" aria-label={label} className="ax-tabs">{items.map((item, index) => <button key={item.id} ref={(node) => { refs.current[index] = node; }} type="button" role="tab" id={`tab-${item.id}`} aria-controls={`panel-${item.id}`} aria-selected={item.id === active?.id} aria-disabled={item.disabled || undefined} disabled={item.disabled} tabIndex={item.id === active?.id ? 0 : -1} className="ax-tab" onClick={() => onChange(item.id)} onKeyDown={(event) => { if (event.key === "ArrowRight") { event.preventDefault(); move(index, 1); } else if (event.key === "ArrowLeft") { event.preventDefault(); move(index, -1); } else if (event.key === "Home") { event.preventDefault(); move(index, "first"); } else if (event.key === "End") { event.preventDefault(); move(index, "last"); } }}>{item.label}</button>)}</div>{active?.content ? <div id={`panel-${active.id}`} role="tabpanel" aria-labelledby={`tab-${active.id}`} style={{ paddingTop: "var(--ax-space-4)" }}>{active.content}</div> : null}</div>;
-}
-
+export * from "./tabs.js";
 export function SegmentedControl<T extends string>({ options, value, onChange, label = "视图", className }: { options: Array<{ value: T; label: ReactNode }>; value: T; onChange: (value: T) => void; label?: string; className?: string }) {
   return <div role="group" aria-label={label} className={cx("ax-segmented", className)}>{options.map((option) => <button key={option.value} type="button" aria-pressed={option.value === value} onClick={() => onChange(option.value)}>{option.label}</button>)}</div>;
 }

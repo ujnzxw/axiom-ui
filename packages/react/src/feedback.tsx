@@ -4,7 +4,7 @@
  * @date 2026/12/15
  * @responsibility Express alerts, dialogs, toasts and recoverable states with consistent semantics.
  */
-import { useEffect, useId, useRef, type HTMLAttributes, type ReactNode } from "react";
+import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type HTMLAttributes, type ReactElement, type ReactNode } from "react";
 import { Button, Icon, IconButton } from "./basics.js";
 import { cx, type Tone } from "./utils.js";
 
@@ -53,7 +53,13 @@ export function Drawer({ open, onClose, title, children, footer, side = "right",
   if (!open) return null;
   return <><div className="ax-overlay" aria-hidden="true" onClick={onClose} /><aside ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={typeof title === "string" ? title : undefined} className={cx("ax-drawer", side === "left" && "ax-drawer--left", className)}><div className="ax-drawer__header"><h2 className="ax-typography--section-title">{title}</h2><IconButton icon="x" label="关闭" variant="ghost" size="sm" onClick={onClose} /></div><div className="ax-drawer__body">{children}</div>{footer ? <div className="ax-drawer__footer">{footer}</div> : null}</aside></>;
 }
-export function Tooltip({ label, children }: { label: string; children: ReactNode }) { return <span title={label} aria-label={label} style={{ display: "inline-flex" }}>{children}</span>; }
+/** 悬浮或键盘聚焦时显示说明，并把描述关联到可聚焦的触发元素。 */
+export function Tooltip({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+  const id = useId(); const [open, setOpen] = useState(false);
+  useEffect(() => { if (!open) return; const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); }; document.addEventListener("keydown", close); return () => document.removeEventListener("keydown", close); }, [open]);
+  const trigger = isValidElement(children) ? cloneElement(children as ReactElement<{ "aria-describedby"?: string }>, { "aria-describedby": [(children as ReactElement<{ "aria-describedby"?: string }>).props["aria-describedby"], id].filter(Boolean).join(" ") }) : children;
+  return <span className={cx("ax-tooltip-anchor", className)} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}>{trigger}<span id={id} role="tooltip" className="ax-tooltip" data-open={open || undefined}>{label}</span></span>;
+}
 export function Menu({ items, label = "操作菜单", className, onClose }: { items: Array<{ id: string; label: ReactNode; icon?: React.ComponentProps<typeof Icon>["name"]; danger?: boolean; disabled?: boolean; onSelect: () => void }>; label?: string; className?: string; onClose?: () => void }) {
   const move = (root: HTMLDivElement, current: HTMLElement, direction: 1 | -1 | "first" | "last") => { const enabled = [...root.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not([disabled])')]; if (!enabled.length) return; const index = enabled.indexOf(current as HTMLButtonElement); const next = direction === "first" ? 0 : direction === "last" ? enabled.length - 1 : (index + direction + enabled.length) % enabled.length; enabled[next]?.focus(); };
   return <div role="menu" aria-label={label} className={cx("ax-menu", className)} onKeyDown={(event) => { const current = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>('[role="menuitem"]') : null; if (!current) return; if (event.key === "ArrowDown") { event.preventDefault(); move(event.currentTarget, current, 1); } else if (event.key === "ArrowUp") { event.preventDefault(); move(event.currentTarget, current, -1); } else if (event.key === "Home") { event.preventDefault(); move(event.currentTarget, current, "first"); } else if (event.key === "End") { event.preventDefault(); move(event.currentTarget, current, "last"); } else if (event.key === "Escape") { event.preventDefault(); onClose?.(); } }}>{items.map((item) => <button key={item.id} type="button" role="menuitem" disabled={item.disabled} className={cx("ax-menu__item", item.danger && "ax-menu__item--danger")} onClick={item.onSelect}>{item.icon ? <Icon name={item.icon} size={16} /> : null}{item.label}</button>)}</div>;

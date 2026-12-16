@@ -8,3 +8,11 @@ test("catalog exposes every required framework and meaningful a11y metadata", ()
   assert.equal(getComponent("data-table")?.name, "DataTable");
   assert.ok(searchComponents("approval", "ai").some((item) => item.name === "ApprovalRequest"));
 });
+
+test("catalog maturity reflects verified coverage instead of a uniform stable label", () => {
+  const states = new Set(componentCatalog.map((item) => item.status));
+  assert.ok(states.has("stable")); assert.ok(states.has("beta"));
+  assert.equal(componentCatalog.find((item) => item.name === "Combobox")?.status, "stable");
+  assert.equal(componentCatalog.find((item) => item.name === "Dialog")?.status, "beta");
+  assert.ok(componentCatalog.find((item) => item.name === "Tooltip")?.accessibility.some((item) => item.includes("aria-describedby")));
+});

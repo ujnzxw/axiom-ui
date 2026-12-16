@@ -29,13 +29,15 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ControlSize;
   loading?: boolean;
   block?: boolean;
+  /** 禁用内置类，保留加载语义和宿主类。 */
+  unstyled?:boolean; spinnerClassName?:string;
   icon?: AxiomIconName;
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ variant = "secondary", size = "md", loading, block, icon, className, children, disabled, type = "button", ...props }, ref) {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ unstyled,spinnerClassName, variant = "secondary", size = "md", loading, block, icon, className, children, disabled, type = "button", ...props }, ref) {
   return (
-    <button ref={ref} type={type} className={cx("ax-button", `ax-button--${variant}`, `ax-button--${size}`, block && "ax-button--block", className)} disabled={disabled || loading} aria-busy={loading || undefined} data-loading={loading || undefined} {...props}>
-      {loading ? <span className="ax-spinner" aria-hidden="true" /> : icon ? <Icon name={icon} /> : null}
+    <button ref={ref} type={type} className={unstyled ? className : cx("ax-button", `ax-button--${variant}`, `ax-button--${size}`, block && "ax-button--block", className)} disabled={disabled || loading} data-loading={loading || undefined} {...props} aria-busy={loading || props["aria-busy"]}>
+      {loading ? <span className={cx(!unstyled && "ax-spinner", spinnerClassName)} aria-hidden="true" /> : icon ? <Icon name={icon} /> : null}
       {children}
     </button>
   );
@@ -46,9 +48,9 @@ export interface IconButtonProps extends Omit<ButtonProps, "children" | "icon"> 
   label: string;
 }
 
-export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton({ icon, label, variant = "ghost", size = "md", loading, className, ...props }, ref) {
+export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton({ unstyled,icon, label, variant = "ghost", size = "md", loading, className, ...props }, ref) {
   return (
-    <Button ref={ref} variant={variant} size={size} loading={Boolean(loading)} className={cx("ax-icon-button", className)} aria-label={label} title={label} {...props}>
+    <Button ref={ref} variant={variant} size={size} loading={Boolean(loading)} unstyled={Boolean(unstyled)} className={cx(!unstyled && "ax-icon-button", className)} aria-label={label} title={label} {...props}>
       {loading ? null : <Icon name={icon} />}
     </Button>
   );
@@ -73,12 +75,12 @@ export function Typography({ as: Element = "p", variant = "body", className, ...
   return <Element className={cx("ax-typography", `ax-typography--${variant}`, className)} {...props} />;
 }
 
-export function Divider({ vertical, className, ...props }: HTMLAttributes<HTMLHRElement> & { vertical?: boolean }) {
-  return <hr aria-orientation={vertical ? "vertical" : "horizontal"} className={cx("ax-divider", vertical && "ax-divider--vertical", className)} {...props} />;
+export function Divider({ unstyled,vertical, className, ...props }: HTMLAttributes<HTMLHRElement> & { vertical?: boolean; unstyled?:boolean }) {
+  return <hr aria-orientation={vertical ? "vertical" : "horizontal"} className={unstyled ? className : cx("ax-divider", vertical && "ax-divider--vertical", className)} {...props} />;
 }
 
-export function Kbd({ children, className, ...props }: HTMLAttributes<HTMLElement>) {
-  return <kbd className={cx("ax-kbd", className)} {...props}>{children}</kbd>;
+export function Kbd({ unstyled,children, className, ...props }: HTMLAttributes<HTMLElement> & {unstyled?:boolean}) {
+  return <kbd className={unstyled ? className : cx("ax-kbd", className)} {...props}>{children}</kbd>;
 }
 
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
@@ -91,14 +93,14 @@ export function Avatar({ src, alt = "", fallback, size = "md", className, ...pro
   return <span className={cx("ax-avatar", size !== "md" && `ax-avatar--${size}`, className)} {...props}>{src ? <img src={src} alt={alt} /> : fallback.slice(0, 2)}</span>;
 }
 
-export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> { tone?: Tone; tag?: boolean; }
-export function Badge({ tone = "neutral", tag, className, ...props }: BadgeProps) {
-  return <span className={cx(tag ? "ax-tag" : "ax-badge", `ax-${tag ? "tag" : "badge"}--${tone}`, className)} {...props} />;
+export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> { tone?: Tone; tag?: boolean; unstyled?:boolean }
+export function Badge({ unstyled,tone = "neutral", tag, className, ...props }: BadgeProps) {
+  return <span className={unstyled ? className : cx(tag ? "ax-tag" : "ax-badge", `ax-${tag ? "tag" : "badge"}--${tone}`, className)} {...props} />;
 }
 export function Tag(props: Omit<BadgeProps, "tag">) { return <Badge tag {...props} />; }
 
-export function StatusIndicator({ tone = "neutral", children, className, ...props }: HTMLAttributes<HTMLSpanElement> & { tone?: Tone | "active" }) {
-  return <span className={cx("ax-status", `ax-status--${tone}`, className)} {...props}>{children}</span>;
+export function StatusIndicator({ unstyled,tone = "neutral", children, className, ...props }: HTMLAttributes<HTMLSpanElement> & { tone?: Tone | "active"; unstyled?:boolean }) {
+  return <span className={unstyled ? className : cx("ax-status", `ax-status--${tone}`, className)} {...props}>{children}</span>;
 }
 
 export interface CardProps extends HTMLAttributes<HTMLElement> { interactive?: boolean; flat?: boolean; }
@@ -114,13 +116,13 @@ export function Statistic({ label, value, delta, trend = "neutral", className }:
   return <div className={cx("ax-statistic", className)}><span className="ax-statistic__label">{label}</span><strong className="ax-statistic__value">{value}</strong>{delta ? <span className={cx("ax-statistic__delta", trend === "up" && "ax-statistic__delta--up", trend === "down" && "ax-statistic__delta--down")}>{delta}</span> : null}</div>;
 }
 
-export interface ProgressProps { value?: number; label?: string; className?: string; }
-export function Progress({ value, label = "进度", className }: ProgressProps) {
+export interface ProgressProps extends HTMLAttributes<HTMLDivElement> { unstyled?:boolean; barClassName?:string; value?: number; label?: string; className?: string; }
+export function Progress({ unstyled,barClassName,value, label = "进度", className,...props }: ProgressProps) {
   const indeterminate = value === undefined;
   const bounded = indeterminate ? 0 : Math.max(0, Math.min(100, value));
-  return <div className={cx("ax-progress", indeterminate && "ax-progress--indeterminate", className)} role="progressbar" aria-label={label} aria-valuemin={indeterminate ? undefined : 0} aria-valuemax={indeterminate ? undefined : 100} aria-valuenow={indeterminate ? undefined : bounded}><div className="ax-progress__bar" style={{ width: indeterminate ? undefined : `${bounded}%` }} /></div>;
+  return <div {...props} className={unstyled ? className : cx("ax-progress", indeterminate && "ax-progress--indeterminate", className)} role="progressbar" aria-label={label} aria-valuemin={indeterminate ? undefined : 0} aria-valuemax={indeterminate ? undefined : 100} aria-valuenow={indeterminate ? undefined : bounded}><div className={cx(!unstyled && "ax-progress__bar",barClassName)} style={{ width: indeterminate ? undefined : `${bounded}%` }} /></div>;
 }
 
-export function Spinner({ label = "正在加载", className }: { label?: string; className?: string }) { return <span role="status" aria-label={label} className={cx("ax-spinner", className)} />; }
-export function Skeleton({ width, height, className, ...props }: HTMLAttributes<HTMLSpanElement> & { width?: string; height?: string }) { return <span aria-hidden="true" className={cx("ax-skeleton", className)} style={{ display: "block", width: width ?? "100%", height: height ?? "1rem" }} {...props} />; }
+export function Spinner({ unstyled,label = "正在加载", className,...props }: HTMLAttributes<HTMLSpanElement> & { label?: string; unstyled?:boolean }) { return <span role="status" aria-label={label} {...props} className={unstyled ? className : cx("ax-spinner", className)} />; }
+export function Skeleton({ unstyled,width, height, className, ...props }: HTMLAttributes<HTMLSpanElement> & {unstyled?:boolean; width?: string; height?: string }) { return <span aria-hidden="true" className={unstyled ? className : cx("ax-skeleton", className)} style={unstyled ? {width,height} : { display: "block", width: width ?? "100%", height: height ?? "1rem" }} {...props} />; }
 export function ScrollArea({ className, ...props }: HTMLAttributes<HTMLDivElement>) { return <div className={cx("ax-scroll-area", className)} {...props} />; }

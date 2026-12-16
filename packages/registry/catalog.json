@@ -1,13 +1,13 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "stats": {
-    "total": 64,
+    "total": 66,
     "categories": {
       "foundation": 15,
-      "input": 9,
+      "input": 10,
       "layout": 6,
       "navigation": 5,
-      "feedback": 7,
+      "feedback": 8,
       "data": 7,
       "ai": 15
     }
@@ -71,7 +71,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-button-group",
       "states": [
         "default",
@@ -91,7 +91,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-link",
       "states": [
         "default",
@@ -113,7 +113,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-icon",
       "states": [
         "default"
@@ -133,7 +133,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-avatar",
       "states": [
         "image",
@@ -153,7 +153,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-badge",
       "states": [
         "neutral",
@@ -178,7 +178,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-tag",
       "states": [
         "neutral",
@@ -203,7 +203,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-divider",
       "states": [
         "horizontal",
@@ -223,7 +223,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-typography",
       "states": [
         "display",
@@ -250,7 +250,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-spinner",
       "states": [
         "spinning"
@@ -269,7 +269,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-skeleton",
       "states": [
         "shimmer",
@@ -290,7 +290,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-progress",
       "states": [
         "determinate",
@@ -310,7 +310,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-kbd",
       "states": [
         "default"
@@ -329,7 +329,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-scroll-area",
       "states": [
         "overflow",
@@ -349,7 +349,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-input",
       "states": [
         "default",
@@ -373,7 +373,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-textarea",
       "states": [
         "default",
@@ -395,7 +395,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-select",
       "states": [
         "default",
@@ -417,12 +417,11 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-check",
       "states": [
         "unchecked",
         "checked",
-        "indeterminate",
         "disabled"
       ],
       "accessibility": [
@@ -439,7 +438,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-check",
       "states": [
         "unchecked",
@@ -460,7 +459,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-switch",
       "states": [
         "off",
@@ -482,7 +481,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-slider",
       "states": [
         "default",
@@ -503,7 +502,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-field",
       "states": [
         "default",
@@ -530,13 +529,37 @@
       "states": [
         "default",
         "dragover",
-        "error",
         "disabled"
       ],
       "accessibility": [
         "键盘可触发并说明大小、类型和去向"
       ],
       "avoid": "上传前隐藏外发范围"
+    },
+    {
+      "name": "Combobox",
+      "slug": "combobox",
+      "category": "input",
+      "summary": "输入筛选并从建议项中选择单个值",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-combobox",
+      "states": [
+        "closed",
+        "open",
+        "filtered",
+        "selected",
+        "disabled",
+        "empty"
+      ],
+      "accessibility": [
+        "输入框使用 combobox 语义并关联 listbox",
+        "方向键移动、Enter 确认、Escape 关闭"
+      ],
+      "avoid": "在选项多且需要自由输入时强迫用户逐项滚动"
     },
     {
       "name": "AppShell",
@@ -547,7 +570,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-app-shell",
       "states": [
         "expanded",
@@ -568,7 +591,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-sidebar",
       "states": [
         "expanded",
@@ -589,7 +612,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-header",
       "states": [
         "sticky",
@@ -609,7 +632,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-toolbar",
       "states": [
         "wrap",
@@ -629,7 +652,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-nav",
       "states": [
         "item",
@@ -650,7 +673,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-breadcrumb",
       "states": [
         "default",
@@ -692,7 +715,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-segmented",
       "states": [
         "selected",
@@ -713,7 +736,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-pagination",
       "states": [
         "current",
@@ -733,7 +756,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-split-pane",
       "states": [
         "wide",
@@ -753,7 +776,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-accordion",
       "states": [
         "closed",
@@ -773,7 +796,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-alert",
       "states": [
         "info",
@@ -795,7 +818,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-banner",
       "states": [
         "neutral",
@@ -819,12 +842,11 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-dialog",
       "states": [
         "open",
-        "closed",
-        "busy"
+        "closed"
       ],
       "accessibility": [
         "模态语义、初始焦点、Escape、焦点恢复"
@@ -840,7 +862,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-drawer",
       "states": [
         "right",
@@ -862,7 +884,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-toast",
       "states": [
         "info",
@@ -876,6 +898,29 @@
       "avoid": "用 Toast 承载必须处理授权"
     },
     {
+      "name": "Tooltip",
+      "slug": "tooltip",
+      "category": "feedback",
+      "summary": "为控件补充简短说明而不替代可访问名称",
+      "frameworks": [
+        "react",
+        "vue"
+      ],
+      "status": "stable",
+      "className": "ax-tooltip",
+      "states": [
+        "closed",
+        "open",
+        "focus",
+        "escape"
+      ],
+      "accessibility": [
+        "以 aria-describedby 关联说明",
+        "Escape 可关闭，触控不能只依赖悬浮"
+      ],
+      "avoid": "在提示中放必须操作的按钮或长段说明"
+    },
+    {
       "name": "Menu",
       "slug": "menu",
       "category": "feedback",
@@ -884,10 +929,9 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-menu",
       "states": [
-        "open",
         "hover",
         "focus",
         "disabled",
@@ -907,7 +951,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-empty",
       "states": [
         "default",
@@ -927,7 +971,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-statistic",
       "states": [
         "neutral",
@@ -970,7 +1014,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-list",
       "states": [
         "default",
@@ -990,7 +1034,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-description-list",
       "states": [
         "default"
@@ -1009,7 +1053,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-timeline",
       "states": [
         "default",
@@ -1051,7 +1095,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-tree",
       "states": [
         "expanded",
@@ -1071,7 +1115,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-conversation",
       "states": [
         "empty",
@@ -1092,7 +1136,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-message",
       "states": [
         "user",
@@ -1114,7 +1158,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-streaming-text",
       "states": [
         "streaming",
@@ -1134,7 +1178,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-thinking",
       "states": [
         "processing",
@@ -1178,7 +1222,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-suggestion",
       "states": [
         "default",
@@ -1199,7 +1243,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-tool-call",
       "states": [
         "running",
@@ -1221,7 +1265,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-execution-timeline",
       "states": [
         "pending",
@@ -1245,7 +1289,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-task-plan",
       "states": [
         "pending",
@@ -1267,7 +1311,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-task-progress",
       "states": [
         "determinate",
@@ -1287,7 +1331,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-approval",
       "states": [
         "waiting",
@@ -1310,7 +1354,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-citation",
       "states": [
         "linked",
@@ -1330,7 +1374,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-source-list",
       "states": [
         "default",
@@ -1350,7 +1394,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-artifact",
       "states": [
         "ready",
@@ -1371,7 +1415,7 @@
         "react",
         "vue"
       ],
-      "status": "stable",
+      "status": "beta",
       "className": "ax-usage",
       "states": [
         "normal",

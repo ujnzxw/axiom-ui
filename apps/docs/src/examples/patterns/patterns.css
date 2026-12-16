@@ -1,0 +1,9 @@
+/* Search, approval, setup and file-selection layout; all colors come from Axiom tokens. */
+.docs-pattern__body { display: grid; gap: var(--ax-space-4); min-width: 0; }
+.docs-pattern__narrow { max-width: 42rem; padding: var(--ax-space-6); border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-lg); background: var(--ax-surface); }
+.docs-pattern .ax-table-wrap { overflow-x: auto; }
+.docs-pattern .ax-filter-row { align-items: stretch; }
+
+@media (max-width: 460px) {
+  .docs-pattern__narrow { padding: var(--ax-space-4); }
+}

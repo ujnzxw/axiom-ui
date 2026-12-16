@@ -4,7 +4,7 @@
  * @date 2026/12/15
  * @responsibility Copy the framework-neutral CSS layers into the distributable package.
  */
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { rmSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,6 +15,7 @@ mkdirSync(dist, { recursive: true });
 for (const file of ["reset.css", "components.css", "ai.css", "utilities.css"]) {
   cpSync(join(root, "src", file), join(dist, file));
 }
+rmSync(join(dist, "themes"), { force: true, recursive: true });
 cpSync(join(root, "..", "tokens", "dist", "themes"), join(dist, "themes"), { recursive: true });
 const tokens = readFileSync(join(root, "..", "tokens", "dist", "tokens.css"), "utf8");
 const layers = ["reset.css", "components.css", "ai.css", "utilities.css"].map((file) => readFileSync(join(root, "src", file), "utf8")).join("\n");

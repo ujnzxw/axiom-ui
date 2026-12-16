@@ -103,6 +103,8 @@
 .ax-slider { width: 100%; accent-color: var(--ax-brand-solid); }
 .ax-file-upload { display: grid; place-items: center; gap: var(--ax-space-1); min-height: 7rem; padding: var(--ax-space-5); border: 1px dashed var(--ax-border-strong); border-radius: var(--ax-radius-lg); background: var(--ax-surface-muted); color: var(--ax-text-muted); text-align: center; cursor: pointer; }
 .ax-file-upload:hover { border-color: var(--ax-brand-border); background: var(--ax-brand-subtle); color: var(--ax-brand-text); }
+.ax-file-upload--dragging { border-color: var(--ax-focus); background: var(--ax-brand-subtle); color: var(--ax-brand-text); box-shadow: 0 0 0 3px var(--ax-focus-ring); }
+.ax-file-upload:has(input:focus-visible) { outline: var(--ax-focus-width) solid var(--ax-focus); outline-offset: var(--ax-focus-offset); }
 
 /* Content surfaces */
 .ax-card { min-width: 0; border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-lg); background: var(--ax-surface); box-shadow: var(--ax-shadow-xs); }
@@ -184,7 +186,9 @@
 .ax-alert--danger { border-color: color-mix(in srgb, var(--ax-danger) 28%, var(--ax-border-subtle)); background: var(--ax-danger-subtle); color: var(--ax-danger); }
 .ax-toast-region { position: fixed; z-index: var(--ax-z-toast); inset-inline-end: var(--ax-space-4); inset-block-end: var(--ax-space-4); display: grid; width: min(24rem, calc(100vw - 2rem)); gap: var(--ax-space-2); pointer-events: none; }
 .ax-toast { display: flex; align-items: flex-start; gap: var(--ax-space-3); padding: var(--ax-space-3) var(--ax-space-4); border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-lg); background: var(--ax-surface-raised); color: var(--ax-text); box-shadow: var(--ax-shadow-md); pointer-events: auto; animation: ax-enter var(--ax-motion-normal) var(--ax-motion-ease); }
-.ax-tooltip { position: fixed; z-index: var(--ax-z-tooltip); max-width: 15rem; padding: var(--ax-space-1) var(--ax-space-2); border-radius: var(--ax-radius-sm); background: var(--ax-tooltip-bg); color: var(--ax-tooltip-text); font-size: var(--ax-text-caption); box-shadow: var(--ax-shadow-sm); pointer-events: none; }
+.ax-tooltip-anchor { position: relative; display: inline-flex; }
+.ax-tooltip { position: absolute; z-index: var(--ax-z-tooltip); display: none; width: max-content; max-width: 15rem; inset-block-end: calc(100% + var(--ax-space-2)); inset-inline-start: 50%; padding: var(--ax-space-1) var(--ax-space-2); border-radius: var(--ax-radius-sm); background: var(--ax-tooltip-bg); color: var(--ax-tooltip-text); font-size: var(--ax-text-caption); box-shadow: var(--ax-shadow-sm); pointer-events: none; transform: translateX(-50%); }
+.ax-tooltip[data-open="true"] { display: block; }
 .ax-popover, .ax-menu { z-index: var(--ax-z-dropdown); min-width: 11rem; padding: var(--ax-space-1); border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-lg); background: var(--ax-surface-raised); box-shadow: var(--ax-shadow-md); }
 .ax-menu__item { display: flex; width: 100%; align-items: center; gap: var(--ax-space-2); min-height: var(--ax-size-control-sm); padding: 0 var(--ax-space-2); border: 0; border-radius: var(--ax-radius-sm); background: transparent; color: var(--ax-text); cursor: pointer; text-align: start; }
 .ax-menu__item:hover, .ax-menu__item:focus-visible { background: var(--ax-surface-hover); }
@@ -238,6 +242,20 @@
 .ax-tree__item { display: flex; align-items: center; gap: var(--ax-space-2); min-height: 1.9rem; padding-inline: var(--ax-space-2); border-radius: var(--ax-radius-sm); }
 .ax-tree__item:hover { background: var(--ax-surface-hover); }
 .ax-code-block { position: relative; overflow: auto; padding: var(--ax-space-4); border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-lg); background: var(--ax-code-bg); color: var(--ax-text-secondary); font-family: var(--ax-font-mono); font-size: var(--ax-text-code); line-height: var(--ax-leading-code); tab-size: 2; }
+.ax-code-block--copyable { padding-inline-end: calc(var(--ax-space-12) + var(--ax-space-6)); }
+.ax-code-copy { position: sticky; inset-block-start: 0; float: inline-end; min-height: var(--ax-size-control-xs); padding-inline: var(--ax-space-2); border: 1px solid var(--ax-border); border-radius: var(--ax-radius-sm); background: var(--ax-surface); color: var(--ax-text-secondary); font: inherit; cursor: pointer; }
+.ax-code-copy:hover { border-color: var(--ax-border-strong); color: var(--ax-text); }
+.ax-combobox { position: relative; display: grid; gap: var(--ax-space-1); }
+.ax-combobox__control { position: relative; display: flex; align-items: center; }
+.ax-combobox__control > .ax-icon { position: absolute; inset-inline-end: var(--ax-space-3); color: var(--ax-text-muted); pointer-events: none; }
+.ax-combobox__input { padding-inline-end: var(--ax-space-8); }
+.ax-combobox__list { position: absolute; inset-block-start: calc(100% + var(--ax-space-1)); inset-inline: 0; z-index: var(--ax-z-dropdown); display: grid; max-height: 16rem; overflow-y: auto; }
+.ax-combobox__option { display: flex; width: 100%; min-height: var(--ax-size-control-md); align-items: center; justify-content: space-between; gap: var(--ax-space-3); padding: var(--ax-space-1) var(--ax-space-2); border: 0; border-radius: var(--ax-radius-sm); background: transparent; color: var(--ax-text); cursor: pointer; text-align: start; }
+.ax-combobox__option small { color: var(--ax-text-muted); font-size: var(--ax-text-caption); }
+.ax-combobox__option[data-active="true"], .ax-combobox__option:hover { background: var(--ax-surface-hover); }
+.ax-combobox__option[aria-selected="true"] { background: var(--ax-surface-selected); font-weight: var(--ax-font-weight-medium); }
+.ax-combobox__option[disabled] { color: var(--ax-text-disabled); cursor: not-allowed; opacity: var(--ax-opacity-disabled); }
+.ax-combobox__empty { padding: var(--ax-space-3); color: var(--ax-text-muted); font-size: var(--ax-text-caption); }
 .ax-scroll-area { overflow: auto; overscroll-behavior: contain; scrollbar-color: var(--ax-border-strong) transparent; scrollbar-width: thin; }
 .ax-table-wrap, .ax-code-block { scrollbar-color: var(--ax-border-strong) transparent; scrollbar-width: thin; }
 

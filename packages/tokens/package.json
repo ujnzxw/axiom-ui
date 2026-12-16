@@ -1,6 +1,6 @@
 {
   "name": "@ujnzxw/axiom-tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "type": "module",
   "exports": {
@@ -12,6 +12,7 @@
     "./themes/*.css": "./dist/themes/*.css",
     "./tokens.json": "./tokens.json",
     "./tokens.dtcg.json": "./dist/tokens.dtcg.json",
+    "./theme.schema.json": "./dist/theme.schema.json",
     "./themes.json": "./themes.json"
   },
   "files": ["dist", "tokens.json", "themes.json"],

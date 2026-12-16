@@ -2,7 +2,9 @@
 
 **Design from First Principles.**
 
-Axiom UI is a framework-neutral design system. It combines one OKLCH token source, a CSS variable layer, native React and Vue components, machine-readable component metadata, design auditing and a local documentation studio. It provides the independent Axiom Default theme, the achromatic DeepWork Theme and a frozen Netfree compatibility theme.
+Axiom UI is an independent, framework-neutral design system for web, desktop and AI-native products. One token source produces CSS variables, structured DTCG data and explicit multi-theme output, with OKLCH ramps for the default Indigo and neutral palettes. Native React and Vue components share the same token and accessibility contracts. The repository also includes machine-readable component manifests, an agent Skill, a design auditor, a constrained structured UI protocol and an interactive documentation studio.
+
+The repository is self-contained. Install, build, test and documentation commands run without any external application repository or private package.
 
 ## Start
 
@@ -13,27 +15,71 @@ pnpm test
 pnpm docs:dev
 ```
 
-The docs site runs at `http://127.0.0.1:4180/`.
+The documentation studio runs at `http://127.0.0.1:4180/`.
 
 ## Packages
 
 | Package | Responsibility |
 | --- | --- |
-| `@ujnzxw/axiom-tokens` | OKLCH token source, structured DTCG color export, themes and generated CSS/JS |
-| `@ujnzxw/axiom-css` | Reset, component classes, layout primitives and product themes |
-| `@ujnzxw/axiom-icons` | Shared accessible icon definitions and native render helpers |
-| `@ujnzxw/axiom-react` | Typed React components and generative UI renderer |
-| `@ujnzxw/axiom-vue` | Typed Vue render-function components and generative UI renderer |
-| `@ujnzxw/axiom-registry` | Component catalog, manifests and progressive lookup |
-| `@ujnzxw/axiom-audit` | Token, accessibility and architecture rule engine |
-| `@ujnzxw/axiom-json-render` | Restricted structured UI protocol and streaming reducer |
-| `@ujnzxw/axiom-cli` | `audit`, `doctor`, `tokens`, `components`, `sync` |
-
-Product adapters live in `themes/deepwork` and `themes/netfree`; they override semantic variables and never leak business logic into Axiom.
+| `@ujnzxw/axiom-tokens` | OKLCH primitives, semantic roles, theme presets, validation and `createTheme` |
+| `@ujnzxw/axiom-css` | Scoped reset, component classes, AI primitives and layout utilities |
+| `@ujnzxw/axiom-icons` | Shared accessible vector icon definitions |
+| `@ujnzxw/axiom-react` | Typed React components and structured UI renderer |
+| `@ujnzxw/axiom-vue` | Typed Vue render-function components and structured UI renderer |
+| `@ujnzxw/axiom-registry` | Searchable component manifests and progressive agent lookup |
+| `@ujnzxw/axiom-audit` | Token, accessibility, safety and dependency boundary rules |
+| `@ujnzxw/axiom-json-render` | Restricted UI document protocol, validation and streaming patches |
+| `@ujnzxw/axiom-cli` | `audit`, `doctor`, `tokens`, `components` and `sync` commands |
 
 ## Theme contract
 
-- Theme selection is explicit: set `data-axiom-theme="default|deepwork|netfree"` on the host element. Axiom Default is not applied to the document root when CSS is loaded by a product.
-- `@ujnzxw/axiom-css/reset.css` is scoped to `.ax-root`; it does not restyle host `body`, headings, controls or elements outside Axiom.
-- `default` is the independent Axiom/Tone-informed theme for documentation and new products. `deepwork` uses dedicated Grayscale primitives with OKLCH Chroma `0`, pure neutral shadows and the restored `4 / 8 / 12 / 16px` radius hierarchy; only semantic feedback and the brand mark keep color. `netfree` freezes the real production baseline (`9cfbd3c`) and owns all original colors, typography, geometry, elevation, control sizes and compatibility tokens.
-- Netfree is on a visual-compatibility track: do not apply Axiom components or theme variables to Netfree unless the result is pixel-preserving and explicitly validated. DeepWork refinement starts with the centered home, sidebar and Composer before expanding to other pages. See the [A/B/C refinement report](docs/reports/deepwork-visual-refinement.html).
+The package ships four complete semantic presets: `default`, `monochrome`, `sand` and `slate`. An application selects a theme with `data-axiom-theme` and a color scheme with `data-axiom-color-scheme` on a scoped element. Defaults never style the document root, and reset rules stay inside `.ax-root`.
+
+Applications own their brand configuration. Pass only the differences to the public API:
+
+```ts
+import { createTheme, validateTheme } from "@ujnzxw/axiom-tokens";
+
+const config = {
+  name: "product",
+  extends: "sand",
+  density: "compact",
+  light: { "brand-solid": "#8a4b18" },
+  dark: { "brand-solid": "#e6a76a", "on-brand": "#1c1208" },
+  variables: { "radius-md": "8px" },
+};
+
+if (validateTheme(config).valid) {
+  const { css } = createTheme(config);
+  // Ship css with the application or write it during the build.
+}
+```
+
+The engine rejects unknown keys, dangling references, circular variables, invalid property values and values that could escape a declaration. Generated CSS contains only explicit theme selectors. See `packages/tokens/src/engine.js` and `packages/tokens/dist/theme.schema.json`.
+
+Presets cover common composition needs. Brand colors, product-specific geometry and business semantics belong to the consuming application. A theme should contain differences from a preset instead of copying the full primitive table.
+
+## Design studio
+
+The local documentation site exposes:
+
+- **Foundations** — semantic and primitive color, typography, spacing, radius, elevation and motion.
+- **Components** — searchable catalog, interactive specimens, React and Vue examples, state and accessibility contracts.
+- **AI Native and Generative UI** — runtime status, approvals, tool calls, context usage and constrained structured rendering.
+- **Patterns** — search and filter, approval, step setup and file selection. Each pattern is a standalone TSX source file under apps/docs/src/examples/patterns with shared patterns.css; the live preview imports the same file and offers source/CSS copy controls.
+- **Templates** — eight fictional page compositions covering login, workspace, dashboard, settings, files, agent workspace, responsive administration and mobile. Each template lives under apps/docs/src/examples/templates with shared templates.css; the docs app renders the extracted component and exposes its raw source for copying.
+- **Theme Playground** — adjust a preset, brand color, radius, density, color scheme and motion; preview and export CSS or the theme configuration.
+
+All template data is fictional. The docs application does not call a model or external service.
+
+## Independence and governance
+
+- Axiom packages depend only on lower-level Axiom packages and general-purpose libraries.
+- Source and documentation assets describe generic behavior and do not contain application names, private business examples, machine paths or cross-repository imports.
+- Consumer-specific identity rules may be supplied from outside the repository through audit configuration.
+- Releases are local versioned tarballs with a generated checksum manifest. Package count is discovered from the workspace rather than hard-coded.
+- Technical writing uses the established names in the code and public specifications. Changes should include tests and observable evidence.
+
+## Documentation
+
+Start with `docs/README.md` for the documentation map. Engineering boundaries are in `docs/architecture/architecture.md`, visual decisions in `docs/design/design-language.md`, and reproducible commands in `docs/delivery/runbook.md`.

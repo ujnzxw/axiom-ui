@@ -35,15 +35,6 @@ For mobile, collapse the rail behind a named button; keep one bottom composer on
 | Detailed side task | Drawer |
 | Short focused decision | Dialog |
 
-## Theme identities
+## Preset selection
 
-- Axiom: teal instrument + mineral neutral.
-- DeepWork: black, white and gray neutral workspace with tight geometry and restrained shadows; color appears only for semantic success, warning, error and info.
-- Netfree: frozen production baseline `9cfbd3c` — Apple gray surfaces, Radix Indigo primary, AI Violet identity, restrained school-badge red, original typography, spacing, radius, shadows, controls and responsive layouts. It does not inherit Axiom Default.
-- A default theme must never leak into a host product. Use explicit `data-axiom-theme`; keep reset scoped to `.ax-root`.
-
-## Product evolution policy
-
-- Netfree is a live product: visual compatibility is the default and a large visual redesign requires explicit project-owner authorization.
-- DeepWork is still in development: neutral, quiet, content-first redesign may continue, but semantic colors and real runtime truth remain mandatory.
-- Axiom is independent: if a component cannot match a product theme without changing its appearance or behavior, keep/restore the original product implementation first and improve the Axiom adapter separately.
+Use default for mineral surfaces, monochrome for a neutral canvas, sand for warmer reading surfaces and slate for cool technical displays. Use createTheme to specify differences. Set data-axiom-theme and data-axiom-color-scheme on the same element. Recheck text contrast and keyboard states in each mode.

@@ -22,3 +22,9 @@ test("audit resolves ignores and baselines explicitly", () => {
   const suppressed = auditPaths([root], { root, baseline: [fingerprint] });
   assert.equal(raw.counts.error, 1); assert.equal(suppressed.findings.length, 0);
 });
+
+test("external import rules are optional and support subpaths", () => {
+  const sample = 'import {Page} from "@workspace/private/page"';
+  assert.equal(auditText("view.ts",sample).length,0);
+  assert.equal(auditText("view.ts",sample,{forbiddenImports:["@workspace/private"]})[0].ruleId,"architecture/no-business-import");
+});

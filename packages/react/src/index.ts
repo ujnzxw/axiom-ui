@@ -7,6 +7,7 @@
 export * from "./utils.js";
 export * from "./basics.js";
 export * from "./forms.js";
+export * from "./combobox.js";
 export * from "./layout.js";
 export * from "./feedback.js";
 export * from "./data.js";

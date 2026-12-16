@@ -5,6 +5,8 @@
  * @responsibility Publish the public Vue entry point for Axiom UI.
  */
 export * from "./primitives.js";
+export * from "./combobox.js";
+export * from "./tooltip.js";
 export * from "./advanced.js";
 export * from "./data.js";
 export * from "./ai.js";

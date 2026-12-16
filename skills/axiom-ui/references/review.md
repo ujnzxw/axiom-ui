@@ -10,4 +10,4 @@
 8. AI truth: status, steps, sources and usage originate in runtime data; no fabricated progress or hidden reasoning.
 9. Safety: no untrusted HTML, no arbitrary JavaScript in structured UI, actions resolved by an allowlist.
 10. Verification: run `axiom-ui audit` and the product's existing type, test and build gates.
-11. Product policy: for Netfree, reject visual changes that are not required bug fixes or explicitly approved; A/B/C screenshot parity against `9cfbd3c` is required. For DeepWork, reject saturated brand surfaces, gradients and decorative blue/purple accents.
+11. Keep host themes opt-in. Confirm visual equivalence and record any intentional change before rollout.

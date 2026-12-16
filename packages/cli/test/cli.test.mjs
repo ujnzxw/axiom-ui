@@ -8,7 +8,7 @@ import { runCli } from "../dist/index.js";
 
 test("doctor, tokens and components commands have real outputs", () => {
   assert.equal(runCli(["doctor"]).code, 0);
-  assert.match(runCli(["tokens"]).stdout, /Themes: default, deepwork, netfree/);
+  assert.match(runCli(["tokens"]).stdout, /Themes: default, monochrome, sand, slate/);
   assert.match(runCli(["components", "approval", "--category", "ai"]).stdout, /ApprovalRequest/);
 });
 test("sync writes a versioned, checksummed catalog into a consumer project", () => {

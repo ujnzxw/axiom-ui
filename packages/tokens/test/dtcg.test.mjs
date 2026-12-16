@@ -10,3 +10,12 @@ test("DTCG color export uses structured OKLCH values", () => {
   assert.ok(values.length >= 250);
   assert.equal(values.every((token) => token.$type === "color" && token.$value.colorSpace === "oklch" && token.$value.components.length === 3 && typeof token.$value.alpha === "number"), true);
 });
+
+test("DTCG exposes layout, motion, typography and component tokens with their types", () => {
+  assert.equal(dtcg.breakpoint.wide.$type, "dimension");
+  assert.equal(dtcg.motion.enter.$type, "duration");
+  assert.equal(dtcg.motion["ease-out"].$type, "cubicBezier");
+  assert.equal(dtcg.shadow.sm.$type, "shadow");
+  assert.equal(dtcg.font.text.body.$type, "typography");
+  assert.equal(dtcg.component["button-gap"].$type, "string");
+});

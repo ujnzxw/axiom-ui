@@ -13,7 +13,7 @@ import { baseParse, NodeTypes, type ElementNode, type TemplateChildNode } from "
 
 export type Severity = "error" | "warning" | "suggestion";
 export interface AuditFinding { ruleId: string; severity: Severity; file: string; line: number; column: number; message: string; evidence?: string; suggestion: string; }
-export interface AuditOptions { root?: string; tokenPrefix?: string; baseline?: string[]; ignore?: string[]; extraDeprecated?: string[]; }
+export interface AuditOptions { root?: string; tokenPrefix?: string; baseline?: string[]; ignore?: string[]; extraDeprecated?: string[]; forbiddenImports?: string[]; }
 export interface AuditReport { findings: AuditFinding[]; scannedFiles: number; counts: Record<Severity, number>; }
 export interface AuditBaseline { version: 1; findings: string[]; }
 
@@ -51,12 +51,16 @@ function scanCss(file: string, text: string, offsetLine: number, tokenPrefix: st
 }
 
 function propertyName(name: ts.JsxAttributeName): string { return ts.isIdentifier(name) ? name.text : name.getText(); }
-function scanTsx(file: string, text: string, findings: AuditFinding[], extraDeprecated: string[]) {
+/** 绝对导入和本地协议会绕过包契约。宿主可追加明确的禁用包名。 */
+function isExternalSource(specifier: string, forbidden: string[]) {
+  return /^(?:file:|link:|\/|[a-z]:[\\/])/i.test(specifier) || forbidden.some((name) => specifier === name || specifier.startsWith(name + "/"));
+}
+function scanTsx(file: string, text: string, findings: AuditFinding[], extraDeprecated: string[], forbidden: string[]) {
   const kind = file.endsWith(".tsx") ? ts.ScriptKind.TSX : file.endsWith(".jsx") ? ts.ScriptKind.JSX : ts.ScriptKind.TS;
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, kind);
   const loc = (node: ts.Node) => { const pos = source.getLineAndCharacterOfPosition(node.getStart(source)); return { file, line: pos.line + 1, column: pos.character + 1 }; };
   const visit = (node: ts.Node) => {
-    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier) && /(?:deepwork|netfree)/i.test(node.moduleSpecifier.text)) findings.push({ ...loc(node), ruleId: "architecture/no-business-import", severity: "error", evidence: node.moduleSpecifier.text, message: "共享设计系统不得依赖具体业务项目。", suggestion: "把产品专属逻辑留在产品仓库，Axiom 只保留稳定的公开契约。" });
+    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier) && isExternalSource(node.moduleSpecifier.text, forbidden)) findings.push({ ...loc(node), ruleId: "architecture/no-business-import", severity: "error", evidence: node.moduleSpecifier.text, message: "共享设计系统不得依赖具体业务项目。", suggestion: "把产品专属逻辑留在产品仓库，Axiom 只保留稳定的公开契约。" });
     if (ts.isPropertyAccessExpression(node) && node.name.text === "dangerouslySetInnerHTML") findings.push({ ...loc(node), ruleId: "security/no-raw-html", severity: "error", evidence: node.getText(source), message: "检测到不受约束的 HTML 注入入口。", suggestion: "改为文本节点或通过受控组件渲染结构化数据。" });
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       const tag = node.tagName.getText(source); const attrs = node.attributes.properties.filter(ts.isJsxAttribute);
@@ -116,7 +120,7 @@ function scanTsSegment(file: string, text: string, _offset: number, findings: Au
 export function auditText(file: string, text: string, options: AuditOptions = {}): AuditFinding[] {
   const findings: AuditFinding[] = []; const prefix = options.tokenPrefix ?? "--ax"; const deprecated = options.extraDeprecated ?? []; const ext = extname(file);
   if (ext === ".css" || ext === ".scss") scanCss(file, text, 0, prefix, findings);
-  else if (ext === ".tsx" || ext === ".jsx" || ext === ".ts" || ext === ".js") scanTsx(file, text, findings, deprecated);
+  else if (ext === ".tsx" || ext === ".jsx" || ext === ".ts" || ext === ".js") scanTsx(file, text, findings, deprecated, options.forbiddenImports ?? []);
   else if (ext === ".vue") scanVue(file, text, findings, deprecated);
   return findings;
 }

@@ -5,13 +5,14 @@
  * @responsibility Maintain a searchable machine-readable manifest for agents, auditors and documentation.
  */
 export type ComponentCategory = "foundation" | "input" | "navigation" | "layout" | "feedback" | "data" | "ai";
+export type ComponentMaturity = "stable" | "beta" | "experimental";
 export interface ComponentManifest {
   name: string;
   slug: string;
   category: ComponentCategory;
   summary: string;
   frameworks: readonly ["react", "vue"];
-  status: "stable";
+  status: ComponentMaturity;
   className: string;
   states: readonly string[];
   accessibility: readonly string[];
@@ -38,12 +39,13 @@ const rows: readonly Row[] = [
   ["Input","input","采集单行文本或数字","ax-input","default,hover,focus,invalid,disabled,readonly","通过 Field 关联 label、hint 和错误","仅用 placeholder 代替标签"],
   ["Textarea","input","采集多行文本","ax-textarea","default,focus,invalid,disabled","错误与控件建立 aria-describedby 关联","无限撑高破坏页面滚动"],
   ["Select","input","从受控选项中选择一个值","ax-select","default,focus,invalid,disabled","保留原生键盘行为与可读 option 文本","为少量选项伪造复杂下拉"],
-  ["Checkbox","input","多选或确认条件","ax-check","unchecked,checked,indeterminate,disabled","关联可见标签与说明","点击整个段落执行危险操作"],
+  ["Checkbox","input","多选或确认条件","ax-check","unchecked,checked,disabled","关联可见标签与说明","点击整个段落执行危险操作"],
   ["Radio","input","从互斥选项中选择一个","ax-check","unchecked,checked,disabled","同组共享 name 与组标签","允许取消唯一必选项"],
   ["Switch","input","立即生效的二元设置","ax-switch","off,on,focus,disabled","使用 switch 语义并保留可见标签","要求保存后才生效的字段用开关"],
   ["Slider","input","在连续区间内选择数值","ax-slider","default,focus,disabled","展示当前值或范围","缺少精确输入替代"],
   ["Field","input","组合标签、控件、提示和错误","ax-field","default,error,disabled","label 关联控件；错误使用 role=alert 或描述关联","错误只出现在顶部 Toast"],
-  ["FileUpload","input","选择或拖放本地文件","ax-file-upload","default,dragover,error,disabled","键盘可触发并说明大小、类型和去向","上传前隐藏外发范围"],
+  ["FileUpload","input","选择或拖放本地文件","ax-file-upload","default,dragover,disabled","键盘可触发并说明大小、类型和去向","上传前隐藏外发范围"],
+  ["Combobox","input","输入筛选并从建议项中选择单个值","ax-combobox","closed,open,filtered,selected,disabled,empty","输入框使用 combobox 语义并关联 listbox；方向键移动、Enter 确认、Escape 关闭","在选项多且需要自由输入时强迫用户逐项滚动"],
   ["AppShell","layout","组织全局导航和主工作区","ax-app-shell","expanded,collapsed,mobile","提供跳到主内容的路径与地标","用 div 堆出多层容器"],
   ["Sidebar","layout","承载产品导航与上下文切换","ax-sidebar","expanded,collapsed,mobile","导航具备 aria-label，当前项使用 aria-current","在侧栏复制主区全部信息"],
   ["Header","layout","提供当前页面标题与关键动作","ax-header","sticky,mobile","维持页面唯一 h1 和可定位控件","把所有按钮都塞进标题栏"],
@@ -57,10 +59,11 @@ const rows: readonly Row[] = [
   ["Accordion","layout","渐进展开补充信息","ax-accordion","closed,open","使用原生 details/summary 或等价 ARIA","隐藏完成任务必需的主操作"],
   ["Alert","feedback","就地说明需要持续看到的提示或错误","ax-alert","info,success,warning,danger","严重错误 role=alert，标题说明结果与下一步","可恢复错误仅用自动消失 Toast"],
   ["Banner","feedback","展示页面级持续事件或状态","ax-banner","neutral,brand,success,warning,danger,info","允许关闭时保留可再次访问的信息","无关通知占据全局顶部"],
-  ["Dialog","feedback","要求用户专注完成确认或短任务","ax-dialog","open,closed,busy","模态语义、初始焦点、Escape、焦点恢复","用弹窗承载长流程"],
+  ["Dialog","feedback","要求用户专注完成确认或短任务","ax-dialog","open,closed","模态语义、初始焦点、Escape、焦点恢复","用弹窗承载长流程"],
   ["Drawer","feedback","从边缘打开补充编辑或检查面板","ax-drawer","right,left,open,closed","模态标记、关闭控制、窄屏安全宽度","层级抽屉叠三层"],
   ["Toast","feedback","短暂确认非关键操作并支持撤销","ax-toast","info,success,warning,danger","polite 区域、关闭控制、足够停留时间","用 Toast 承载必须处理授权"],
-  ["Menu","feedback","展示针对对象的命令集合","ax-menu","open,hover,focus,disabled,danger","menu/menuitem、Escape 与方向键、焦点返回","把导航链接伪装成菜单命令"],
+  ["Tooltip","feedback","为控件补充简短说明而不替代可访问名称","ax-tooltip","closed,open,focus,escape","以 aria-describedby 关联说明；Escape 可关闭，触控不能只依赖悬浮","在提示中放必须操作的按钮或长段说明"],
+  ["Menu","feedback","展示针对对象的命令集合","ax-menu","hover,focus,disabled,danger","menu/menuitem、Escape 与方向键、焦点返回","把导航链接伪装成菜单命令"],
   ["EmptyState","feedback","解释为什么为空以及下一步","ax-empty","default,action","标题和操作具备语义，装饰图标隐藏","只展示空白插画"],
   ["Statistic","data","突出单个关键指标及其变化","ax-statistic","neutral,up,down","数字对齐，变化同时给符号和文字","缺少口径和时间的孤立数字"],
   ["DataTable","data","高密度展示可比较记录","ax-table","default,compact,loading,empty","caption、列标题、空态与窄屏滚动责任","移动端挤压成不可读列"],
@@ -86,9 +89,12 @@ const rows: readonly Row[] = [
   ["ContextUsage","ai","显示已知上下文或 Token 用量","ax-usage","normal,warning,danger","文本百分比与进度含义并存","在数据缺失时伪造占用"],
 ];
 
+// 阶段由契约测试覆盖决定：只有经过交互与语义验证的基础组件标为 stable，其余先标 beta，避免目录统一宣称稳定。
+const verifiedStable = new Set(["Button", "IconButton", "DataTable", "Tabs", "Combobox", "Tooltip", "Composer", "CodeBlock", "FileUpload"]);
+
 export const componentCatalog: readonly ComponentManifest[] = rows.map(([name, category, summary, className, states, accessibility, avoid]) => ({
   name, slug: name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase(), category, summary,
-  frameworks: ["react", "vue"], status: "stable", className, states: states.split(","), accessibility: accessibility.split("；"), avoid,
+  frameworks: ["react", "vue"], status: verifiedStable.has(name) ? "stable" : "beta", className, states: states.split(","), accessibility: accessibility.split("；"), avoid,
 }));
 
 export function getComponent(nameOrSlug: string): ComponentManifest | undefined { const needle = nameOrSlug.toLowerCase().replace(/[-\s]/g, ""); return componentCatalog.find((item) => item.name.toLowerCase() === needle || item.slug.replace(/-/g, "") === needle); }

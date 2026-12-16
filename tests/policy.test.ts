@@ -20,8 +20,14 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("Axiom repository policy", () => {
-  it("has no reverse dependency from Axiom packages into either product", () => {
-    const offenders = [packagesDir, join(root, "apps/docs/src")].flatMap(sourceFiles).filter((file) => /from\s+["'][^"']*(?:deepwork|netfree)/i.test(readFileSync(file, "utf8")) || /@deepwork\/|@netfree\//.test(readFileSync(file, "utf8")));
+  it("prevents imports from leaving the workspace or pointing into an application", () => {
+    const offenders = [packagesDir, join(root, "apps/docs/src")].flatMap(sourceFiles).filter((file) =>
+      [...readFileSync(file, "utf8").matchAll(/(?:from\s*|import\s*\(\s*|require\s*\(\s*)["']([^"']+)["']/g)].some(([, spec]) => {
+        if (!spec) return false;
+        if (/^(file:|link:|\/)/.test(spec)) return true;
+        return spec.startsWith(".") && !resolve(file, "..", spec).startsWith(root + "/");
+      })
+    );
     expect(offenders).toEqual([]);
   });
 
@@ -32,12 +38,12 @@ describe("Axiom repository policy", () => {
     }
   });
 
-  it("uses OKLCH primitives and exposes three complete semantic themes", () => {
+  it("uses OKLCH primitives and exposes four complete semantic themes", () => {
     const tokens = JSON.parse(readFileSync(join(packagesDir, "tokens/tokens.json"), "utf8")) as { color: Record<string, Record<string, { $value: string }>> };
     const values = Object.values(tokens.color).flatMap((steps) => Object.values(steps).map((token) => token.$value));
     expect(values.every((value) => value.startsWith("oklch("))).toBe(true);
     const themes = JSON.parse(readFileSync(join(packagesDir, "tokens/themes.json"), "utf8")) as Record<string, { light: object; dark: object }>;
-    expect(Object.keys(themes)).toEqual(["default", "deepwork", "netfree"]);
+    expect(Object.keys(themes)).toEqual(["default", "monochrome", "sand", "slate"]);
     expect(Object.values(themes).every((theme) => Object.keys(theme.light).length >= 30 && Object.keys(theme.dark).length === Object.keys(theme.light).length)).toBe(true);
   });
 
@@ -53,31 +59,41 @@ describe("Axiom repository policy", () => {
     expect(resetCss).not.toMatch(/(^|\n)\*,\s*\*::before/);
   });
 
-  it("freezes Netfree visual compatibility and gives DeepWork an achromatic grayscale theme", () => {
-    const themes = JSON.parse(readFileSync(join(packagesDir, "tokens/themes.json"), "utf8")) as Record<string, { light: Record<string, string>; dark: Record<string, string>; foundations?: Record<string, string>; compatibility?: { light: Record<string, string>; dark: Record<string, string> }; source?: { baselineCommit: string } }>;
+  it("isolates neutral surfaces and preserves the achromatic geometry contract", () => {
     const tokens = JSON.parse(readFileSync(join(packagesDir, "tokens/tokens.json"), "utf8")) as { color: Record<string, Record<string, { $value: string }>> };
-    expect(themes.netfree?.source?.baselineCommit).toBe("9cfbd3cabfed33f41adee6627a3e358cdb8e5ece");
-    expect(themes.netfree?.light.canvas).toBe("#f5f5f7");
-    expect(themes.netfree?.light["brand-solid"]).toBe("#3e63dd");
-    expect(themes.netfree?.light["accent-solid"]).toBe("#7c3aed");
-    expect(themes.netfree?.compatibility?.light["--ax-netfree-brand-red"]).toBe("#871c21");
-    expect(themes.netfree?.compatibility?.light["--ax-netfree-primary-1"]).toBe("#fdfdfe");
-    expect(themes.netfree?.dark.canvas).toBe("#0f172a");
-    expect(themes.netfree?.foundations?.["--ax-font-size"]).toBe("14px");
-    expect(Object.keys(themes.netfree?.compatibility?.light ?? {}).length).toBeGreaterThanOrEqual(150);
     for (const family of ["grayscale", "grayscale-dark"]) {
       const steps = Object.values(tokens.color[family] ?? {}).map((token) => token.$value);
       expect(steps.length, family).toBe(12);
       expect(steps.every((value) => /^oklch\([\d.]+ 0 0\)$/.test(value)), family).toBe(true);
     }
-    const deepworkCss = readFileSync(join(packagesDir, "tokens/dist/themes/deepwork.css"), "utf8");
-    expect(deepworkCss).not.toContain("brand-cobalt");
-    expect(deepworkCss).not.toContain("accent-violet");
-    expect(deepworkCss).not.toContain("var(--ax-color-neutral");
-    expect(deepworkCss).toContain("var(--ax-color-grayscale-12)");
-    expect(deepworkCss).toContain("var(--ax-color-grayscale-dark-12)");
-    expect(deepworkCss).toContain("--ax-radius-xl: 16px;");
-    expect(deepworkCss).toContain("--ax-shadow-xs: 0 1px 2px rgb(0 0 0 / 5%);");
+    const monochromeCss = readFileSync(join(packagesDir, "tokens/dist/themes/monochrome.css"), "utf8");
+    expect(monochromeCss).not.toContain("var(--ax-color-brand-cobalt");
+    expect(monochromeCss).not.toContain("var(--ax-color-accent-violet");
+    expect(monochromeCss).not.toContain("var(--ax-color-neutral");
+    expect(monochromeCss).toContain("var(--ax-color-grayscale-12)");
+    expect(monochromeCss).toContain("var(--ax-color-grayscale-dark-12)");
+    expect(monochromeCss).toContain("--ax-radius-xl: 16px;");
+    expect(monochromeCss).toContain("--ax-shadow-xs: 0 1px 2px rgb(0 0 0 / 5%);");
+  });
+
+  it("anchors the default preset to the indigo, violet and apple-gray palette", () => {
+    const themes = JSON.parse(readFileSync(join(packagesDir, "tokens/themes.json"), "utf8")) as Record<string, { palette: string; accent: string; light: Record<string, string>; dark: Record<string, string> }>;
+    const tokens = JSON.parse(readFileSync(join(packagesDir, "tokens/tokens.json"), "utf8")) as { color: Record<string, Record<string, { $value: string }>> };
+    expect(themes.default?.palette).toBe("indigo");
+    expect(themes.default?.accent).toBe("ai-violet");
+    expect(themes.default?.light["brand-solid"]).toBe("{color.indigo.9}");
+    expect(themes.default?.light["brand-hover"]).toBe("{color.indigo.10}");
+    expect(themes.default?.dark["brand-solid"]).toBe("{color.indigo-dark.11}");
+    expect(themes.default?.light.canvas).toBe("{color.neutral.2}");
+    expect(themes.default?.dark.canvas).toBe("{color.neutral-dark.2}");
+    expect(themes.default?.light["text-muted"]).toBe("{color.neutral.10}");
+    expect(themes.default?.light["brand-mark"]).toBe("#871c21");
+    expect(themes.default?.light["accent-solid"]).toBe("#7c3aed");
+    expect(themes.default?.light["chart-3"]).toBe("#7c3aed");
+    expect(themes.default?.dark["chart-1"]).toBe("#9eb1ff");
+    expect(Object.keys(tokens.color.indigo ?? {})).toHaveLength(12);
+    expect(Object.keys(tokens.color["indigo-dark"] ?? {})).toHaveLength(12);
+    expect(Object.keys(tokens.color.neutral ?? {})).toHaveLength(12);
   });
 
   it("exports every catalog entry from both native framework packages", async () => {

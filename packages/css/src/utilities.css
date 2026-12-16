@@ -4,8 +4,8 @@
  * @date 2026/12/15
  * @responsibility Offer a compact, semantic layout vocabulary instead of one-off page spacing.
  */
-.ax-container { width: min(100% - 2 * var(--ax-space-5), 72rem); margin-inline: auto; }
-.ax-container--wide { width: min(100% - 2 * var(--ax-space-5), 92rem); }
+.ax-container { width: min(100% - 2 * var(--ax-space-5), var(--ax-layout-content)); margin-inline: auto; }
+.ax-container--wide { width: min(100% - 2 * var(--ax-space-5), var(--ax-layout-wide)); }
 .ax-stack { display: flex; flex-direction: column; gap: var(--ax-space-4); }
 .ax-stack--xs { gap: var(--ax-space-1); }
 .ax-stack--sm { gap: var(--ax-space-2); }

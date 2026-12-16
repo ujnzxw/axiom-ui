@@ -43,3 +43,28 @@ test("invalid streaming patches leave the source document untouched", () => {
   assert.throws(() => applyPatch(base, { op: "removeNode", id: "root" }), /root node cannot be removed/);
   assert.equal(base.root.children?.[0]?.props?.text, "任务计划");
 });
+
+test("duplicate node ids and unsafe navigation sources are rejected", () => {
+  assert.equal(validateDocument({ ...base, root: { ...base.root, children: [...base.root.children, base.root.children[0]] } }).valid, false);
+  const source = (href) => ({ version: PROTOCOL_VERSION, root: { id: "root", type: "Citation", props: { index: 1, href } } });
+  assert.equal(validateDocument(source("javascript:alert(1)")).valid, false);
+  assert.equal(validateDocument(source("data:text/html,boom")).valid, false);
+  assert.equal(validateDocument(source("https://example.org/docs#intro")).valid, true);
+});
+
+test("bound text cannot be overwritten by a literal streaming append", () => {
+  const document = { version: PROTOCOL_VERSION, root: { id: "title", type: "Heading", props: { text: { $bind: "heading" } } }, state: { heading: "原内容" } };
+  assert.equal(validateDocument(document).valid, true);
+  assert.throws(() => applyPatch(document, { op: "appendText", id: "title", text: "追加" }), /bound value/);
+  assert.deepEqual(document.root.props.text, { $bind: "heading" });
+  assert.equal(validateDocument({ ...base, root: { id: "input", type: "Input", props: { label: "名称", bind: "__proto__.polluted" } } }).valid, false);
+});
+
+test("user edits copy only the nested state path they touch", async () => {
+  const { updateField } = await import("../dist/index.js");
+  const original = { profile: { name: "旧值", role: "editor" }, untouched: { count: 2 } };
+  const next = updateField(original, "profile.name", "新值");
+  assert.equal(next.profile.name, "新值"); assert.equal(next.profile.role, "editor"); assert.equal(next.untouched, original.untouched);
+  assert.equal(original.profile.name, "旧值");
+  assert.throws(() => updateField({ profile: "text" }, "profile.name", "x"), /record/);
+});

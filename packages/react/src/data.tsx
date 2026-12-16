@@ -4,7 +4,7 @@
  * @date 2026/12/15
  * @responsibility Present dense business data through readable, semantic tables and lists.
  */
-import type { HTMLAttributes, ReactNode, ThHTMLAttributes, TdHTMLAttributes } from "react";
+import { useState, type HTMLAttributes, type ReactNode, type ThHTMLAttributes, type TdHTMLAttributes } from "react";
 import { Icon } from "./basics.js";
 import { cx, type Tone } from "./utils.js";
 
@@ -25,5 +25,10 @@ export function ListItem({ className, ...props }: HTMLAttributes<HTMLLIElement>)
 export function DescriptionList({ items, className }: { items: Array<{ label: ReactNode; value: ReactNode }>; className?: string }) { return <dl className={cx("ax-description-list", className)}>{items.map((item, index) => <div key={index} style={{ display: "contents" }}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>; }
 export interface TimelineItemData { id: string; title: ReactNode; detail?: ReactNode; time?: ReactNode; tone?: Tone | "active"; }
 export function Timeline({ items, className }: { items: TimelineItemData[]; className?: string }) { return <ol className={cx("ax-timeline", className)}>{items.map((item) => <li key={item.id} className={cx("ax-timeline__item", item.tone && `ax-timeline__item--${item.tone}`)}><div><div>{item.title}</div>{item.detail ? <div className="ax-text-muted">{item.detail}</div> : null}{item.time ? <time className="ax-typography--metadata">{item.time}</time> : null}</div></li>)}</ol>; }
-export function CodeBlock({ children, copyable = false, language }: { children: string; copyable?: boolean; language?: string }) { return <pre className="ax-code-block" data-language={language}><code>{children}</code>{copyable ? <span className="ax-sr-only">代码块，可手动选择复制</span> : null}</pre>; }
+/** 展示代码文本；copyable 提供真实剪贴板操作并报告结果。 */
+export function CodeBlock({ children, copyable = false, language }: { children: string; copyable?: boolean; language?: string }) {
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const copy = async () => { try { if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable"); await navigator.clipboard.writeText(children); setCopyState("copied"); } catch { setCopyState("failed"); } };
+  return <pre className={cx("ax-code-block", copyable && "ax-code-block--copyable")} data-language={language}><code>{children}</code>{copyable ? <button type="button" className="ax-code-copy" onClick={() => void copy()}>{copyState === "copied" ? "已复制" : copyState === "failed" ? "复制失败" : "复制"}</button> : null}{copyable ? <span className="ax-sr-only" role="status" aria-live="polite">{copyState === "copied" ? "代码已复制到剪贴板" : copyState === "failed" ? "复制失败，请手动选择代码" : "代码块"}</span> : null}</pre>;
+}
 export function Tree({ items, className }: { items: Array<{ id: string; label: ReactNode; children?: ReactNode; expanded?: boolean }>; className?: string }) { return <ul className={cx("ax-tree", className)} style={{ listStyle: "none", padding: 0, margin: 0 }}>{items.map((item) => <li key={item.id}><details open={item.expanded}><summary className="ax-tree__item">{item.children ? <Icon name="chevron-right" size={14} /> : <span style={{ width: 14 }} />}{item.label}</summary>{item.children ? <div style={{ paddingInlineStart: "var(--ax-space-6)" }}>{item.children}</div> : null}</details></li>)}</ul>; }

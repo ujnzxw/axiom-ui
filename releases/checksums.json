@@ -1,15 +1,15 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "generatedFrom": "pnpm-workspace",
   "files": {
-    "ujnzxw-axiom-audit-0.1.0.tgz": "d9874e4cf412b0897a1e1ba8c67ff9c4e057e4bb06f6899bea546f20be2b4c1b",
-    "ujnzxw-axiom-cli-0.1.0.tgz": "734f0cc9632cd036c8af2ecc05cf2566844eb0b482bdced5b54ec829ece868a5",
-    "ujnzxw-axiom-css-0.1.0.tgz": "a9f41ffdcecf3f4fcb1f176e8eec1989485377a9f0ea9ae36600184ce5b951e7",
-    "ujnzxw-axiom-icons-0.1.0.tgz": "2570897a0c34c4db59ee1593b2fbd9d9b278856cfabaf32a807e9d99dde1b391",
-    "ujnzxw-axiom-json-render-0.1.0.tgz": "9f3185f13bc5e40a3ec5b14ecdec738617bacdf79089e65a5ab0f0a6702b66b2",
-    "ujnzxw-axiom-react-0.1.0.tgz": "54c9f1034d807ab87ea6d2814568a10eaf3cb5bd9c88fff8c8f20f070b696057",
-    "ujnzxw-axiom-registry-0.1.0.tgz": "8a50d71a9c81d632c5388936021d82c537b473748d13107ce810dbb1f7891452",
-    "ujnzxw-axiom-tokens-0.1.0.tgz": "6047d9c15efdf4fe104b303a5d424398e268c6b40a425091050fd43139280e78",
-    "ujnzxw-axiom-vue-0.1.0.tgz": "28d6e4dad3207aacdcf2d1d62fd22dbb4071f7085336eb85498b28b86f35ebfa"
+    "ujnzxw-axiom-audit-0.2.0.tgz": "e6e15ec9c1ea0934dd3279f4d1aa2e8184e5071318487436bc3bfcdb9468465e",
+    "ujnzxw-axiom-cli-0.2.0.tgz": "cce183d79650211314c847eef0e3230b3f40bc8e73e698f98af5381065a2d107",
+    "ujnzxw-axiom-css-0.2.0.tgz": "2b9ff96e658237912111e8d0559c4e3b2dbed76ef8f42815210865c4ea846c82",
+    "ujnzxw-axiom-icons-0.2.0.tgz": "c1514a3ffe7dbc6ca7609b643a0614d34cc9d58f69b80e182595d19b6d743e5f",
+    "ujnzxw-axiom-json-render-0.2.0.tgz": "c896e0b880152a6393bbf98b3114a3cd6f71666664415842e8c04f8f035357b8",
+    "ujnzxw-axiom-react-0.2.0.tgz": "18d2e65c8a8fe41cf5a2f2ada77571b26ae3ccd97681009fc58287067668dac0",
+    "ujnzxw-axiom-registry-0.2.0.tgz": "4a2de97d969bf266196c1373f559ad6513ea88c51e8068605f024d31619c7bff",
+    "ujnzxw-axiom-tokens-0.2.0.tgz": "c0cce208b64c7e65a1d9043b2e5c860d5fb9d5212737a1d6a7123fcba1129b97",
+    "ujnzxw-axiom-vue-0.2.0.tgz": "7729086bdcc041881854a94322267adfc4f43474f6693e247acae4207e53bbef"
   }
 }
