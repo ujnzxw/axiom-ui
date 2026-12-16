@@ -8,5 +8,7 @@ export * from "./primitives.js";
 export * from "./combobox.js";
 export * from "./tooltip.js";
 export * from "./advanced.js";
+export * from "./advanced-overlays.js";
+export * from "./advanced-data.js";
 export * from "./data.js";
 export * from "./ai.js";

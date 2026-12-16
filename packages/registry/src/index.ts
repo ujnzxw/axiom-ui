@@ -64,6 +64,14 @@ const rows: readonly Row[] = [
   ["Toast","feedback","短暂确认非关键操作并支持撤销","ax-toast","info,success,warning,danger","polite 区域、关闭控制、足够停留时间","用 Toast 承载必须处理授权"],
   ["Tooltip","feedback","为控件补充简短说明而不替代可访问名称","ax-tooltip","closed,open,focus,escape","以 aria-describedby 关联说明；Escape 可关闭，触控不能只依赖悬浮","在提示中放必须操作的按钮或长段说明"],
   ["Menu","feedback","展示针对对象的命令集合","ax-menu","hover,focus,disabled,danger","menu/menuitem、Escape 与方向键、焦点返回","把导航链接伪装成菜单命令"],
+  ["Popover","feedback","按触发器定位的通用浮层容器","ax-popover","open,closed,top,bottom,left,right,controlled,hover","浮层有可访问名称；外部点击与 Escape 可关闭，Escape 后焦点返回触发器","用于长流程或缺少清晰触发器关系的内容"],
+  ["HoverCard","feedback","在悬浮或聚焦延迟展示补充信息","ax-hover-card","closed,open,delayed,focus,escape","触发元素通过 aria-describedby 关联详情；支持延迟、Escape 与焦点返回","承载必须填写的表单、授权或主操作"],
+  ["ContextMenu","feedback","在指针或键盘位置呈现上下文命令","ax-context-menu","open,closed,disabled,danger","菜单拥有标签；方向键、Home/End 与 Escape 可用，关闭后归还焦点","把唯一关键操作藏在右键菜单"],
+  ["CommandPalette","feedback","按名称或关键词搜索并执行命令","ax-command-palette","open,closed,search,grouped,empty,disabled","组合框与 listbox 关系、方向键/Enter/Escape、原生模态对话语义","伪造命令结果或使用不可访问的自绘输入"],
+  ["DateRangePicker","input","按起止日期选择时间区间","ax-date-picker","closed,open,single,range,disabled,clear","触发按钮声明弹出语义；方向键移动日期，Escape 关闭并归还焦点","用两个独立自由文本输入冒充日期区间"],
+  ["TreeSelect","input","从可展开的层级节点中选择单个值","ax-tree-select","closed,open,expanded,collapsed,search,disabled,selected","树节点保留层级与选中状态；方向键遍历、Enter 选择、Escape 关闭","把深层树强制展平成无序标签"],
+  ["VirtualDataGrid","data","在固定视口内按需渲染大量同高数据行","ax-virtual-grid","scroll,windowing,selected,empty,keyboard","网格保留行/列计数、表头与选中行；键盘上下移动并滚动到可见区","把十万行一次性挂载到 DOM"],
+  ["RichTextEditor","input","以安全白名单编辑轻量格式化文本","ax-rich-text","editable,readonly,disabled,formatted,plain-paste","工具栏按钮提供名称和按下状态；粘贴只接收纯文本，输出移除脚本、属性与危险节点","把未净化 HTML 直接渲染或保存"],
   ["EmptyState","feedback","解释为什么为空以及下一步","ax-empty","default,action","标题和操作具备语义，装饰图标隐藏","只展示空白插画"],
   ["Statistic","data","突出单个关键指标及其变化","ax-statistic","neutral,up,down","数字对齐，变化同时给符号和文字","缺少口径和时间的孤立数字"],
   ["DataTable","data","高密度展示可比较记录","ax-table","default,compact,loading,empty","caption、列标题、空态与窄屏滚动责任","移动端挤压成不可读列"],
@@ -90,7 +98,7 @@ const rows: readonly Row[] = [
 ];
 
 // 阶段由契约测试覆盖决定：只有经过交互与语义验证的基础组件标为 stable，其余先标 beta，避免目录统一宣称稳定。
-const verifiedStable = new Set(["Button", "IconButton", "DataTable", "Tabs", "Combobox", "Tooltip", "Composer", "CodeBlock", "FileUpload"]);
+const verifiedStable = new Set(["Button", "IconButton", "DataTable", "Tabs", "Combobox", "Tooltip", "Composer", "CodeBlock", "FileUpload", "Popover", "HoverCard", "ContextMenu", "CommandPalette", "VirtualDataGrid"]);
 
 export const componentCatalog: readonly ComponentManifest[] = rows.map(([name, category, summary, className, states, accessibility, avoid]) => ({
   name, slug: name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase(), category, summary,

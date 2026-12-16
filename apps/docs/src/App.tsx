@@ -17,22 +17,28 @@ import {
   Button,
   Citation,
   CodeBlock,
+  CommandPalette,
   Composer,
+  ContextMenu,
   ContextUsage,
   DataTable,
+  DateRangePicker,
   DescriptionList,
   Dialog,
   EmptyState,
   ExecutionTimeline,
   Field,
+  HoverCard,
   Icon,
   IconButton,
   Input,
   Kbd,
   Link,
   Message,
+  Popover,
   Progress,
   RuntimeStatus,
+  RichTextEditor,
   SegmentedControl,
   Select,
   Skeleton,
@@ -49,7 +55,9 @@ import {
   Timeline,
   ToastRegion,
   ToolCall,
+  TreeSelect,
   Typography,
+  VirtualDataGrid,
   type RuntimeState,
 } from "@ujnzxw/axiom-react";
 import { ActionRegistry, PROTOCOL_VERSION, type UiDocument } from "@ujnzxw/axiom-json-render";
@@ -393,9 +401,12 @@ function AccessibilityPage() {
   );
 }
 
+const virtualRows = Array.from({ length: 10000 }, (_, index) => ({ id: "ROW-" + String(index + 1).padStart(5, "0"), name: "研究资料 " + (index + 1), owner: ["林澄", "周宁", "沈言"][index % 3], state: index % 4 === 0 ? "已完成" : "进行中" }));
+
 function ComponentPreview({ name }: { name: string }) {
   const [tab, setTab] = useState("overview");
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [approved, setApproved] = useState<"idle" | "approved" | "rejected">("idle");
   if (name === "Button" || name === "IconButton" || name === "ButtonGroup") {
     return <div className="docs-preview-cluster"><Button variant="primary" icon="plus">新建任务</Button><Button variant="secondary">预览</Button><IconButton icon="settings" label="打开设置" /><Button variant="danger" icon="trash">删除</Button></div>;
@@ -424,6 +435,30 @@ function ComponentPreview({ name }: { name: string }) {
   }
   if (name === "Accordion") {
     return <Accordion items={[{ id: "one", title: "什么时候使用 Drawer？", content: "当补充编辑需要保留主区上下文时。长时间复杂任务仍应使用独立页面。", open: true }, { id: "two", title: "为什么不用 Toast 做授权？", content: "授权需要明确对象、范围与后果，不能依赖自动消失的短暂提示。" }]} />;
+  }
+  if (name === "Popover") {
+    return <Popover trigger={<Button>打开筛选说明</Button>} label="视图说明"><div className="ax-stack ax-stack--sm"><strong>当前视图只显示进行中的任务</strong><p className="ax-text-muted">外部点击或 Escape 会关闭浮层，并把焦点还给按钮。</p></div></Popover>;
+  }
+  if (name === "HoverCard") {
+    return <HoverCard trigger={<Button variant="secondary">悬浮或聚焦查看版本</Button>}><div className="ax-stack ax-stack--sm"><strong>Axiom UI 0.2.0</strong><p className="ax-text-muted">延迟出现，移动指针或按 Escape 即可关闭。</p></div></HoverCard>;
+  }
+  if (name === "ContextMenu") {
+    return <ContextMenu label="项目操作" items={[{ id: "copy", label: "复制链接", icon: "copy", onSelect: () => undefined }, { id: "rename", label: "重命名", icon: "file", onSelect: () => undefined }, { id: "delete", label: "删除项目", icon: "trash", danger: true, onSelect: () => undefined }]}><div className="ax-card ax-card__body">在此区域点击右键，或聚焦后按 Shift+F10。</div></ContextMenu>;
+  }
+  if (name === "CommandPalette") {
+    return <><Button variant="primary" icon="search" onClick={() => setCommandOpen(true)}>打开命令面板</Button><CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} commands={[{ id: "new", label: "新建项目", description: "创建一个空白工作区", icon: "plus", group: "项目", shortcut: "⌘N", onSelect: () => undefined }, { id: "copy", label: "复制当前视图链接", description: "复制可分享的只读地址", icon: "copy", group: "视图", keywords: ["share", "复制"], onSelect: () => undefined }, { id: "disabled", label: "归档全部项目", description: "当前权限不可用", group: "危险操作", disabled: true, onSelect: () => undefined }]} /></>;
+  }
+  if (name === "DateRangePicker") {
+    return <DateRangePicker defaultValue={{ start: "2026-12-16", end: "2026-12-20" }} min="2026-12-01" max="2027-01-31" />;
+  }
+  if (name === "TreeSelect") {
+    return <TreeSelect defaultValue="insights" nodes={[{ id: "workspace", label: "研究工作区", children: [{ id: "notes", label: "阅读笔记" }, { id: "insights", label: "洞察与结论", children: [{ id: "draft", label: "待验证假设" }] }] }, { id: "archive", label: "归档", disabled: true }]} />;
+  }
+  if (name === "VirtualDataGrid") {
+    return <VirtualDataGrid rows={virtualRows} rowHeight={36} height={240} rowKey={(row) => row.id} columns={[{ key: "id", header: "编号", width: 112 }, { key: "name", header: "名称" }, { key: "owner", header: "负责人", width: 92 }, { key: "state", header: "状态", width: 88, cell: (row) => <Badge tone={row.state === "已完成" ? "success" : "brand"}>{row.state}</Badge> }]} />;
+  }
+  if (name === "RichTextEditor") {
+    return <RichTextEditor defaultValue={"<p>把复杂工作整理成<strong>清晰、可执行</strong>的下一步。</p><ul><li>粘贴时只保留纯文本</li><li>输出只包含经过白名单净化的格式</li></ul>"} onChange={() => undefined} />;
   }
   if (name === "EmptyState") {
     return <EmptyState title="还没有符合条件的请求" description="调整筛选条件，或清除后查看全部请求。" action={<Button size="sm">清除筛选</Button>} />;

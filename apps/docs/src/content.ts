@@ -166,4 +166,45 @@ export const componentExamples: Record<string, { react: string; vue: string; pro
     vue: `<AxiomDataTable :rows="rows" :columns="columns" row-key="id" caption="工单" />`,
     props: [["rows", "T[]", "—"], ["columns", "DataColumn<T>[]", "—"], ["rowKey / row-key", "(row) => string | string", "—"], ["loading", "boolean", "false"]],
   },
+  Popover: {
+    react: `<Popover trigger={<Button>筛选说明</Button>}>仅显示进行中的任务。</Popover>`,
+    vue: `<AxiomPopover><template #trigger><AxiomButton>筛选说明</AxiomButton></template>仅显示进行中的任务。</AxiomPopover>`,
+    props: [["open / v-model:open", "boolean", "非受控"], ["defaultOpen", "boolean", "false"], ["triggerMode", "click | hover", "click"], ["placement", "top | bottom | left | right", "bottom"], ["onOpenChange / @openChange", "(open: boolean) => void", "—"]],
+  },
+  HoverCard: {
+    react: `<HoverCard trigger={<Button>查看版本</Button>} showDelay={220}>Axiom UI 0.2.0</HoverCard>`,
+    vue: `<AxiomHoverCard :show-delay="220"><template #trigger><AxiomButton>查看版本</AxiomButton></template>Axiom UI 0.2.0</AxiomHoverCard>`,
+    props: [["trigger / #trigger", "ReactNode / slot", "—"], ["showDelay / show-delay", "number", "220"], ["closeDelay / close-delay", "number", "120"], ["open / v-model:open", "boolean", "非受控"]],
+  },
+  ContextMenu: {
+    react: `<ContextMenu items={items}>在此区域右键打开菜单</ContextMenu>`,
+    vue: `<AxiomContextMenu :items="items">在此区域右键打开菜单</AxiomContextMenu>`,
+    props: [["items", "ContextMenuItem[]", "—"], ["label", "string", "上下文菜单"], ["disabled", "boolean", "false"], ["onOpenChange / @openChange", "(open: boolean) => void", "—"]],
+  },
+  CommandPalette: {
+    react: `<CommandPalette open={open} onClose={() => setOpen(false)} commands={commands} />`,
+    vue: `<AxiomCommandPalette :open="open" :commands="commands" @close="open = false" />`,
+    props: [["open", "boolean", "—"], ["commands", "CommandItem[]", "—"], ["title", "string", "命令面板"], ["onClose / @close", "() => void", "—"]],
+  },
+  DateRangePicker: {
+    react: `<DateRangePicker defaultValue={{ start: "2026-12-16", end: "2026-12-20" }} onChange={setRange} />`,
+    vue: `<AxiomDateRangePicker v-model="range" />`,
+    props: [["value / modelValue", "{ start: string; end: string }", "空区间"], ["min / max", "YYYY-MM-DD", "—"], ["disabledDates", "string[]", "[]"], ["onChange / @change", "(range) => void", "—"]],
+  },
+  TreeSelect: {
+    react: `<TreeSelect nodes={nodes} value={selected} onChange={setSelected} />`,
+    vue: `<AxiomTreeSelect :nodes="nodes" v-model="selected" />`,
+    props: [["nodes", "TreeNode[]", "—"], ["value / modelValue", "string | null", "null"], ["searchable", "boolean", "true"], ["clearable", "boolean", "true"], ["defaultExpanded", "string[]", "全部分支"]],
+  },
+  VirtualDataGrid: {
+    react: `<VirtualDataGrid rows={rows} columns={columns} rowHeight={36} height={320} rowKey={(row) => row.id} />`,
+    vue: `<AxiomVirtualDataGrid :rows="rows" :columns="columns" :row-key="(row) => row.id" />`,
+    props: [["rows", "readonly T[]", "—"], ["columns", "VirtualColumn<T>[]", "—"], ["rowHeight / height", "number", "38 / 320"], ["rowKey", "(row, index) => string", "—"], ["onSelect / @select", "(key, row, index) => void", "—"]],
+  },
+  RichTextEditor: {
+    react: `<RichTextEditor defaultValue="<p>正文</p>" onChange={({ html, text }) => save(html, text)} />`,
+    vue: `<AxiomRichTextEditor v-model="html" @change="save" />`,
+    props: [["value / modelValue", "string（仅安全 HTML）", "—"], ["onChange / @change", "({ html, text }) => void", "—"], ["disabled / readOnly", "boolean", "false"], ["minHeight", "number", "140"]],
+  },
+
 };

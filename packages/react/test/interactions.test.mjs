@@ -9,7 +9,7 @@ globalThis.KeyboardEvent = dom.window.KeyboardEvent; globalThis.MouseEvent = dom
 Object.defineProperty(globalThis, "navigator", { configurable: true, value: dom.window.navigator });
 const React = await import("react");
 const { createRoot } = await import("react-dom/client");
-const { Button, CodeBlock, Combobox, Composer, Dialog, FileUpload, IconButton, Tabs, Tooltip } = await import("../dist/index.js");
+const { Button, CodeBlock, Combobox, CommandPalette, Composer, ContextMenu, DateRangePicker, Dialog, FileUpload, HoverCard, IconButton, Popover, RichTextEditor, sanitizeRichText, Tabs, Tooltip, TreeSelect, VirtualDataGrid } = await import("../dist/index.js");
 
 test("Tabs uses roving focus and arrow keys", async () => {
   function Harness() { const [value, setValue] = React.useState("one"); return React.createElement(Tabs, { value, onChange: setValue, items: [{ id: "one", label: "第一" }, { id: "two", label: "第二" }] }); }
@@ -124,5 +124,124 @@ test("FileUpload marks drag state and delivers dropped files", async () => {
   const drop = new window.Event("drop", { bubbles: true, cancelable: true }); Object.defineProperty(drop, "dataTransfer", { value: { files } });
   await React.act(async () => { label.dispatchEvent(drop); });
   assert.equal(drop.defaultPrevented, true); assert.equal(received[0], files); assert.equal(label.classList.contains("ax-file-upload--dragging"), false);
+  await React.act(async () => root.unmount()); host.remove();
+});
+
+test("Popover toggles, dismisses outside and restores trigger focus on Escape", async () => {
+  const host = document.createElement("div"); document.body.append(host); const root = createRoot(host);
+  await React.act(async () => root.render(React.createElement(Popover, { trigger: React.createElement(Button, null, "筛选"), label: "筛选说明" }, React.createElement("p", null, "仅显示进行中"))));
+  const trigger = host.querySelector("button");
+  assert.equal(host.querySelector('[role="dialog"]'), null);
+  await React.act(async () => { trigger.click(); });
+  assert.equal(host.querySelector('[role="dialog"]')?.textContent, "仅显示进行中");
+  assert.equal(trigger.getAttribute("aria-expanded"), "true");
+  await React.act(async () => { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); });
+  assert.equal(host.querySelector('[role="dialog"]'), null); assert.equal(document.activeElement, trigger);
+  await React.act(async () => { trigger.click(); });
+  assert.equal(host.querySelector('[role="dialog"]')?.textContent, "仅显示进行中");
+  await React.act(async () => { document.body.dispatchEvent(new MouseEvent("mousedown", { bubbles: true })); });
+  assert.equal(host.querySelector('[role="dialog"]'), null);
+  await React.act(async () => root.unmount()); host.remove();
+});
+
+test("HoverCard delays hover, describes its trigger and closes with Escape", async () => {
+  const host = document.createElement("div"); document.body.append(host); const root = createRoot(host);
+  await React.act(async () => root.render(React.createElement(HoverCard, { trigger: React.createElement(Button, null, "版本"), showDelay: 5, closeDelay: 5 }, "版本详情")));
+  const trigger = host.querySelector("button"); const anchor = host.querySelector(".ax-hover-card__anchor");
+  assert.equal(trigger.hasAttribute("aria-describedby"), false);
+  await React.act(async () => { anchor.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })); await new Promise((resolve) => setTimeout(resolve, 12)); });
+  const card = host.querySelector('[role="tooltip"]'); assert.equal(card?.textContent, "版本详情"); assert.equal(trigger.getAttribute("aria-describedby"), card.id);
+  await React.act(async () => { trigger.focus(); document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); });
+  assert.equal(host.querySelector('[role="tooltip"]'), null); assert.equal(document.activeElement, trigger);
+  await React.act(async () => root.unmount()); host.remove();
+});
+
+test("ContextMenu opens at cursor, skips disabled items, selects and restores focus", async () => {
+  const host = document.createElement("div"); document.body.append(host); const root = createRoot(host); let chosen = "";
+  const items = [{ id: "copy", label: "复制", onSelect: () => { chosen = "copy"; } }, { id: "skip", label: "不可用", disabled: true }, { id: "delete", label: "删除", danger: true, onSelect: () => { chosen = "delete"; } }];
+  await React.act(async () => root.render(React.createElement(ContextMenu, { items, label: "项目操作" }, React.createElement("button", { type: "button" }, "目标"))));
+  const target = host.querySelector("button"); target.focus();
+  await React.act(async () => { target.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 60 })); });
+  const menu = host.querySelector('[role="menu"]'); const options = [...host.querySelectorAll('[role="menuitem"]')];
+  assert.equal(menu?.getAttribute("aria-label"), "项目操作"); assert.equal(options.length, 3); assert.equal(document.activeElement, options[0]);
+  options[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true })); assert.equal(document.activeElement, options[2]);
+  options[2].dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true })); assert.equal(document.activeElement, options[0]);
+  await React.act(async () => { options[0].click(); }); assert.equal(chosen, "copy"); assert.equal(host.querySelector('[role="menu"]'), null); assert.equal(document.activeElement, target);
+  await React.act(async () => root.unmount()); host.remove();
+});
+
+test("CommandPalette filters groups, skips disabled commands and executes with Enter", async () => {
+  const proto = window.HTMLDialogElement?.prototype; const shown = proto?.showModal; const closed = proto?.close;
+  if (proto) { proto.showModal = function () { this.setAttribute("open", ""); }; proto.close = function () { this.removeAttribute("open"); }; }
+  const host = document.createElement("div"); document.body.append(host); const root = createRoot(host); let selected = ""; let calls = 0;
+  const commands = [{ id: "new", label: "新建项目", group: "项目", shortcut: "⌘N", onSelect: () => { selected = "new"; } }, { id: "skip", label: "归档全部", group: "项目", disabled: true, onSelect: () => { selected = "skip"; } }, { id: "copy", label: "复制链接", group: "视图", keywords: ["share"], onSelect: () => { selected = "copy"; } }];
+  await React.act(async () => { root.render(React.createElement(CommandPalette, { open: true, commands, onClose: () => { calls += 1; } })); await Promise.resolve(); });
+  const input = host.querySelector('[role="combobox"]'); const options = [...host.querySelectorAll('[role="option"]')];
+  assert.equal(options.length, 3); assert.equal(host.querySelectorAll('[role="group"]').length, 2); assert.equal(host.querySelector('[aria-selected="true"]')?.textContent?.includes("新建项目"), true);
+  await React.act(async () => { input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true })); });
+  assert.equal(input.getAttribute("aria-activedescendant")?.endsWith("-2"), true);
+  await React.act(async () => { Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(input, "share"); input.dispatchEvent(new window.Event("input", { bubbles: true })); });
+  assert.equal(host.querySelectorAll('[role="option"]').length, 1); assert.equal(host.querySelector('[role="option"]')?.textContent?.includes("复制链接"), true);
+  await React.act(async () => { input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); });
+  assert.equal(selected, "copy"); assert.equal(calls, 1);
+  if (proto) { if (shown) proto.showModal = shown; else delete proto.showModal; if (closed) proto.close = closed; }
+  await React.act(async () => root.unmount()); host.remove();
+});
+
+test("DateRangePicker selects a range, disables dates and closes with Escape", async () => {
+  const host = document.createElement("div"); document.body.append(host); const root = createRoot(host); const changes = [];
+  await React.act(async () => root.render(React.createElement(DateRangePicker, { defaultValue: { start: "2026-12-10", end: "" }, disabledDates: ["2026-12-12"], onChange: (value) => changes.push(value) })));
+  const trigger = host.querySelector(".ax-date-picker__trigger"); await React.act(async () => { trigger.click(); });
+  assert.equal(host.querySelector('[role="dialog"]')?.getAttribute("aria-label"), "选择日期范围");
+  assert.equal(host.querySelector('[aria-label="2026-12-12"]').disabled, true);
+  await React.act(async () => { host.querySelector('[aria-label="2026-12-15"]').click(); });
+  assert.deepEqual(changes.at(-1), { start: "2026-12-10", end: "2026-12-15" });
+  await React.act(async () => { trigger.click(); });
+  await React.act(async () => { host.querySelector('[role="dialog"]').dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await new Promise((resolve) => setTimeout(resolve, 5)); });
+  assert.equal(host.querySelector('[role="dialog"]'), null); assert.equal(document.activeElement, trigger);
+  await React.act(async () => root.unmount()); host.remove();
+});
+
+test("TreeSelect filters nodes, expands hierarchy and emits the selected node", async () => {
+  const host = document.createElement("div"); document.body.append(host); const root = createRoot(host); let selected = null;
+  const nodes = [{ id: "root", label: "研究", children: [{ id: "notes", label: "阅读笔记" }, { id: "draft", label: "待验证假设" }] }, { id: "off", label: "归档", disabled: true }];
+  await React.act(async () => root.render(React.createElement(TreeSelect, { nodes, defaultExpanded: ["root"], onChange: (value) => { selected = value; } })));
+  await React.act(async () => { host.querySelector(".ax-tree-select__trigger").click(); });
+  assert.equal(host.querySelectorAll('[role="treeitem"]').length, 4);
+  const input = host.querySelector('input[role]') ?? host.querySelector('input[type="search"]');
+  await React.act(async () => { Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(input, "假设"); input.dispatchEvent(new window.Event("input", { bubbles: true })); });
+  assert.equal(host.querySelectorAll('[role="treeitem"]').length, 2);
+  await React.act(async () => { host.querySelector('[data-node-id="draft"]').click(); await new Promise((resolve) => setTimeout(resolve, 5)); });
+  assert.equal(selected, "draft"); assert.equal(host.querySelector(".ax-tree-select__panel"), null); assert.equal(document.activeElement, host.querySelector(".ax-tree-select__trigger"));
+  await React.act(async () => root.unmount()); host.remove();
+});
+
+test("VirtualDataGrid renders a bounded window, scrolls and selects rows by keyboard", async () => {
+  const host = document.createElement("div"); document.body.append(host); const root = createRoot(host); let selected = "";
+  const rows = Array.from({ length: 1000 }, (_, index) => ({ id: "R" + index, name: "资料 " + index }));
+  await React.act(async () => root.render(React.createElement(VirtualDataGrid, { rows, columns: [{ key: "id", header: "编号", width: 80 }, { key: "name", header: "名称" }], rowHeight: 20, height: 100, overscan: 1, rowKey: (row) => row.id, onSelect: (key) => { selected = key; } })));
+  const grid = host.querySelector('[role="grid"]'); assert.equal(grid.getAttribute("aria-rowcount"), "1001");
+  assert.equal(host.querySelectorAll('[role="row"][data-row]').length, 7); assert.equal(host.querySelector('[data-row="0"]').getAttribute("aria-selected"), "false");
+  const viewport = host.querySelector(".ax-virtual-grid__viewport"); viewport.scrollTop = 2000;
+  await React.act(async () => { viewport.dispatchEvent(new window.Event("scroll", { bubbles: true })); });
+  const indexes = [...host.querySelectorAll("[data-row]")].map((node) => Number(node.getAttribute("data-row")));
+  assert.equal(indexes[0], 99); assert.equal(indexes.at(-1), 105);
+  const row = host.querySelector('[data-row="99"]'); row.focus();
+  await React.act(async () => { row.click(); }); assert.equal(selected, "R99");
+  await React.act(async () => { row.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true })); await new Promise((resolve) => setTimeout(resolve, 5)); });
+  assert.equal(selected, "R100");
+  await React.act(async () => root.unmount()); host.remove();
+});
+
+test("RichTextEditor sanitizes initial HTML and every emitted update", async () => {
+  const dirty = '<p onclick="steal()">Safe <strong>text</strong><script>alert(1)</script><img src=x onerror="steal()"><a href="javascript:steal()">link</a></p>';
+  const safe = sanitizeRichText(dirty);
+  assert.equal(safe.html, "<p>Safe <strong>text</strong>link</p>"); assert.equal(safe.text, "Safe textlink"); assert.doesNotMatch(safe.html, /script|onclick|onerror|javascript|<img|<a/i);
+  const host = document.createElement("div"); document.body.append(host); const root = createRoot(host); let emitted = null;
+  await React.act(async () => root.render(React.createElement(RichTextEditor, { defaultValue: dirty, label: "研究笔记", onChange: (value) => { emitted = value; } })));
+  const editor = host.querySelector(".ax-rich-text__content"); assert.equal(editor.getAttribute("role"), "textbox"); assert.equal(editor.querySelector("script"), null); assert.equal(editor.querySelector("img"), null);
+  editor.appendChild(document.createElement("script")).textContent = "bad()"; editor.appendChild(document.createElement("custom-element")).textContent = " 尾部";
+  await React.act(async () => { editor.dispatchEvent(new window.Event("input", { bubbles: true })); });
+  assert.equal(emitted.html, "<p>Safe <strong>text</strong>link</p> 尾部"); assert.equal(emitted.text, "Safe textlink 尾部");
   await React.act(async () => root.unmount()); host.remove();
 });
