@@ -112,8 +112,16 @@ body { min-width: 20rem; background: var(--ax-canvas); }
 .docs-ramp-section { margin-block-start: var(--ax-space-12); }
 .docs-ramp { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: center; gap: var(--ax-space-4); margin-block: var(--ax-space-2); }
 .docs-ramp > span { color: var(--ax-text-muted); font-family: var(--ax-font-mono); font-size: var(--ax-text-metadata); }
-.docs-ramp > div { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-sm); }
+.docs-ramp > div { display: grid; grid-template-columns: repeat(12, minmax(3.6rem, 1fr)); overflow-x: auto; border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-sm); }
+.docs-ramp__step { display: grid; min-width: 0; }
 .docs-ramp i { height: 1.85rem; }
+.docs-ramp__step code { padding: var(--ax-space-1) 0; color: var(--ax-text-muted); font-family: var(--ax-font-mono); font-size: var(--ax-text-metadata); text-align: center; }
+.docs-icon-summary { display: flex; align-items: center; gap: var(--ax-space-3); margin-block-end: var(--ax-space-4); color: var(--ax-text-muted); font-size: var(--ax-text-caption); }
+.docs-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--ax-space-2); }
+.docs-icon-tile { display: grid; min-width: 0; justify-items: center; gap: var(--ax-space-2); padding: var(--ax-space-3) var(--ax-space-2); border: 1px solid var(--ax-border-subtle); border-radius: var(--ax-radius-md); background: var(--ax-surface); color: var(--ax-text-secondary); cursor: pointer; transition: border-color var(--ax-motion-fast) var(--ax-motion-ease), background var(--ax-motion-fast) var(--ax-motion-ease), color var(--ax-motion-fast) var(--ax-motion-ease); }
+.docs-icon-tile:hover { border-color: var(--ax-border-strong); background: var(--ax-surface-hover); color: var(--ax-text); }
+.docs-icon-tile > span { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: var(--ax-radius-md); background: var(--ax-surface-muted); }
+.docs-icon-tile code { max-width: 100%; overflow: hidden; font-family: var(--ax-font-mono); font-size: var(--ax-text-metadata); text-overflow: ellipsis; white-space: nowrap; }
 
 .docs-type-specimens { border-top: 1px solid var(--ax-border-strong); }
 .docs-type-row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); align-items: baseline; gap: var(--ax-space-5); padding-block: var(--ax-space-6); border-bottom: 1px solid var(--ax-border-subtle); }

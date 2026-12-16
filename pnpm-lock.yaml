@@ -190,6 +190,9 @@ importers:
       '@ujnzxw/axiom-css':
         specifier: workspace:*
         version: link:../../packages/css
+      '@ujnzxw/axiom-icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@ujnzxw/axiom-json-render':
         specifier: workspace:*
         version: link:../../packages/json-render

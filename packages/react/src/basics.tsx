@@ -17,7 +17,7 @@ export interface IconProps extends Omit<HTMLAttributes<SVGSVGElement>, "children
 export const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon({ name, size = 18, label, className, ...props }, ref) {
   const icon = getIcon(name);
   return (
-    <svg ref={ref} className={cx("ax-icon", className)} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} {...props}>
+    <svg ref={ref} className={cx("ax-icon", className)} width={size} height={size} viewBox="0 0 24 24" fill={icon.filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} {...props}>
       {icon.circles?.map(([cx0, cy, r], index) => <circle key={`c${index}`} cx={cx0} cy={cy} r={r} />)}
       {icon.paths.map((d, index) => <path key={`p${index}`} d={d} />)}
     </svg>

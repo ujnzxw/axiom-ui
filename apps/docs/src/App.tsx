@@ -60,6 +60,7 @@ import {
   VirtualDataGrid,
   type RuntimeState,
 } from "@ujnzxw/axiom-react";
+import { ICON_NAMES } from "@ujnzxw/axiom-icons";
 import { ActionRegistry, PROTOCOL_VERSION, type UiDocument } from "@ujnzxw/axiom-json-render";
 import { AxiomDocumentView } from "@ujnzxw/axiom-json-render/react";
 import { createTheme, validateTheme } from "@ujnzxw/axiom-tokens";
@@ -100,6 +101,7 @@ import agentSource from "./examples/templates/AgentTemplate.tsx?raw";
 import adminSource from "./examples/templates/AdminTemplate.tsx?raw";
 import mobileSource from "./examples/templates/MobileTemplate.tsx?raw";
 import templatesCss from "./examples/templates/templates.css?raw";
+import { primitiveHex } from "./colorValues.js";
 
 type ThemeName = "default" | "monochrome" | "sand" | "slate";
 type Scheme = "light" | "dark";
@@ -267,10 +269,40 @@ function ColorsPage({ copy }: { copy: (text: string, label: string) => void }) {
         {["indigo", "neutral", "accent-violet", "status-green", "status-yellow", "status-red", "status-blue", "grayscale"].map((family) => (
           <div key={family} className="docs-ramp">
             <span>{family}</span>
-            <div>{Array.from({ length: 12 }, (_, index) => <i key={index} title={`${family} ${index + 1}`} style={{ background: `var(--ax-color-${family}-${index + 1})` }} />)}</div>
+            <div>{Array.from({ length: 12 }, (_, index) => {
+              const step = String(index + 1);
+              const value = primitiveHex[family]?.[step] ?? "";
+              return <span key={step} className="docs-ramp__step" title={family + " " + step + " · " + value}><i style={{ background: "var(--ax-color-" + family + "-" + step + ")" }} /><code>{value.toLowerCase()}</code></span>;
+            })}</div>
           </div>
         ))}
       </section>
+    </div>
+  );
+}
+
+function IconsPage({ copy }: { copy: (text: string, label: string) => void }) {
+  const [query, setQuery] = useState("");
+  const needle = query.trim().toLowerCase();
+  const visible = ICON_NAMES.filter((name) => !needle || name.includes(needle));
+  return (
+    <div className="docs-page">
+      <PageHeading eyebrow="Foundations / Icons" title="A shared vocabulary for action." lead="统一的 24×24 图标网格、可访问名称与当前文本色继承。覆盖基础操作、文件、数据、状态、协作和 AI 执行语义，可在 React、Vue 与静态 SVG 输出间共用。">
+        <Input aria-label="查询图标" placeholder="查询 calendar、filter、trace…" prefix={<Icon name="search" size={16} />} value={query} onChange={(event) => setQuery(event.target.value)} />
+      </PageHeading>
+      <div className="docs-icon-summary"><Badge tone="brand">{ICON_NAMES.length} icons</Badge><span>点击图标复制规范名称</span></div>
+      {visible.length ? (
+        <div className="docs-icon-grid">
+          {visible.map((name) => (
+            <button key={name} type="button" className="docs-icon-tile" title={"复制 " + name} onClick={() => copy(name, name)}>
+              <span><Icon name={name} size={22} /></span>
+              <code>{name}</code>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <EmptyState title="没有匹配的图标" description="尝试 action、file、network 或其他英文名称。" action={<Button size="sm" onClick={() => setQuery("")}>清除搜索</Button>} />
+      )}
     </div>
   );
 }
@@ -887,6 +919,7 @@ export function App() {
 
   const content = (() => {
     if (route === "foundations/colors") return <ColorsPage copy={copy} />;
+    if (route === "foundations/icons") return <IconsPage copy={copy} />;
     if (route === "foundations/typography") return <TypographyPage />;
     if (route === "foundations/geometry") return <GeometryPage />;
     if (route === "foundations/motion") return <MotionPage notify={notify} />;

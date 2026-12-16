@@ -68,7 +68,22 @@
       "skeleton-base": "var(--ax-surface-active)",
       "skeleton-highlight": "var(--ax-surface-hover)",
       "text-placeholder": "var(--ax-text-muted)",
-      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)"
+      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)",
+      "surface-divider": "#d2d2d7",
+      "trace-request": "var(--ax-brand-solid)",
+      "trace-api": "var(--ax-brand-text)",
+      "trace-workflow": "var(--ax-info-solid)",
+      "trace-rag": "var(--ax-info-solid)",
+      "trace-skill": "var(--ax-accent-solid)",
+      "trace-mcp": "var(--ax-success-solid)",
+      "trace-ticket": "var(--ax-success-solid)",
+      "trace-tool": "var(--ax-warning-solid)",
+      "trace-llm": "var(--ax-accent-solid)",
+      "trace-classifier": "var(--ax-accent-solid)",
+      "trace-answer": "var(--ax-brand-solid)",
+      "trace-neutral": "var(--ax-text-muted)",
+      "trace-skipped": "var(--ax-text-disabled)",
+      "trace-unobserved": "var(--ax-border-strong)"
     },
     "dark": {
       "canvas": "{color.neutral-dark.2}",
@@ -136,7 +151,22 @@
       "skeleton-base": "var(--ax-surface-active)",
       "skeleton-highlight": "var(--ax-surface-hover)",
       "text-placeholder": "var(--ax-text-muted)",
-      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)"
+      "overlay-muted": "color-mix(in oklab, var(--ax-overlay) 60%, transparent)",
+      "surface-divider": "#334155",
+      "trace-request": "var(--ax-brand-solid)",
+      "trace-api": "var(--ax-brand-text)",
+      "trace-workflow": "var(--ax-info-solid)",
+      "trace-rag": "var(--ax-info-solid)",
+      "trace-skill": "var(--ax-accent-solid)",
+      "trace-mcp": "var(--ax-success-solid)",
+      "trace-ticket": "var(--ax-success-solid)",
+      "trace-tool": "var(--ax-warning-solid)",
+      "trace-llm": "var(--ax-accent-solid)",
+      "trace-classifier": "var(--ax-accent-solid)",
+      "trace-answer": "var(--ax-brand-solid)",
+      "trace-neutral": "var(--ax-text-muted)",
+      "trace-skipped": "var(--ax-text-disabled)",
+      "trace-unobserved": "var(--ax-border-strong)"
     }
   },
   "monochrome": {

@@ -20,7 +20,7 @@ export const AxiomIcon = defineComponent({
     return () => {
       const icon = getIcon(props.name);
       const rootAttrs = mergeProps({
-        class: "ax-icon", width: props.size, height: props.size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
+        class: "ax-icon", width: props.size, height: props.size, viewBox: "0 0 24 24", fill: icon.filled ? "currentColor" : "none", stroke: "currentColor",
         "stroke-width": 1.75, "stroke-linecap": "round", "stroke-linejoin": "round", role: props.label ? "img" : undefined,
         "aria-label": props.label, "aria-hidden": props.label ? undefined : "true",
       }, attrs);

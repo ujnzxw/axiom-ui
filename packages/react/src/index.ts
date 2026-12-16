@@ -12,5 +12,6 @@ export * from "./layout.js";
 export * from "./feedback.js";
 export * from "./data.js";
 export * from "./ai.js";
+export { ICON_NAMES, type AxiomIconName } from "@ujnzxw/axiom-icons";
 export * from "./advanced.js";
 export * from "./advanced-data.js";
