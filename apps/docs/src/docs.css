@@ -106,6 +106,7 @@ body { min-width: 20rem; background: var(--ax-canvas); }
 .docs-token__copy { display: grid; min-width: 0; gap: 0.12rem; }
 .docs-token__copy strong { font-size: var(--ax-text-label); font-weight: var(--ax-font-weight-medium); }
 .docs-token__copy code { overflow: hidden; color: var(--ax-text-muted); font-family: var(--ax-font-mono); font-size: var(--ax-text-metadata); text-overflow: ellipsis; }
+.docs-token__copy .docs-token__value { color: var(--ax-text-secondary); font-variant-numeric: tabular-nums; }
 .docs-token__copy small { color: var(--ax-text-muted); font-size: var(--ax-text-caption); line-height: 1.45; }
 .docs-token > svg { color: var(--ax-text-muted); opacity: 0; }
 .docs-token:hover > svg { opacity: 1; }

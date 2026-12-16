@@ -231,7 +231,43 @@ function OverviewPage({ navigate }: { navigate: (route: string) => void }) {
   );
 }
 
-function ColorsPage({ copy }: { copy: (text: string, label: string) => void }) {
+let colorProbe: HTMLCanvasElement | undefined;
+
+function resolvedColorToHex(value: string): string {
+  if (typeof document === "undefined") return value;
+  colorProbe ??= document.createElement("canvas");
+  colorProbe.width = 1;
+  colorProbe.height = 1;
+  const context = colorProbe.getContext("2d", { willReadFrequently: true });
+  if (!context) return value;
+  context.clearRect(0, 0, 1, 1);
+  context.fillStyle = value;
+  context.fillRect(0, 0, 1, 1);
+  const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+  const channel = (part: number | undefined) => (part ?? 0).toString(16).padStart(2, "0");
+  return "#" + channel(red) + channel(green) + channel(blue) + (alpha === 255 ? "" : channel(alpha));
+}
+
+function ColorTokenCard({ entry, copy, theme, scheme }: { entry: { name: string; label: string; description: string }; copy: (text: string, label: string) => void; theme: ThemeName; scheme: Scheme }) {
+  const swatch = useRef<HTMLSpanElement>(null);
+  const [value, setValue] = useState("");
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      if (!swatch.current) return;
+      setValue(resolvedColorToHex(getComputedStyle(swatch.current).backgroundColor));
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [entry.name, theme, scheme]);
+  return (
+    <button type="button" className="docs-token" onClick={() => copy("var(--ax-" + entry.name + ")", entry.name)}>
+      <span ref={swatch} className="docs-token__swatch" style={{ background: "var(--ax-" + entry.name + ")" }} />
+      <span className="docs-token__copy"><strong>{entry.label}</strong><code>--ax-{entry.name}</code><code className="docs-token__value">{value || "…"}</code><small>{entry.description}</small></span>
+      <Icon name="copy" size={14} />
+    </button>
+  );
+}
+
+function ColorsPage({ copy, theme, scheme }: { copy: (text: string, label: string) => void; theme: ThemeName; scheme: Scheme }) {
   const [query, setQuery] = useState("");
   const normalized = query.trim().toLowerCase();
   const groups = semanticGroups.map((group) => ({
@@ -253,13 +289,7 @@ function ColorsPage({ copy }: { copy: (text: string, label: string) => void }) {
           <section key={group.title} className="docs-token-group" aria-labelledby={`token-${group.title}`}>
             <div className="docs-section-label"><h2 id={`token-${group.title}`}>{group.title}</h2><span>{group.entries.length} roles</span></div>
             <div className="docs-token-grid">
-              {group.entries.map((entry) => (
-                <button key={entry.name} type="button" className="docs-token" onClick={() => copy(`var(--ax-${entry.name})`, entry.name)}>
-                  <span className="docs-token__swatch" style={{ background: `var(--ax-${entry.name})` }} />
-                  <span className="docs-token__copy"><strong>{entry.label}</strong><code>--ax-{entry.name}</code><small>{entry.description}</small></span>
-                  <Icon name="copy" size={14} />
-                </button>
-              ))}
+              {group.entries.map((entry) => <ColorTokenCard key={entry.name} entry={entry} copy={copy} theme={theme} scheme={scheme} />)}
             </div>
           </section>
         ))}
@@ -918,7 +948,7 @@ export function App() {
   }, [query]);
 
   const content = (() => {
-    if (route === "foundations/colors") return <ColorsPage copy={copy} />;
+    if (route === "foundations/colors") return <ColorsPage copy={copy} theme={theme} scheme={scheme} />;
     if (route === "foundations/icons") return <IconsPage copy={copy} />;
     if (route === "foundations/typography") return <TypographyPage />;
     if (route === "foundations/geometry") return <GeometryPage />;
