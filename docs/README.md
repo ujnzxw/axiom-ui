@@ -1,8 +1,8 @@
 # Axiom UI 文档索引
 
-> 更新日期：2026-12-15。文档中的“已实现”指当前工作区存在对应源码并通过所述验证；“待验证”不视为完成。
+> 更新日期：2026-12-16。文档中的“已实现”指当前工作区存在对应源码并通过所述验证；“待验证”不视为完成。
 
-Axiom UI 是 DeepWork 与 Netfree 共用的 AI-Native Design System。本目录记录参考项目研究证据、现有资产处置、设计语言、工程边界、迁移状态与后续路线，避免把设计决策散落在聊天记录或单个仓库中。
+Axiom UI 是独立的 AI-Native Design System，提供 Axiom Default、DeepWork 零 Chroma 灰阶主题与冻结的 Netfree 兼容主题。本目录记录参考项目研究证据、现有资产处置、设计语言、工程边界、迁移状态与后续路线，避免把设计决策散落在聊天记录或单个仓库中。
 
 | 文档 | 回答的问题 |
 | --- | --- |
@@ -11,6 +11,7 @@ Axiom UI 是 DeepWork 与 Netfree 共用的 AI-Native Design System。本目录�
 | [设计语言与 Token 规范](design/design-language.md) | Axiom 的气质、色彩、中文排版、空间、动效与反馈规则 |
 | [总体工程架构](architecture/architecture.md) | 包边界、双框架、版本化消费、Agent Skills 与 Generative UI 安全边界 |
 | [双产品迁移与验证](reports/migration-and-validation.md) | 哪些已经接入和验证，哪些仍待完成 |
+| [DeepWork UI 视觉精修](reports/deepwork-visual-refinement.md) | 首页、侧栏、Composer 的 A/B/C 真实 Electron 对照、量化差异与验证 |
 | [本地启动与交付手册](delivery/runbook.md) | 如何启动官网、产品与审计命令，以及回滚方式 |
 | [后续演进计划](reports/evolution-roadmap.md) | 下一阶段按什么顺序补齐能力和清理旧实现 |
 

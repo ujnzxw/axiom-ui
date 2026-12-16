@@ -23,11 +23,23 @@
 文档站使用 Axiom Default，仅用于 Axiom 自身展示与新产品。Three themes 视图用于展示：
 
 - Axiom Default：独立青蓝/矿物中性；
-- DeepWork：黑白灰中性主题，颜色只表达必要语义；
+- DeepWork：零 Chroma Grayscale 中性主题，颜色只表达必要语义；
 - Netfree：冻结生产基线的兼容主题，不自动应用到 Netfree。
 
 旧版文档截图目录 `after/docs/` 仍保留为设计迭代记录；正式界面以当前 `apps/docs` 通过 `pnpm docs:dev` 运行结果为准。
 
-## DeepWork 中性主题
+## DeepWork 视觉精修
 
-DeepWork 继续研发优化，允许布局和交互演进，但视觉坚持黑白灰、精确、克制。最新真实 Electron 截图见 `after/deepwork-workspace-1180.png` 与 `after/deepwork-workspace-collapsed.png`；模型未配置提示保留克制的警告语义色，不再使用钴蓝/Violet 品牌装饰。
+完整对照页：[DeepWork A/B/C 视觉精修 HTML](../reports/deepwork-visual-refinement.html)；文字结论见 [交付说明](../reports/deepwork-visual-refinement.md)。
+
+| 版本 | Commit | 含义 |
+| --- | --- | --- |
+| A · Before Axiom | `467dbf5` | Axiom 接入前的实际产品，恢复首页与柔和几何的视觉基准 |
+| B · Current Axiom | `e2a0083` | 被纠偏的接入版本：宣传化首页、青绿灰偏移、紧圆角与硬裁切标题 |
+| C · Refined | `f2a2f39` | 首页、侧边栏、Composer 精修；DeepWork Theme 独立零 Chroma Grayscale |
+
+截图位于 `deepwork-refinement/{a-before-axiom,b-axiom-current,c-refined}`，每个版本 14 张（7 类状态 × 浅/深主题），共 42 张。统一为真实 Electron 45.6.1 / Chrome 156、macOS 2× 缩放、固定项目和会话夹具，不含真实模型凭据。
+
+- A/B/C 的首页结构、侧栏标题、Composer 圆角、按钮与中性色原始计算样式见各目录 `metrics.json`。
+- C 的 24 个 Grayscale 基础色阶全部为 Chroma `0`；只有品牌 Logo 与真实状态保留语义色。
+- 本次只交付首页、侧边栏、Composer；模型管理与设置截图用于核对主题继承，不构成本轮页面重设计范围。

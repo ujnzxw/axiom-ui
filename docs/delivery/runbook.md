@@ -69,7 +69,7 @@ pnpm desktop:build
 pnpm quality:fast
 ```
 
-DeepWork 继续采用黑白灰中性主题。真实 Electron 截图已更新，Desktop 类型检查、38 项测试、架构/UI 治理、构建与五组冒烟有通过证据；浏览器原型不能替代 Electron 验证。
+DeepWork 使用零 Chroma Grayscale 的 DeepWork Theme，并以 `467dbf5` 为产品视觉基准渐进精修。首页、侧边栏与 Composer 的 A/B/C 真实 Electron 对照见 [视觉精修报告](../reports/deepwork-visual-refinement.html)。本轮 Desktop 类型检查、38 项测试、Design System 59 项、架构/UI 治理、构建及默认/合成 Provider Electron 窗口冒烟通过；浏览器原型不能替代 Electron 验证。
 
 ## 3. Netfree 师生端与运维端
 

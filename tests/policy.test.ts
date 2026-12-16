@@ -53,8 +53,9 @@ describe("Axiom repository policy", () => {
     expect(resetCss).not.toMatch(/(^|\n)\*,\s*\*::before/);
   });
 
-  it("freezes Netfree visual compatibility and neutralizes DeepWork brand colors", () => {
+  it("freezes Netfree visual compatibility and gives DeepWork an achromatic grayscale theme", () => {
     const themes = JSON.parse(readFileSync(join(packagesDir, "tokens/themes.json"), "utf8")) as Record<string, { light: Record<string, string>; dark: Record<string, string>; foundations?: Record<string, string>; compatibility?: { light: Record<string, string>; dark: Record<string, string> }; source?: { baselineCommit: string } }>;
+    const tokens = JSON.parse(readFileSync(join(packagesDir, "tokens/tokens.json"), "utf8")) as { color: Record<string, Record<string, { $value: string }>> };
     expect(themes.netfree?.source?.baselineCommit).toBe("9cfbd3cabfed33f41adee6627a3e358cdb8e5ece");
     expect(themes.netfree?.light.canvas).toBe("#f5f5f7");
     expect(themes.netfree?.light["brand-solid"]).toBe("#3e63dd");
@@ -64,10 +65,19 @@ describe("Axiom repository policy", () => {
     expect(themes.netfree?.dark.canvas).toBe("#0f172a");
     expect(themes.netfree?.foundations?.["--ax-font-size"]).toBe("14px");
     expect(Object.keys(themes.netfree?.compatibility?.light ?? {}).length).toBeGreaterThanOrEqual(150);
+    for (const family of ["grayscale", "grayscale-dark"]) {
+      const steps = Object.values(tokens.color[family] ?? {}).map((token) => token.$value);
+      expect(steps.length, family).toBe(12);
+      expect(steps.every((value) => /^oklch\([\d.]+ 0 0\)$/.test(value)), family).toBe(true);
+    }
     const deepworkCss = readFileSync(join(packagesDir, "tokens/dist/themes/deepwork.css"), "utf8");
     expect(deepworkCss).not.toContain("brand-cobalt");
     expect(deepworkCss).not.toContain("accent-violet");
-    expect(deepworkCss).toContain("var(--ax-color-neutral-11)");
+    expect(deepworkCss).not.toContain("var(--ax-color-neutral");
+    expect(deepworkCss).toContain("var(--ax-color-grayscale-12)");
+    expect(deepworkCss).toContain("var(--ax-color-grayscale-dark-12)");
+    expect(deepworkCss).toContain("--ax-radius-xl: 16px;");
+    expect(deepworkCss).toContain("--ax-shadow-xs: 0 1px 2px rgb(0 0 0 / 5%);");
   });
 
   it("exports every catalog entry from both native framework packages", async () => {

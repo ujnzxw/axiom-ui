@@ -31,7 +31,7 @@ Design from first principles: prefer hierarchy, spacing and clear state over dec
 - Text and markdown are rendered as text or structured nodes. Never pass untrusted model output to `innerHTML`, `v-html` or executable actions.
 - Respect `prefers-reduced-motion`, keyboard focus and 44px mobile touch targets.
 - Product themes choose semantic palettes. Business logic, credentials and Electron APIs stay outside Axiom.
-- **Product visual policy is asymmetric.** Netfree is a production visual-compatibility surface: preserve its baseline layout, Indigo/AI Violet/Apple-gray palette, components and interaction paths; do not introduce a new visual language without explicit owner approval. DeepWork uses a restrained black/white/gray redesign. Axiom Default is only for docs, new products and general showcases.
+- **Product visual policy is asymmetric.** Netfree is a production visual-compatibility surface: preserve its baseline layout, Indigo/AI Violet/Apple-gray palette, components and interaction paths; do not introduce a new visual language without explicit owner approval. DeepWork uses the dedicated achromatic Grayscale theme (OKLCH Chroma `0`), quiet centered home, soft radii/pure-neutral shadows and restrained Composer states; do not add promotional or decorative elements. Axiom Default is only for docs, new products and general showcases.
 - Axiom CSS must never style a host product through unscoped resets, `:root` theme defaults or global typography. Theme variables are opt-in through `data-axiom-theme`; `.ax-root` scopes the reset.
 - Before changing a product theme, read `references/design.md` and `references/migration.md`. For Netfree, visual restoration outranks component migration rate.
 

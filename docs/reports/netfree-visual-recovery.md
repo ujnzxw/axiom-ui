@@ -42,7 +42,7 @@
 - CSS Reset 仅作用于 `.ax-root`，不触碰宿主 `body`、标题、表单、Element Plus 或外部节点。
 - 构建分别生成 `dist/themes/default.css`、`deepwork.css`、`netfree.css`，可单独消费。
 - **Axiom Default**：保留独立青蓝/矿物中性设计，只服务文档与新场景。
-- **DeepWork Theme**：移除钴蓝、Violet 与彩色品牌强调，改为黑白灰中性阶；颜色只表达语义状态。
+- **DeepWork Theme**：移除钴蓝、Violet 与彩色品牌强调，后续改为独立零 Chroma Grayscale（详见 [DeepWork 视觉精修](deepwork-visual-refinement.md)）；颜色只表达语义状态。
 - **Netfree Theme**：以 `9cfbd3c` 为唯一事实源，冻结 161 个浅色和 57 个暗色原始兼容 Token，并完整承载字体、字阶、间距、圆角、阴影、控件/图标尺寸、层级与动效。兼容变量名为 `--ax-netfree-*`；当前 Netfree 不自动加载，未来只有在 A/C 像素一致验收通过后才能 opt-in。
 
 ## 5. 三版本截图与像素对照

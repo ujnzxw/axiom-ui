@@ -9,11 +9,13 @@
 - 只有业务修复、可访问性、缺陷修复与确认不会改变原视觉的工程优化可以进入 Netfree。
 - 若未来评估 Axiom 组件，先做单页/单组件像素实验，必须同时满足原视觉一致、键盘/IME/弱网/移动行为等价再扩大。
 
-## 第二优先级：持续优化 DeepWork 中性桌面体验
+## 第二优先级：持续优化 DeepWork 零 Chroma 桌面体验
 
-- 继续优化空首页、模型管理、会话长内容、设置页、Workspace Panel 与移动最小窗口。
-- 视觉坚持黑白灰、内容优先、克制阴影；语义色只出现在成功/警告/错误/信息等需要之处。
-- 保持 Axiom `data-axiom-theme="deepwork"`、`.deepwork-root` 作用域与 Electron/IPC 安全边界。
+- 视觉基准固定为 Axiom 接入前 `467dbf5`，在保留其上做克制、精确、渐进式精修；任何新增元素必须解释用户价值。
+- 首页只保留 Logo 与“DeepWork，认真工作。”；不增加副标题、功能示意、宣传卡片或装饰背景。
+- 中性色使用独立 Grayscale，OKLCH Chroma 为 `0`；只允许必要的成功、警告、错误、信息语义色与品牌 Logo 保留色彩。
+- 第一轮依次打磨首页、侧边栏与 Composer，已交付 [A/B/C 对照报告](deepwork-visual-refinement.html)。这三个区域经视觉确认后，再把同一语言推广到记忆系统、工具调用、审批、文件附件、错误反馈、弹窗及浮层。
+- 保持 Axiom `data-axiom-theme="deepwork"`、`.deepwork-root` 作用域、`4/8/12/16px` 几何与 Electron/IPC 安全边界；继续保护长标题、窄窗口、浅深主题与键盘/输入法状态。
 
 ## 第三优先级：Axiom UI 多品牌设计能力
 

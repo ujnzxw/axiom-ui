@@ -38,7 +38,7 @@
 └────────────────┘   │ tokens/sync  │   └──────────────────┘
                      └──────────────┘
 
-DeepWork ───────► Axiom React + Axiom CSS + Axiom Icons（中性色主题）
+DeepWork ───────► Axiom React + Axiom CSS + Axiom Icons（零 Chroma Grayscale 主题）
 Netfree baseline ─X 不自动继承 Axiom Default / reset / 字体 / 几何
 Netfree  ── 可选 opt-in  ──► Axiom Netfree 兼容主题（须像素验证后启用）
                        │
@@ -52,7 +52,7 @@ Netfree  ── 可选 opt-in  ──► Axiom Netfree 兼容主题（须像素�
 
 | 包 | 责任 | 当前实现要点 |
 | --- | --- | --- |
-| `@ujnzxw/axiom-tokens` | Primitive、语义与产品主题真源 | Default/DeepWork 使用 OKLCH；Netfree 冻结 `9cfbd3c` 的 161 个浅色/57 个暗色兼容 Token 与完整基础参数；显式 `data-axiom-theme` 选择，构建出全量 CSS、独立 `themes/*.css`、DTCG 与对比度校验 |
+| `@ujnzxw/axiom-tokens` | Primitive、语义与产品主题真源 | Default 使用带色相中性；DeepWork 使用独立 `grayscale` / `grayscale-dark`（所有基础色 Chroma `0`）；Netfree 冻结 `9cfbd3c` 的 161 个浅色/57 个暗色兼容 Token 与完整基础参数；显式 `data-axiom-theme` 选择，构建出全量 CSS、独立 `themes/*.css`、DTCG 与对比度校验 |
 | `@ujnzxw/axiom-css` | 框架无关 CSS 契约 | `reset` 仅作用于 `.ax-root`，不触碰宿主 `body`；`components`、`ai`、`utilities` 分层；构建时合并自包含 `dist/index.css` 并复制独立产品主题 |
 | `@ujnzxw/axiom-icons` | 统一图标词汇 | 55 个可信图标名，使用 24×24 网格、1.75 描边；React、Vue 与静态 SVG 共用定义；不把模型输入拼成 SVG HTML |
 | `@ujnzxw/axiom-react` | React 原生组件 | 使用 React props、refs、state、forwardRef 与原生事件；包括基础、输入、布局、反馈、数据和 AI Native 组件 |
@@ -115,7 +115,7 @@ React / Vue 组件类名 → 产品主题适配层
 
 产品边界适配原则：
 
-- DeepWork 将既有 `--canvas`、`--shell`、`--panel`、`--text-*`、`--accent`、`--border-*`、`--shadow-*` 等映射到 Axiom DeepWork 中性主题，保留旧语义名并继续优化布局与交互。
+- DeepWork 将既有 `--canvas`、`--shell`、`--panel`、`--text-*`、`--accent`、`--border-*`、`--shadow-*` 与圆角映射到 Axiom DeepWork Theme，保留旧语义名，并以 `467dbf5` 为产品视觉基准精修首页、侧边栏与 Composer；Netfree 不加载 Axiom。
 - Netfree 当前保留原 `--ui-*`、Sass Token、Element Plus 包装与页面实现；Axiom `netfree` 主题保存原值但不自动注入。未来适配必须显式加载单主题 CSS、限定 `.ax-root`，并以 A/C 截图一致为门槛。
 - 页面新 CSS 不得继续复制颜色/字号/圆角真值；临时桥接只存在产品边界，不能反向进入 Axiom。
 

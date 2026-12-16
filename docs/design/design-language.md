@@ -14,13 +14,13 @@ Axiom UI 的视觉方向是“经过校准的仪器”：冷静、精确、克�
 4. **运行时真实优先。** AI 界面只呈现 Harness 或业务服务端提供的状态、摘要、来源与进度，不补造步骤、不展示隐藏推理、不用定时器模拟进度。
 5. **Agent 与人是共同读者。** 规范需要可读、可查、可校验；组件有稳定命名、机器目录、反例与审计规则。
 
-记忆点是一条细的“测量轴”：短水平线、中心点、垂直标注或坐标网格，用于说明位置、进度或层级关系。它不能只是无信息的装饰，也不能替代标题和状态文字。
+记忆点是一条细的“测量轴”：短水平线、中心点、垂直标注或坐标网格，用于说明位置、进度或层级关系。它不能只是无信息的装饰，也不能替代标题和状态文字。该语言只适用于确实需要表达位置或边界的产品与页面；DeepWork 首页和 Netfree 生产页面不得据此添加网格、十字线或示意图。
 
 ## 2. 色彩体系
 
 ### 2.1 真源与空间
 
-- Axiom Default 与 DeepWork 的 Primitive 色阶采用 **OKLCH**，定义于 `packages/tokens/tokens.json`。Netfree 是不可改写的生产兼容主题，其颜色直接冻结为基线 Commit `9cfbd3cabfed…` 提取的原始值，不从 Axiom Default 推导。
+- Axiom Default 与 DeepWork 的 Primitive 色阶采用 **OKLCH**，定义于 `packages/tokens/tokens.json`。DeepWork 使用独立 `grayscale` / `grayscale-dark` 色阶，所有基础中性色 Chroma 必须为 `0`，不得引用带青绿色相的 Axiom `neutral`。Netfree 是不可改写的生产兼容主题，其颜色直接冻结为基线 Commit `9cfbd3cabfed…` 提取的原始值，不从 Axiom Default 推导。
 - `packages/tokens/themes.json` 把语义角色、基础尺寸与产品兼容 Token 分开维护；`packages/tokens/scripts/build.mjs` 生成全量 `dist/tokens.css`、各主题独立 `dist/themes/*.css` 与元数据。
 - 构建后运行 `scripts/check-contrast.mjs`，在 3 个主题 × 2 种模式的 54 组前景/背景语义组合上检查 WCAG。最近一次通过结果的最低值为 `text-muted / canvas = 4.66:1`（netfree / light）。Netfree 原始实色与兼容值完整保存在 `--ax-netfree-*` Token 中。
 - 浏览器产物使用 CSS Custom Properties；语义变量名是 `--ax-<role>`，Primitive 名为 `--ax-color-<family>-<step>` 或 `--ax-<group>-<key>`。
@@ -40,7 +40,7 @@ Axiom UI 的视觉方向是“经过校准的仪器”：冷静、精确、克�
 | 主题 | Primitive 主色 | 辅助强调 | 产品意图 |
 | --- | --- | --- | --- |
 | `default` / Axiom Default | `brand-axiom`，青蓝信号 | `accent-amber` | 独立品牌，吸收 Tone UI 的克制与层级思想，只用于文档、新产品和通用展示 |
-| `deepwork` / DeepWork | 黑白灰中性阶 | 中性阶 | 极简、安静、精确、专注；远离蓝紫渐变、大面积彩色、玻璃拟态和过重阴影，只保留必要语义色 |
+| `deepwork` / DeepWork | 零 Chroma `grayscale` | 零 Chroma 中性阶 | 极简、安静、精确、专注；标题区只保留 Logo 与 Slogan，远离蓝紫渐变、青绿偏移、大面积彩色、玻璃拟态和过重阴影，只保留必要语义色 |
 | `netfree` / Netfree | 原始 Radix Indigo `#3e63dd` | 原始 AI Violet `#7c3aed` | **生产视觉兼容主题**：以 `9cfbd3c` 为唯一事实源，完整承载原色系、字体、间距、圆角、阴影、尺寸和响应式行为 |
 
 产品主题只改变语义、基础与兼容 Token，不改变组件 API、状态名、键盘行为或可访问规则。Netfree 的原始品牌红 `#871c21` 只在校徽/品牌标识语境保留，不作为交互主色；这些原始值保存在 `--ax-netfree-*` 兼容层，不要求当前 Netfree 为使用 Axiom 而改变视觉。
@@ -57,7 +57,7 @@ Axiom UI 的视觉方向是“经过校准的仪器”：冷静、精确、克�
 | 产品 | 策略 | 约束 |
 | --- | --- | --- |
 | Netfree | **视觉兼容优先** | 生产有真实用户；恢复并保持 `9cfbd3c` 的原始视觉、布局、控件与操作习惯。未获明确授权，不进行大规模视觉风格变更 |
-| DeepWork | **中性色重新设计** | 仍处研发阶段；可继续优化布局、组件和交互，坚持黑白灰、内容优先与克制的语义反馈 |
+| DeepWork | **中性色渐进精修** | 以 `467dbf5` 的安静首页与柔和比例为视觉基准；先完成首页、侧边栏、Composer，再推广其他页面。坚持零 Chroma 灰阶、内容优先与克制的语义反馈 |
 | Axiom Default | **独立设计系统展示** | 用于文档、新产品与通用展示，不默认继承到任何既有产品 |
 
 视觉恢复优先于组件迁移率。某个 Axiom 组件若暂时不能视觉兼容 Netfree，应恢复该产品原有实现，再独立改进 Axiom 适配层。
@@ -106,6 +106,8 @@ Axiom UI 的视觉方向是“经过校准的仪器”：冷静、精确、克�
 ### 4.2 圆角
 
 `none 0`、`xs 4px`、`sm 6px`、`md 8px`、`lg 12px`、`xl 16px`、`pill 999px`。
+
+DeepWork Theme 覆盖为 `xs 4px / sm 8px / md 12px / lg 12px / xl 16px`。宿主把既有 `--radius-lg` 映射到 Axiom `xl`，让 Composer、对话框与主容器保留原版 16px 柔和圆角；Axiom 原生 Card 使用 12px，避免过度圆角。
 
 - 行内代码/小标记用 `xs`；标签/紧凑动作 `sm`；按钮、输入框、列表项 `md`；卡片、代码块、浮层 `lg`；对话框 `xl`；头像、圆点、开关等正圆使用 `pill`。
 - 不以连续曲率或 `corner-shape` 作为唯一承托；不支持时几何仍完整。

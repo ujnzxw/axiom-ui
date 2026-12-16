@@ -2,7 +2,7 @@
 
 **Design from First Principles.**
 
-Axiom UI is a framework-neutral design system for DeepWork and Netfree. It combines one OKLCH token source, a CSS variable layer, native React and Vue components, machine-readable component metadata, design auditing and a local documentation studio.
+Axiom UI is a framework-neutral design system. It combines one OKLCH token source, a CSS variable layer, native React and Vue components, machine-readable component metadata, design auditing and a local documentation studio. It provides the independent Axiom Default theme, the achromatic DeepWork Theme and a frozen Netfree compatibility theme.
 
 ## Start
 
@@ -35,5 +35,5 @@ Product adapters live in `themes/deepwork` and `themes/netfree`; they override s
 
 - Theme selection is explicit: set `data-axiom-theme="default|deepwork|netfree"` on the host element. Axiom Default is not applied to the document root when CSS is loaded by a product.
 - `@ujnzxw/axiom-css/reset.css` is scoped to `.ax-root`; it does not restyle host `body`, headings, controls or elements outside Axiom.
-- `default` is the independent Axiom/Tone-informed theme for documentation and new products. `deepwork` uses black, white, gray and semantic status colors only. `netfree` freezes the real production baseline (`9cfbd3c`) and owns all original colors, typography, geometry, elevation, control sizes and compatibility tokens.
-- Netfree is on a visual-compatibility track: do not apply Axiom components or theme variables to Netfree unless the result is pixel-preserving and explicitly validated. DeepWork may continue neutral redesign work.
+- `default` is the independent Axiom/Tone-informed theme for documentation and new products. `deepwork` uses dedicated Grayscale primitives with OKLCH Chroma `0`, pure neutral shadows and the restored `4 / 8 / 12 / 16px` radius hierarchy; only semantic feedback and the brand mark keep color. `netfree` freezes the real production baseline (`9cfbd3c`) and owns all original colors, typography, geometry, elevation, control sizes and compatibility tokens.
+- Netfree is on a visual-compatibility track: do not apply Axiom components or theme variables to Netfree unless the result is pixel-preserving and explicitly validated. DeepWork refinement starts with the centered home, sidebar and Composer before expanding to other pages. See the [A/B/C refinement report](docs/reports/deepwork-visual-refinement.html).
