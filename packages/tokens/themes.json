@@ -83,7 +83,11 @@
       "trace-answer": "var(--ax-brand-solid)",
       "trace-neutral": "var(--ax-text-muted)",
       "trace-skipped": "var(--ax-text-disabled)",
-      "trace-unobserved": "var(--ax-border-strong)"
+      "trace-unobserved": "var(--ax-border-strong)",
+      "overlay-soft": "rgb(15 23 42 / 32%)",
+      "overlay-close": "var(--ax-text-secondary)",
+      "overlay-close-hover": "var(--ax-text)",
+      "overlay-close-hover-bg": "var(--ax-surface-hover)"
     },
     "dark": {
       "canvas": "{color.neutral-dark.2}",
@@ -166,7 +170,11 @@
       "trace-answer": "var(--ax-brand-solid)",
       "trace-neutral": "var(--ax-text-muted)",
       "trace-skipped": "var(--ax-text-disabled)",
-      "trace-unobserved": "var(--ax-border-strong)"
+      "trace-unobserved": "var(--ax-border-strong)",
+      "overlay-soft": "rgb(15 23 42 / 32%)",
+      "overlay-close": "var(--ax-text-secondary)",
+      "overlay-close-hover": "var(--ax-text)",
+      "overlay-close-hover-bg": "var(--ax-surface-hover)"
     }
   },
   "monochrome": {
